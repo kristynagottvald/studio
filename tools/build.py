@@ -508,8 +508,8 @@ def page_about():
     <p class="eyebrow reveal">Our studio</p>
     <h1 class="page-title reveal">Senior taste.<br>Startup pace.</h1>
     <div class="about-intro reveal">
-      <p class="lead">Fifteen years in creative direction. Shipping at startup pace with an AI-native stack.</p>
-      <p>Brand systems, motion films, AI-native production, dashboards and live experiential, across sports, tech, fashion, fintech and entertainment. One accountable line from idea to artifact.</p>
+      <p class="lead">Fifteen years of creative direction, now moving at startup pace with an AI-native stack. Bold ideas, shipped fast, with the craft intact.</p>
+      <p>We blend brand systems, motion, code and post-production to bring ideas to life, from sports and fashion to fintech and entertainment. Intentional AI workflows speed up production, and one accountable team carries the work from first idea to finished artifact.</p>
     </div>
   </div>
 </section>
