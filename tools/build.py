@@ -32,7 +32,7 @@ WORK = [
     dict(
         slug="klir", name="Klir", kind="Water compliance", color="#3b32c9", fg="#fff",
         title="One operational hub. Built for water.",
-        blurb="A side-reveal landing page that shows the product doing its job.",
+        blurb="Klir needed a sleek, modern identity and web presence. We built both around one clear product story.",
         img="klir", services="Web design, product storytelling, creative coding", format="Landing page",
         live="https://kristynagottvald.github.io/sandbox/klir-landing-page-side-reveal/",
         brand="Klir is a compliance and operations platform for water. It digitally transforms compliance programs and operational data, giving municipal drinking water and wastewater teams proactive insight into water quality and system performance.",
@@ -321,7 +321,7 @@ def page_home():
     pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"])) for k in WORK], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
-  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><span class="hero-pop-label"></span></a>
+  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-dith" aria-hidden="true"></canvas><span class="hero-pop-label"></span></a>
   <div class="hero-inner">
     <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
@@ -445,8 +445,8 @@ def page_case(w):
     out += header(d, "work")
     out += f"""<section class="case-hero" style="--c:{w['color']};--fg:{w['fg']}">
   <div class="wrap">
-    <p class="eyebrow reveal">Case study</p>
-    <h1 class="page-title case-title reveal">{e(w['title'])}</h1>
+    <p class="eyebrow reveal">Case study · {e(w['kind'])}</p>
+    <h1 class="page-title case-title reveal">{e(w['name'])}</h1>
   </div>
   <div class="wrap"><div class="case-media reveal">{media}</div></div>
 </section>
@@ -491,7 +491,7 @@ def page_about():
     <p class="eyebrow reveal">Our studio</p>
     <h1 class="page-title reveal">Senior taste.<br>Startup pace.</h1>
     <div class="about-intro reveal">
-      <p class="lead">Fifteen years in senior creative seats. Shipping at startup pace with an AI-native stack. The work sits where they meet.</p>
+      <p class="lead">Fifteen years in creative direction. Shipping at startup pace with an AI-native stack.</p>
       <p>Brand systems, motion films, AI-native production, dashboards and live experiential, across sports, tech, fashion, fintech and entertainment. One accountable line from idea to artifact.</p>
     </div>
   </div>

@@ -114,6 +114,26 @@
           pop.classList.remove('full'); run(-1, 800, cx, cy, S, function () { window.__pop = null; pop.style.opacity = '0'; pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; setTimeout(next, 700); }); })(0);
       });
     }
+    // top-right and bottom-left corners of the thumbnail dissolve into animated pink dither cells
+    (function () {
+      var cv = pop.querySelector('.hero-pop-dith'); if (!cv || reduce) return;
+      var cx = cv.getContext('2d'), B = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21], last = 0, tick = 0;
+      function hash(x, y, t) { var h = (x * 374761393 + y * 668265263 + t * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+      (function f(now) {
+        requestAnimationFrame(f);
+        if (!vis || now - last < 90) return; last = now; tick++;
+        var n = Math.round(pop.clientWidth / CELL); if (n < 6) { if (cv.width) cv.width = 0; return; }
+        if (cv.width !== n) { cv.width = n; cv.height = n; }
+        cx.clearRect(0, 0, n, n); cx.fillStyle = 'rgb(226,66,254)';
+        for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+          var u = x / (n - 1), v = y / (n - 1);
+          var dd = Math.min(Math.hypot(1 - u, v), Math.hypot(u, 1 - v)) / 0.62;
+          var pr = Math.pow(Math.max(0, 1 - dd), 1.1) * 1.25;
+          var th = B[(y & 7) * 8 + (x & 7)] / 64 * 0.6 + hash(x, y, tick >> 1) * 0.4;
+          if (pr > th) cx.fillRect(x, y, 1, 1);
+        }
+      })(0);
+    })();
     pop.addEventListener('mouseenter', function () { hover = true; }); pop.addEventListener('mouseleave', function () { hover = false; });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(hero);
     if (reduce) { var p0 = pool[0], S0 = size(); img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p0.i + '.webp'; pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p0.s + '/'); pop.style.opacity = '1'; place(hero.clientWidth * 0.8, hero.clientHeight * 0.32, S0); return; }
