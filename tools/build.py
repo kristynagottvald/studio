@@ -176,9 +176,15 @@ def header(depth, active=""):
     return f"""<header class="site-header">
   <a class="brand" href="{p or './'}" aria-label="{SITE} home"><span class="wm-v">Vald</span><span class="wm-s">Studio</span></a>
   <nav class="nav" id="nav" aria-label="Primary">
-    {a('work/', 'Work', 'work')}
-    {a('about/', 'About', 'about')}
-    <a class="btn btn-dark nav-cta" href="{p}contact/">Let’s talk</a>
+    <div class="nav-links">
+      {a('work/', 'Work', 'work')}
+      {a('about/', 'About', 'about')}
+      <a href="{p}#formats">Capabilities</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-btn nav-btn-light" href="{p}work/">See our work</a>
+      <a class="nav-btn nav-btn-pink" href="{p}contact/">Let’s talk</a>
+    </div>
   </nav>
   <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
 </header>
@@ -268,8 +274,8 @@ def page_home():
   <div class="hero-inner">
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
     <div class="hero-actions">
-      <a class="btn btn-tan btn-lg" href="contact/">Let\u2019s talk</a>
-      <a class="btn btn-glass btn-lg" href="work/">See our work</a>
+      <a class="btn btn-tan btn-lg btn-mono" href="contact/">Let\u2019s talk</a>
+      <a class="btn btn-glass btn-lg btn-mono" href="work/">See our work</a>
     </div>
     <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
   </div>
@@ -306,7 +312,7 @@ def page_home():
   </div>
 </section>
 
-<section class="formats">
+<section class="formats" id="formats">
   <div class="wrap formats-grid">
     <div class="formats-card">
       <h2 class="formats-title reveal">Every format your brand needs.</h2>
