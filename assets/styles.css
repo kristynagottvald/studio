@@ -183,7 +183,7 @@ section{position:relative}
 .cta .eyebrow{color:#141415}
 .cta-word{white-space:nowrap;border-right:.06em solid currentColor;padding-right:.04em;animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{border-color:transparent}}
-.cta-head{font-weight:500;font-size:clamp(40px,7.8vw,128px);line-height:.94;letter-spacing:-.055em;margin-bottom:clamp(32px,4vw,56px)}
+.cta-head{font-weight:400;font-size:clamp(40px,7.8vw,128px);line-height:.94;letter-spacing:-.055em;margin-bottom:clamp(32px,4vw,56px)}
 
 /* footer */
 .site-footer{background:var(--dark);color:var(--bg);border-top:1px solid rgba(255,255,255,.12)}
