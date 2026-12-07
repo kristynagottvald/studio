@@ -490,9 +490,8 @@ def page_about():
     <p class="eyebrow reveal">About Vald Studio</p>
     <h1 class="page-title reveal">Senior taste.<br>Startup pace.</h1>
     <div class="about-intro reveal">
-      <p class="lead">Fifteen years in senior creative seats taught me what “good” looks like at scale. The last two taught me how to ship at startup pace with an AI-native stack. The work below sits at that intersection.</p>
-      <p>Senior taste at the front of every brief. Startup metabolism underneath. Small unit, fast cadence, taste compounding from one project into the next.</p>
-      <p>Output spans brand systems, motion films, AI-native production, dashboards, and live experiential — across sports, tech, fashion, fintech, and entertainment. One accountable line from idea to artifact, regardless of medium.</p>
+      <p class="lead">Fifteen years in senior creative seats. Two shipping at startup pace with an AI-native stack. The work sits where they meet.</p>
+      <p>Brand systems, motion films, AI-native production, dashboards and live experiential, across sports, tech, fashion, fintech and entertainment. One accountable line from idea to artifact.</p>
     </div>
   </div>
 </section>
