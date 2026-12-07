@@ -499,7 +499,7 @@ def page_about():
     cards = [
         ("Senior Taste", "Our creative direction stays on every project. You work with the person making the calls, with no handoffs down the chain and nothing lost along the way."),
         ("Startup Stack", "We use AI and connected tools for research, design, code, motion and sound. That lets a small team ship in days, with more time left for the thinking."),
-        ("Operator Loop", "We build templates, components and tested workflows that compound. Every project makes the next one faster, and you get the benefit."),
+        ("Compounding Craft", "Every project leaves us with better templates, components and tested workflows. The next one starts further ahead, and so does yours."),
     ]
     values = [
         ("Straightforward by design", "We move with purpose and precision. Our process is streamlined, our communication is clear, and our work delivers exceptional value. Clients trust us to get it right and get it done without wasting time or momentum."),
