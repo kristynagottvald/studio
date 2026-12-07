@@ -459,7 +459,7 @@ def page_case(w):
             "thread-live-session": "thread-live-session/index.html", "postmark-awards": "postmark-awards/postmark-brand-visuals-sketch.html"}
     if w["slug"] in DEMO:
         dw, dh = (1920, 1080) if w["slug"] == "thread-live-session" else (1440, 810)
-        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("postmark-awards", "brickanta-enterprise") else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
+        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("postmark-awards", "brickanta-enterprise", "thread-live-session") else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
     elif w.get("embed"):
         media = f'<iframe src="../../{w["embed"]}" title="{e(w["name"])} hero" loading="eager" scrolling="no"></iframe>'
     else:
