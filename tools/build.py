@@ -316,15 +316,11 @@ def page_home():
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d, body=' class="home"')
     out += header(d)
-    def fl(slug, cls):
-        w = BY[slug]
-        return f'<a class="float {cls}" href="work/{slug}/" aria-label="{e(w["name"])} case study" style="--c:{w["color"]}"><img src="assets/img/work/{w["img"]}.webp" alt="{e(w["name"])}: {e(w["title"])}" width="960" height="540"><span>{e(w["name"])}</span></a>'
-    floats = fl("wave", "f1") + fl("brickanta-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
     import json as _json
     pool = _json.dumps([dict(s=k["slug"], i=k["img"], n=k["name"], c=k["color"], t=k["title"]) for k in WORK], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
-  {floats}
+  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""></a>
   <div class="hero-inner">
     <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
