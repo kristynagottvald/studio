@@ -122,7 +122,7 @@ section{position:relative}
 .pillar:hover{background:#ec6bff;transform:translateY(-4px)}
 .pillar .num{font-size:13px;font-weight:600;letter-spacing:.12em;color:#0d0a08}
 .pillar h3{font-weight:500;font-size:clamp(30px,3.2vw,46px);line-height:1;letter-spacing:-.045em;margin-top:auto}
-.pillar p{color:#1c0a22;font-size:17px;max-width:30em}
+.pillar p{color:#1c0a22;font-size:17px;max-width:30em;min-height:4.8em}
 .about-intro+.x{display:none}
 
 /* stories */
@@ -285,6 +285,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
   .story-grid,.pillar-grid,.value-grid{grid-template-columns:1fr}
   .story{min-height:520px}
   .pillar{min-height:260px;gap:40px}
+  .pillar p{min-height:0}
   .value,.value+.value{padding:28px 0 36px;border-left:0}
   .value+.value{border-top:1px solid var(--line)}
   .formats-grid{grid-template-columns:1fr}
