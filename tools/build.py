@@ -373,10 +373,10 @@ def page_home():
     <div class="stories-head">
       <div>
         <p class="eyebrow">Success stories</p>
-        <h2 class="h2 reveal">Work that moved<br>the brand.</h2>
+        <h2 class="h2 reveal">Work that<br>creates growth.</h2>
       </div>
       <div class="stories-side reveal">
-        <p>From a stronger foundation to a faster campaign launch. See what we’ve built with the teams moving their categories forward.</p>
+        <p>Stronger brands, faster launches and steady growth. Here’s what we’ve built with the teams behind them.</p>
         <a class="ulink" href="work/">All success stories</a>
       </div>
     </div>
@@ -496,9 +496,9 @@ def page_case(w):
 def page_about():
     d = 1
     cards = [
-        ("Senior Taste", "Fifteen years of brand strategy, creative direction, and systems architecture — kept at the front of every brief, not delegated down the chain."),
-        ("Startup Stack", "Coordinated AI agents and MCP-connected toolchains for research, design, code, motion, sound, and ops — small unit, fast metabolism, ship cadence in days."),
-        ("Operator Loop", "Templates, components, and battle-tested workflows that compound. Every brief makes the next one faster — startup mechanics applied to creative work."),
+        ("Senior Taste", "Over a decade of creative direction stays on every project. You work with the person making the calls, not a handoff down the chain."),
+        ("Startup Stack", "Intentional AI workflows and connected tools handle research, design, code, motion and sound. A small team that ships in days."),
+        ("Operator Loop", "Templates, components and tested workflows that compound. Every project makes the next one faster."),
     ]
     values = [
         ("Straightforward by design", "We move with purpose and precision. Our process is streamlined, our communication is clear, and our work delivers exceptional value. Clients trust us to get it right and get it done without wasting time or momentum."),
@@ -515,7 +515,7 @@ def page_about():
     <h1 class="page-title reveal">Senior taste.<br>Startup pace.</h1>
     <div class="about-intro reveal">
       <p class="lead">Over a decade of creative direction. Now moving at startup pace with an AI-native stack. Bold ideas shipped fast with the craft intact.</p>
-      <p>We blend brand systems, motion, code and post-production to bring ideas to life across sports, fashion, fintech and entertainment. Intentional AI workflows speed up production. One accountable team carries the work from first idea to finished artifact.</p>
+      <p>We blend brand systems, motion, code and post-production to bring ideas to life across many industries and sectors. Intentional AI workflows speed up production. One accountable team carries the work from first idea to finished artifact.</p>
     </div>
   </div>
 </section>
