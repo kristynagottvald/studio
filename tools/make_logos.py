@@ -124,3 +124,7 @@ finish("reprise", cover.convert("L").point(lambda v: max(0, min(255, (v - 60) * 
 pm = Image.open(os.path.join(SB, "postmark-awards-case-study/thumb.png")).convert("RGB").crop((190, 120, 780, 310))
 mx = ImageChops.lighter(ImageChops.lighter(pm.getchannel("R"), pm.getchannel("G")), pm.getchannel("B"))
 finish("postmark", mx.point(lambda v: max(0, min(255, (v - 30) * 255 // 90))))
+
+# Clearco: dotted wordmark, black on white (supplied artwork)
+cc = Image.open(os.path.join(ROOT, "tools/src/clearco.png")).convert("L")
+finish("clearco", cc.point(lambda v: 255 - v))

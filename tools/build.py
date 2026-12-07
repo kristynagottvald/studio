@@ -110,6 +110,7 @@ SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study sl
     ("canadian-tire", 44, None, "Canadian Tire"),
     ("tims", 30, None, "Tim Hortons"),
     ("shopify", 38, None, "Shopify"),
+    ("clearco", 26, None, "Clearco"),
 ]
 
 
