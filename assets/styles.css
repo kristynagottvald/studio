@@ -151,7 +151,7 @@ section{position:relative}
 
 /* formats */
 .formats{padding:clamp(64px,9vw,140px) 0 0}
-.formats-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.formats-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .formats-card{display:flex;flex-direction:column;padding:clamp(28px,4vw,56px);background:#fcfaf6;border:1px solid var(--line);border-radius:0;min-height:clamp(560px,52vw,760px)}
 .formats-title{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .cap-list{margin:clamp(28px,4vw,48px) 0 auto;display:grid;gap:0}
