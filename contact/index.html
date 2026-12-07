@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact • Vald Studio</title>
+<meta name="description" content="Tell us what you’re building. Start a project or schedule a call with Vald Studio.">
+<meta property="og:title" content="Contact • Vald Studio">
+<meta property="og:description" content="Tell us what you’re building. Start a project or schedule a call with Vald Studio.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vald Studio">
+<meta name="theme-color" content="#f5f0e8">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../" aria-label="Vald Studio home"><img src="../assets/img/logo.png" width="44" height="44" alt=""><span>Vald <em>Studio</em></span></a>
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a href="../work/">Work</a>
+    <a href="../about/">About</a>
+    <a class="btn btn-dark nav-cta" href="../contact/">Let’s talk</a>
+  </nav>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<main id="main">
+<section class="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-left">
+      <h1 class="contact-title reveal">Let’s<br>connect.</h1>
+      <p class="contact-note reveal">Tell us what you’re building and where it needs to go. We’ll take it from there.</p>
+    </div>
+    <form class="form reveal" id="contact-form" novalidate>
+      <h2 class="form-title">Tell us about you</h2>
+      <label class="field"><span>My name is*</span><input type="text" name="name" autocomplete="name" required></label>
+      <label class="field"><span>My email is*</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="field field-select"><span>I want to</span>
+        <select name="intent" id="intent">
+          <option value="schedule a call">schedule a call</option>
+          <option value="start a project">start a project</option>
+          <option value="ask a question">ask a question</option>
+          <option value="say hello">say hello</option>
+        </select>
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </label>
+      <label class="field"><span>Company name</span><input type="text" name="company" autocomplete="organization"></label>
+      <label class="field field-area"><span>Message</span><textarea name="message" rows="6"></textarea></label>
+      <div class="pick" id="pick">
+        <label for="when" class="pick-label">Pick a date and time</label>
+        <input type="datetime-local" id="when" name="preferred_time">
+      </div>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button class="btn btn-dark btn-lg" type="submit" id="send">Send message <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="legal">By submitting this form, you agree that Vald Studio may store and process your information to respond to your inquiry, and may send you communications. You can unsubscribe at any time.</p>
+      <div class="thanks" id="thanks" hidden><h2 class="h3">Thank you.</h2><p>Your message is in. We’ll be in touch very soon.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <a class="brand" href="../"><img src="../assets/img/logo.png" width="44" height="44" alt=""><span>Vald <em>Studio</em></span></a>
+    <p class="foot-tag">An independent creative studio that gives shape to brands.</p>
+    <nav aria-label="Footer"><a href="../work/">Work</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav>
+    <p class="foot-copy">© Vald Studio</p>
+  </div>
+</footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>
