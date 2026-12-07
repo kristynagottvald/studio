@@ -110,7 +110,6 @@ section{position:relative}
 .showcase{padding:clamp(56px,8vw,110px) 0 clamp(24px,4vw,48px)}
 .wm-row{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .wm-track{display:flex;width:max-content;animation:wmscroll 60s linear infinite}
-.wm-row:hover .wm-track{animation-play-state:paused}
 @keyframes wmscroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.wm-track{animation:none}.wm-row{overflow-x:auto}}
 .wm{display:flex;align-items:center;justify-content:center;min-height:130px;flex:none;width:clamp(190px,18vw,260px);padding:20px 14px;border-right:1px solid var(--line);transition:background .25s}

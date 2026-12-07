@@ -249,7 +249,7 @@ def corner_cells(seed):
     return '<span class="dc" aria-hidden="true">' + "".join(f'<i style="right:{c * 6}px;top:{ro * 6}px"></i>' for c, ro in sorted(picks)) + '</span>'
 
 def proof():
-    return f"""<div class="proof">{stars()}<p>Helped over 100+ businesses</p></div>"""
+    return f"""<div class="proof">{stars()}<p>We’ve helped over 100+ businesses</p></div>"""
 
 
 KLIR_UI = """<div class="kui" role="img" aria-label="Klir compliance dashboard">
@@ -345,7 +345,7 @@ def page_home():
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
   <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="hero-pop-label"></span></a>
   <div class="hero-inner">
-    <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
+    <div class="hero-proof">{stars()}<p>We’ve helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
     <div class="hero-actions">
       <a class="btn btn-tan btn-lg btn-mono" href="contact/">Let\u2019s talk</a>
@@ -497,9 +497,9 @@ def page_case(w):
 def page_about():
     d = 1
     cards = [
-        ("Senior Taste", "Over a decade of creative direction stays on every project. You work with the person making the calls, not a handoff down the chain."),
-        ("Startup Stack", "Intentional AI workflows and connected tools handle research, design, code, motion and sound. A small team that ships in days."),
-        ("Operator Loop", "Templates, components and tested workflows that compound. Every project makes the next one faster."),
+        ("Senior Taste", "Our creative direction stays on every project. You work with the person making the calls, with no handoffs down the chain and nothing lost along the way."),
+        ("Startup Stack", "We use AI and connected tools for research, design, code, motion and sound. That lets a small team ship in days, with more time left for the thinking."),
+        ("Compounding Craft", "Every project leaves us with better templates, components and tested workflows. The next one starts further ahead, and so does yours."),
     ]
     values = [
         ("Straightforward by design", "We move with purpose and precision. Our process is streamlined, our communication is clear, and our work delivers exceptional value. Clients trust us to get it right and get it done without wasting time or momentum."),
@@ -508,15 +508,15 @@ def page_about():
     ]
     cards_h = "".join(f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for i, (h, t) in enumerate(cards))
     values_h = "".join(f'<article class="value reveal"><h3>{e(h)}</h3><p>{e(t)}</p></article>' for h, t in values)
-    out = head("About", "Senior taste. Startup pace. Vald Studio is a full-service independent creative studio pairing fifteen years of senior creative leadership with an AI-native stack.", d)
+    out = head("About", "Senior taste. Startup pace. Vald Studio is a full-service independent creative studio pairing over a decade of senior creative direction with an AI-native stack.", d)
     out += header(d, "about")
     out += f"""<section class="page-hero">
   <div class="wrap">
     <p class="eyebrow reveal">Our studio</p>
     <h1 class="page-title reveal">Senior taste.<br>Startup pace.</h1>
     <div class="about-intro reveal">
-      <p class="lead">Over a decade of creative direction. Now moving at startup pace with an AI-native stack. Bold ideas shipped fast with the craft intact.</p>
-      <p>We blend brand systems, motion, code and post-production to bring ideas to life across many industries and sectors. Intentional AI workflows speed up production. One accountable team carries the work from first idea to finished artifact.</p>
+      <p class="lead">We’re an independent studio with over a decade of creative direction behind us. We pair that experience with an AI-native stack, so bold ideas ship fast and the craft stays intact.</p>
+      <p>We bring brand systems, motion, code and post-production together to make ideas real across many industries and sectors. We use AI where it speeds things up, never where it dulls the work. One accountable team carries it from first idea to finished artifact.</p>
     </div>
   </div>
 </section>
@@ -525,13 +525,13 @@ def page_about():
 </section>
 <section class="agency">
   <div class="wrap">
-    <p class="eyebrow">Agency</p>
+    <p class="eyebrow">How we work</p>
     <h2 class="h2 reveal">The values and team that ensure our partners shine.</h2>
     <div class="value-grid">{values_h}</div>
   </div>
 </section>
 <section class="band">
-  <div class="wrap band-row reveal">{stars()}<p>Helped over 100+ businesses</p><a class="ulink" href="../work/">See the work</a></div>
+  <div class="wrap band-row reveal">{stars()}<p>We’ve helped over 100+ businesses</p><a class="ulink" href="../work/">See the work</a></div>
 </section>
 """
     out += cta(d)
