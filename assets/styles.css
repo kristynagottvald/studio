@@ -329,7 +329,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 }
 
 /* Klir dashboard (code-animated), sized from the card media height */
-.kui{position:absolute;right:0;top:0;height:100%;aspect-ratio:48/38;font-size:calc(100cqh/38);display:flex;background:#f5f6fb;color:#1a1850;font-family:"Inter Tight","Hanken Grotesk",sans-serif;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);text-align:left;overflow:hidden}
+.kui{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(100cqw,calc(100cqh*68/38));aspect-ratio:68/38;font-size:min(calc(100cqw/68),calc(100cqh/38));display:flex;background:#f5f6fb;color:#1a1850;font-family:"Inter Tight","Hanken Grotesk",sans-serif;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);text-align:left;overflow:hidden}
 .kui *{box-sizing:border-box;margin:0}
 .kui small{display:block;font-size:.95em;color:#6a6990}
 .kui .mono{font-family:var(--mono);font-weight:500}
