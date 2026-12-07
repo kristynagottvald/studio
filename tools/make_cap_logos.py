@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PINK = "#e242fe"
 W, H = 2270, 642
 
-def build(name, target_h=330, max_w=1750):
+def build(name, target_h=450, max_w=1950):
     a = np.array(Image.open(f"{ROOT}/assets/img/logos/{name}.png").split()[-1])
     a = cv2.resize(a, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
     a = cv2.GaussianBlur(a, (0, 0), 1.2)

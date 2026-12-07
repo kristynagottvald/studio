@@ -226,6 +226,18 @@ def stars():
     return f'<div class="stars" role="img" aria-label="Five stars">{STAR * 5}</div>'
 
 
+
+import random as _r
+def corner_cells(seed):
+    """8-13 randomised dither cells in the top-right corner of a card (6px grid, denser toward the corner)."""
+    r = _r.Random(seed); n = r.randint(8, 13)
+    grid = [(c, ro) for c in range(7) for ro in range(7)]
+    w = [max(0.05, 1.0 - ((6 - c) ** 2 + ro ** 2) ** 0.5 / 7.5) ** 2 for c, ro in grid]
+    picks = set()
+    while len(picks) < n:
+        picks.add(r.choices(grid, w)[0])
+    return '<span class="dc" aria-hidden="true">' + "".join(f'<i style="right:{c * 6}px;top:{ro * 6}px"></i>' for c, ro in sorted(picks)) + '</span>'
+
 def proof():
     return f"""<div class="proof">{stars()}<p>Helped over 100+ businesses</p></div>"""
 
@@ -304,7 +316,7 @@ def page_home():
     d = 0
     showcase = logo_links("", "work/")
     pillars = "".join(
-        f'<article class="pillar reveal"><span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
+        f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
     )
     stories = "".join(story_card(BY[s], d) for s in FEATURED)
@@ -484,7 +496,7 @@ def page_about():
         ("Think beyond the brief", "We don’t just make things look great. We solve big, complex business challenges, driving real business impact. We’re thinkers and doers who get to the root of the problem and move things forward."),
         ("In it together", "We augment your team — giving you the bandwidth, clarity, and confidence to do more of what matters. Emotionally, we help you breathe easier. No walls. No friction. Just shared focus on results."),
     ]
-    cards_h = "".join(f'<article class="pillar reveal"><span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for i, (h, t) in enumerate(cards))
+    cards_h = "".join(f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for i, (h, t) in enumerate(cards))
     values_h = "".join(f'<article class="value reveal"><h3>{e(h)}</h3><p>{e(t)}</p></article>' for h, t in values)
     out = head("About", "Senior taste. Startup pace. Vald Studio is a full-service independent creative studio pairing fifteen years of senior creative leadership with an AI-native stack.", d)
     out += header(d, "about")
