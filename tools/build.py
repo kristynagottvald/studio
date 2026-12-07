@@ -32,7 +32,7 @@ WORK = [
     dict(
         slug="klir", name="Klir", kind="Water compliance", color="#3b32c9", fg="#fff",
         title="One operational hub. Built for water.",
-        blurb="A side-reveal landing page that shows the product doing its job.",
+        blurb="Klir needed a sleek, modern identity and web presence. We gave water compliance a face to match.",
         img="klir", services="Web design, product storytelling, creative coding", format="Landing page",
         live="https://kristynagottvald.github.io/sandbox/klir-landing-page-side-reveal/",
         brand="Klir is a compliance and operations platform for water. It digitally transforms compliance programs and operational data, giving municipal drinking water and wastewater teams proactive insight into water quality and system performance.",
