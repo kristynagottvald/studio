@@ -21,7 +21,7 @@ WORK = [
     dict(
         slug="wave", name="Wave", kind="Tax software", color="#1f4bff", fg="#fff",
         title="File your taxes without fear.",
-        blurb="An origami spider, folded from tax paperwork, for Wave’s tax-season landing page.",
+        blurb="Wave found peace in tax season through an origami-inspired campaign.",
         img="wave", services="Web design, 3D, creative coding", format="Landing page",
         live="https://kristynagottvald.github.io/sandbox/wave-tax-landing-origami/",
         brand="Wave makes small business software that keeps money organized: accounting, receipt scanning and tax-ready reports for entrepreneurs who would rather be running their business than their spreadsheets.",
@@ -124,12 +124,12 @@ PILLARS = [
 ]
 
 CAPS = [  # (title, caption, image, link, object-position)
-    ("Branding", "See how Reprise built a pattern language that scales.", "cap-brand", "work/reprise/", "100% 0"),
-    ("Web Design", "See how Klir put its product front and center.", "klir", "work/klir/", "30% center"),
-    ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
-    ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "cap-social", "work/reprise/", "center"),
-    ("Product", "See how Reprise made software easy to grasp in a demo.", "cap-product", "work/reprise/", "center"),
-    ("Experiential Design", "See how Thread brought its brand into the room, live.", "thread-live", "work/thread-live-session/", "center"),
+    ("Branding", "See how we build brand identities that scale.", "cap-brand.svg", "work/reprise/", "100% 0"),
+    ("Web Design", "See how Klir put its product front and center.", "dither-web.png", "work/klir/", "30% center"),
+    ("Motion Design", "See how Reprise carried its brand from slide to screen.", "dither-motion.png", "work/reprise/", "center"),
+    ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "dither-social.png", "work/reprise/", "center"),
+    ("Product", "See how we make product workflows easy to grasp.", "embed:lob-template", "work/reprise/", "center"),
+    ("Experiential Design", "See how Thread brought its brand into the room, live.", "dither-live.png", "work/thread-live-session/", "center"),
 ]
 
 # ---------------------------------------------------------------- templates
@@ -198,7 +198,7 @@ def cta(depth, kicker="Ready when you are"):
   <canvas class="cta-dither" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow reveal">{kicker}</p>
-    <h2 class="cta-head reveal">{CTA_HEAD}</h2>
+    <h2 class="cta-head reveal" aria-label="{CTA_HEAD}">Design for what’s <span class="cta-word" data-words="next|bold|possible|ahead" aria-hidden="true">next</span></h2>
     <a class="btn btn-dark btn-lg reveal" href="{p}contact/">Let’s talk {ARROW}</a>
   </div>
 </section>
@@ -230,12 +230,63 @@ def proof():
     return f"""<div class="proof">{stars()}<p>Helped over 100+ businesses</p></div>"""
 
 
+KLIR_UI = """<div class="kui" role="img" aria-label="Klir compliance dashboard">
+  <aside class="kui-side"><b class="kui-logo"><i></i>Klir</b>
+    <span class="on">Overview</span><span>Monitoring</span><span>Alerts<em>2</em></span><span>Tasks</span><span>DMR reports</span><span>Assets</span></aside>
+  <div class="kui-main">
+    <div class="kui-head"><h4>Halifax Water</h4><u>Wastewater</u><u class="o">Drinking water</u></div>
+    <div class="kui-stats">
+      <div><small>Permit compliance</small><strong class="mono">Compliant</strong><em class="g">All limits within range</em></div>
+      <div><small>Open alerts</small><strong class="mono kui-count"></strong><em class="a">1 warning, 1 advisory</em></div>
+      <div><small>Tasks due this week</small><strong class="mono">7</strong><em>5 on track</em></div>
+    </div>
+    <div class="kui-row">
+      <div class="kui-card kui-trend">
+        <div class="kui-tabs"><b>Trends</b><span>Effluent</span><span>Tasks</span></div>
+        <div class="kui-t"><div><small>Ammonia, Mill Cove WWTF</small><h5>Trending toward limit</h5></div><mark>Warning at 80%</mark></div>
+        <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="4" x2="100" y2="4" class="lim"/><line x1="0" y1="11" x2="100" y2="11" class="wrn"/>
+          <path class="ln" pathLength="1" d="M0 36 C10 36 14 35 22 33 S38 30 50 27 S72 20 84 15 L96 12"/>
+          <circle class="dot" cx="96" cy="12" r="1.7"/>
+        </svg>
+        <div class="kui-foot"><div><small>Warning alert</small><span>Notify at 80% of limit</span><i class="kui-tg"></i></div><div><small>Notify</small><span>Operations team, on call</span></div></div>
+      </div>
+      <div class="kui-card kui-feed"><h5>Alerts and activity</h5>
+        <p style="--i:0"><b class="y"></b>Ammonia trending up<span>Mill Cove WWTF, limit in 6 days</span></p>
+        <p style="--i:1"><b class="b"></b>DMR report ready<span>November effluent data</span></p>
+        <p style="--i:2"><b class="p"></b>Sampling task due<span>Herring Cove WWTF</span></p>
+        <p style="--i:3"><b class="g"></b>Field data synced<span>14 bench sheets captured</span></p>
+      </div>
+    </div>
+  </div>
+</div>"""
+
+
+def cap_art(im, i):
+    if im.startswith("embed:"):
+        return f'<iframe class="cap-embed" src="assets/embeds/{im[6:]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
+    if im.startswith("dither-"):
+        return f'<img class="cap-dith" src="assets/img/work/{im}" alt="" loading="{"eager" if i == 0 else "lazy"}">'
+    if im.endswith(".svg"):
+        return f'<img class="cap-svg" src="assets/img/work/{im}" alt="">'
+    return f'<img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}">'
+
+
+EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
+
+
+def story_art(w, p):
+    if w["slug"] == "klir":
+        return KLIR_UI
+    return f'<iframe class="story-embed" src="{p}assets/embeds/{EMBEDS[w["slug"]]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
+
+
 def story_card(w, depth, big=False):
     p = pre(depth)
     href = f"{p}work/{w['slug']}/"
     return f"""<a class="story story-{w['slug']} reveal" href="{href}" style="--c:{w['color']};--fg:{w['fg']}">
   <div class="story-top"><h3>{e(w['title'])}</h3><p>{e(w['blurb'])}</p></div>
-  <div class="story-media"><img src="{p}assets/img/work/story-{w['slug'].split('-')[0]}.webp" alt="{e(w['name'])} {e(w['kind'].lower())} preview" loading="lazy"></div>
+  <div class="story-media">{story_art(w, p)}</div>
   <div class="story-foot"><span class="story-brand">{e(w['name'])}</span><span class="story-go">{ARROW}</span></div>
 </a>"""
 
@@ -261,19 +312,15 @@ def page_home():
         f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     cap_slides = "".join(
-        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}"><img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}"><span class="cap-caption">{e(c)}</span></a>'
+        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}">{cap_art(im, i)}<span class="cap-caption">{e(c)}</span></a>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d, body=' class="home"')
     out += header(d)
-    def fl(slug, cls):
-        w = BY[slug]
-        return f'<a class="float {cls}" href="work/{slug}/" aria-label="{e(w["name"])} case study" style="--c:{w["color"]}"><img src="assets/img/work/{w["img"]}.webp" alt="{e(w["name"])}: {e(w["title"])}" width="960" height="540"><span>{e(w["name"])}</span></a>'
-    floats = fl("wave", "f1") + fl("brickanta-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
     import json as _json
     pool = _json.dumps([dict(s=k["slug"], i=k["img"], n=k["name"], c=k["color"], t=k["title"]) for k in WORK], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
-  {floats}
+  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""></a>
   <div class="hero-inner">
     <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
@@ -304,7 +351,7 @@ def page_home():
     <div class="stories-head">
       <div>
         <p class="eyebrow">Success stories</p>
-        <h2 class="h2 reveal">Work that moved the brand.</h2>
+        <h2 class="h2 reveal">Work that moved<br>the brand.</h2>
       </div>
       <div class="stories-side reveal">
         <p>From a stronger foundation to a faster campaign launch. See what we’ve built with the teams moving their categories forward.</p>
@@ -318,7 +365,7 @@ def page_home():
 <section class="formats" id="formats">
   <div class="wrap formats-grid">
     <div class="formats-card">
-      <h2 class="formats-title reveal">Every format your brand needs.</h2>
+      <h2 class="formats-title reveal">Every format your brand needs</h2>
       <ul class="cap-list" role="tablist" aria-label="Capabilities">{cap_items}</ul>
       <div class="formats-actions">
         <a class="btn btn-dark btn-lg" href="contact/">Let\u2019s connect</a>
@@ -443,9 +490,8 @@ def page_about():
     <p class="eyebrow reveal">About Vald Studio</p>
     <h1 class="page-title reveal">Senior taste.<br>Startup pace.</h1>
     <div class="about-intro reveal">
-      <p class="lead">Fifteen years in senior creative seats taught me what “good” looks like at scale. The last two taught me how to ship at startup pace with an AI-native stack. The work below sits at that intersection.</p>
-      <p>Senior taste at the front of every brief. Startup metabolism underneath. Small unit, fast cadence, taste compounding from one project into the next.</p>
-      <p>Output spans brand systems, motion films, AI-native production, dashboards, and live experiential — across sports, tech, fashion, fintech, and entertainment. One accountable line from idea to artifact, regardless of medium.</p>
+      <p class="lead">Fifteen years in senior creative seats. Two shipping at startup pace with an AI-native stack. The work sits where they meet.</p>
+      <p>Brand systems, motion films, AI-native production, dashboards and live experiential, across sports, tech, fashion, fintech and entertainment. One accountable line from idea to artifact.</p>
     </div>
   </div>
 </section>

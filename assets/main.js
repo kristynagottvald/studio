@@ -76,41 +76,65 @@
     window.addEventListener('resize', function () { size(); draw(last / 1000 || 2); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(cv);
   }
-  // hero: thumbnails swap to random projects
+  // hero: one project at a time grows out of a single dither pixel into a square thumbnail, then shrinks back; cycles through all
   (function () {
-    var hero = d.querySelector('.hero[data-pool]');
-    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var hero = d.querySelector('.hero[data-pool]'), pop = hero && hero.querySelector('.hero-pop');
+    if (!pop) return;
     var pool; try { pool = JSON.parse(hero.getAttribute('data-pool')); } catch (e) { return; }
-    var fl = [].slice.call(hero.querySelectorAll('.float')), base = d.querySelector('.float img').getAttribute('src').replace(/assets\/img\/work\/.*$/, '');
-    var vis = true, busy = false;
-    function shown() { return fl.map(function (f) { return f.getAttribute('data-s'); }); }
-    fl.forEach(function (f) { f.setAttribute('data-s', (f.getAttribute('href').match(/work\/([^\/]+)/) || [])[1]); });
-    function swap() {
-      if (!vis || busy) return;
-      var cur = shown(), opts = pool.filter(function (p) { return cur.indexOf(p.s) < 0; });
-      if (!opts.length) return;
-      var f = fl[Math.floor(Math.random() * fl.length)], p = opts[Math.floor(Math.random() * opts.length)];
-      var old = f.querySelector('img'), im = new Image();
-      im.className = 'sw'; im.alt = p.n + ': ' + p.t; im.src = base + 'assets/img/work/' + p.i + '.webp';
-      busy = true;
-      im.onload = function () {
-        f.appendChild(im);
-        requestAnimationFrame(function () { requestAnimationFrame(function () { im.classList.add('in'); }); });
-        setTimeout(function () {
-          old.src = im.src; old.alt = im.alt; im.remove();
-          f.setAttribute('data-s', p.s); f.setAttribute('href', base + 'work/' + p.s + '/');
-          f.setAttribute('aria-label', p.n + ' case study'); f.style.setProperty('--c', p.c);
-          var sp = f.querySelector('span'); if (sp) sp.textContent = p.n;
-          busy = false;
-        }, 950);
-      };
-      im.onerror = function () { busy = false; };
+    var img = pop.querySelector('img'), CELL = 4, idx = 0, slot = 0, vis = true, hover = false;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var SLOTS = [[0.885, 0.34], [0.1, 0.62], [0.885, 0.76], [0.1, 0.3], [0.1, 0.8], [0.885, 0.2]];
+    function size() { var w = hero.clientWidth; return Math.max(112, Math.min(300, Math.round(w * 0.2))) ; }
+    function snap(v) { return Math.round(v / CELL) * CELL; }
+    function place(cx, cy, s) { pop.style.width = pop.style.height = s + 'px'; pop.style.left = snap(cx - s / 2) + 'px'; pop.style.top = snap(cy - s / 2) + 'px'; }
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function run(dir, ms, cx, cy, S, done) {
+      var t0 = performance.now();
+      (function f(now) {
+        var u = Math.min(1, (now - t0) / ms), k = dir > 0 ? ease(u) : 1 - u * u;
+        var s = Math.max(CELL, snap(CELL + (S - CELL) * k));
+        place(cx, cy, s);
+        if (u < 1) requestAnimationFrame(f); else done();
+      })(t0);
     }
-    setInterval(swap, 2600);
+    function next() {
+      if (!vis) { setTimeout(next, 600); return; }
+      var p = pool[idx % pool.length], sl = SLOTS[slot % SLOTS.length], S = size();
+      var W = hero.clientWidth, H = hero.clientHeight;
+      if (W < 700) sl = [[0.74, 0.26], [0.22, 0.72]][slot % 2];
+      var cx = Math.max(S / 2 + 8, Math.min(W - S / 2 - 8, W * sl[0])), cy = Math.max(S / 2 + 80, Math.min(H - S / 2 - 8, H * sl[1]));
+      idx++; slot++;
+      img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p.i + '.webp'; img.alt = p.n + ': ' + p.t;
+      pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p.s + '/'); pop.setAttribute('aria-label', p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
+      pop.style.setProperty('--c', p.c); pop.style.opacity = '1'; place(cx, cy, CELL);
+      run(1, 1100, cx, cy, S, function () {
+        (function hold(t) { if (hover || !vis) return setTimeout(function () { hold(0); }, 250); if (t < 3200) return setTimeout(function () { hold(t + 100); }, 100);
+          run(-1, 800, cx, cy, S, function () { pop.style.opacity = '0'; pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; setTimeout(next, 700); }); })(0);
+      });
+    }
+    pop.addEventListener('mouseenter', function () { hover = true; }); pop.addEventListener('mouseleave', function () { hover = false; });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(hero);
+    if (reduce) { var p0 = pool[0], S0 = size(); img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p0.i + '.webp'; pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p0.s + '/'); pop.style.opacity = '1'; place(hero.clientWidth * 0.8, hero.clientHeight * 0.32, S0); return; }
+    pop.style.opacity = '0'; setTimeout(next, 900);
   })();
 
-  var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [46, 46, 50]);
+  // CTA headline: the last word backspaces and types the next one
+  (function () {
+    var el = d.querySelector('.cta-word'); if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var words = el.getAttribute('data-words').split('|'), wi = 0, txt = words[0], going = false, vis = false;
+    function step() {
+      if (!vis) { going = false; return; }
+      var target = words[(wi + 1) % words.length];
+      if (txt.length > 0 && !target.startsWith(txt)) { txt = txt.slice(0, -1); el.textContent = txt || '\u200b'; return setTimeout(step, 55); }
+      if (txt.length < target.length) { txt = target.slice(0, txt.length + 1); el.textContent = txt; return setTimeout(step, 95); }
+      wi = (wi + 1) % words.length; setTimeout(step, 1900);
+    }
+    new IntersectionObserver(function (en) {
+      vis = en[0].isIntersecting; if (vis && !going) { going = true; setTimeout(step, 1400); }
+    }).observe(el);
+  })();
+
+  var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [226, 66, 254]);
   var cc = d.querySelector('.cta-dither'); if (cc && cc.getContext) initDither(cc, [190, 38, 212]);
 
   // formats: capability list drives the image card
