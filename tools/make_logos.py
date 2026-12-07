@@ -53,7 +53,7 @@ def klir():
     im = Image.new("L", (W * 2, Hh * 2), 0)
     d = ImageDraw.Draw(im)
     k = 5.0  # scale of the 24x32 drop symbol
-    ox, oy = 40, 40 + 15 * k
+    ox, oy = 80, 40 + 15 * k
     # path: M0-15 C6-7 10-2 10 4 a10 10 0 0 1 -20 0 C-10-2 -6-7 0-15 Z
     pts = bezier((0, -15), (6, -7), (10, -2), (10, 4))
     for i in range(41):  # lower semicircle from (10,4) round to (-10,4)
