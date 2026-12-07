@@ -233,9 +233,10 @@ def proof():
 def story_card(w, depth, big=False):
     p = pre(depth)
     href = f"{p}work/{w['slug']}/"
-    return f"""<a class="story story-{w['slug']} reveal" href="{href}" aria-label="{e(w['name'])} case study" style="--c:{w['color']};--fg:{w['fg']}">
-  <div class="story-media"><img src="{p}assets/img/work/story-{w['slug'].split('-')[0]}.webp" alt="" loading="lazy"></div>
-  <span class="story-go">{ARROW}</span>
+    return f"""<a class="story story-{w['slug']} reveal" href="{href}" style="--c:{w['color']};--fg:{w['fg']}">
+  <div class="story-top"><h3>{e(w['title'])}</h3><p>{e(w['blurb'])}</p></div>
+  <div class="story-media"><img src="{p}assets/img/work/story-{w['slug'].split('-')[0]}.webp" alt="{e(w['name'])} {e(w['kind'].lower())} preview" loading="lazy"></div>
+  <div class="story-foot"><span class="story-brand">{e(w['name'])}</span><span class="story-go">{ARROW}</span></div>
 </a>"""
 
 
