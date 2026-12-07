@@ -302,7 +302,7 @@ EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
 
 def story_art(w, p):
     if w["slug"] == "brickanta-enterprise":
-        return f'<img src="{p}assets/img/work/story-brickanta.webp" alt="Brickanta brand system visuals" loading="lazy">'
+        return f'<iframe class="story-bk" data-w="1440" data-h="714" src="{p}assets/demos/brickanta-visuals/index.html#clip" title="Brickanta brand system visuals" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
     if w["slug"] == "klir":
         return KLIR_UI
     return f'<iframe class="story-embed" src="{p}assets/embeds/{EMBEDS[w["slug"]]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'

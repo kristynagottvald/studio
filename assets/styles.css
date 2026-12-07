@@ -156,7 +156,8 @@ section{position:relative}
 .story-brickanta-enterprise{grid-column:1/-1;min-height:0;background:#0e1f4c}
 .story-brickanta-enterprise .story-top h3{max-width:none}
 .story-brickanta-enterprise .story-media{min-height:0;margin:28px -34px 70px;display:block}
-.story-brickanta-enterprise .story-media img{position:static;width:100%;height:auto}
+.story-brickanta-enterprise .story-media{aspect-ratio:1440/714;overflow:hidden}
+.story-bk{position:absolute;left:0;top:0;width:1440px;height:714px;border:0;transform-origin:0 0;pointer-events:none;background:#0e1f4c;color-scheme:normal}
 .story:hover .story-media{transform:scale(1.04)}
 .story-foot{position:absolute;left:34px;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
 .story-brand{font-weight:700;font-size:26px;letter-spacing:-.035em}
