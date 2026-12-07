@@ -89,23 +89,27 @@
     function size() { var w = hero.clientWidth; return snap(Math.max(112, Math.min(300, Math.round(w * 0.2)))); }
     function snap(v) { return Math.round(v / CELL) * CELL; }
     function place(cx, cy, s) { window.__pop = { x: snap(cx - s / 2) + s / 2, y: snap(cy - s / 2) + s / 2, s: s, S: pop.__S || s }; pop.style.width = pop.style.height = s + 'px'; pop.style.left = snap(cx - s / 2) + 'px'; pop.style.top = snap(cy - s / 2) + 'px'; }
-    var pc = pop.querySelector('.hero-pop-img'), pctx = pc.getContext('2d'), mk = d.createElement('canvas'), mctx = mk.getContext('2d');
+    var vid = pop.querySelector('.hero-pop-vid'), pc = pop.querySelector('.hero-pop-img'), pctx = pc.getContext('2d'), mk = d.createElement('canvas'), mctx = mk.getContext('2d');
     var PB = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
     function ph(x, y) { var h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
     // the thumbnail keeps one fixed size; its image is revealed (and removed) cell by cell in a dither pattern, never scaled
-    function paint(k, S) {
+    function paint(k, S, tick) {
       var n = S / CELL; if (pc.width !== S) { pc.width = pc.height = S; mk.width = mk.height = n; }
       pctx.globalCompositeOperation = 'source-over'; pctx.clearRect(0, 0, S, S);
       if (k <= 0) return;
-      if (img.complete && img.naturalWidth) {
-        var iw = img.naturalWidth, ih = img.naturalHeight, c = Math.min(iw, ih);
-        pctx.drawImage(img, (iw - c) / 2, (ih - c) / 2, c, c, 0, 0, S, S);
-      }
+      var src = vid && vid.getAttribute('src') && vid.readyState >= 2 ? vid : img, iw = src === vid ? vid.videoWidth : img.naturalWidth, ih = src === vid ? vid.videoHeight : img.naturalHeight;
+      if (iw && ih && (src === vid || img.complete)) { var c = Math.min(iw, ih); pctx.drawImage(src, (iw - c) / 2, (ih - c) / 2, c, c, 0, 0, S, S); }
       var m = mctx.createImageData(n, n), e = 0.22, pk = [226, 66, 254];
       var pm = pctx.getImageData(0, 0, S, S), pd = pm.data;
       for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
         var th = PB[(y & 7) * 8 + (x & 7)] / 64 * 0.7 + ph(x, y) * 0.3, kk = k * (1 + e) - e * 0;
         var st = kk > th + e ? 2 : kk > th ? 1 : 0;
+        if (st === 2 && tick != null) { // fully revealed: the top-right and bottom-left corners keep morphing into the same cell pattern
+          var u = x / (n - 1), v = y / (n - 1), dd = Math.min(Math.hypot(1 - u, v), Math.hypot(u, 1 - v)) / 0.5;
+          var cc = Math.min(0.42, Math.pow(Math.max(0, 1 - dd), 1.3) * 0.9) * (0.8 + 0.2 * Math.sin(tick * 0.22 + (x + y) * 0.08));
+          var th2 = PB[(y & 7) * 8 + (x & 7)] / 64 * 0.55 + ph(x + (tick >> 1), y - (tick >> 2)) * 0.45;
+          if (cc > th2) st = 1;
+        }
         for (var yy = 0; yy < CELL; yy++) for (var xx = 0; xx < CELL; xx++) {
           var o = (((y * CELL + yy) * S) + x * CELL + xx) * 4;
           if (st === 0) pd[o + 3] = 0; else if (st === 1) { var pinkc = ph(y + 91, x + 17) < 0.5; pd[o] = pinkc ? pk[0] : 20; pd[o + 1] = pinkc ? pk[1] : 20; pd[o + 2] = pinkc ? pk[2] : 21; pd[o + 3] = 255; }
@@ -128,38 +132,19 @@
       if (W < 700) sl = [[0.74, 0.26], [0.22, 0.72]][slot % 2];
       var cx = Math.max(S / 2 + 8, Math.min(W - S / 2 - 8, W * sl[0])), cy = Math.max(S / 2 + 80, Math.min(H - S / 2 - 8, H * sl[1]));
       idx++; slot++; pop.__S = S; pop.classList.remove('full'); lab.textContent = p.l || p.n;
-      img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p.i + '.webp'; img.alt = p.n + ': ' + p.t;
+      var bs = (hero.getAttribute('data-base') || '') + 'assets/img/work/'; img.src = bs + p.i + '.webp';
+      if (vid) { if (p.a) { vid.src = bs + p.a + '.mp4'; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } else { vid.pause(); vid.removeAttribute('src'); vid.load(); } } img.alt = p.n + ': ' + p.t;
       pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p.s + '/'); pop.setAttribute('aria-label', p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
       pop.style.opacity = '1'; place(cx, cy, S); paint(0, S);
       run(1, 1100, cx, cy, S, function () {
         pop.classList.add('full');
-        (function hold(t) { if (hover || !vis) return setTimeout(function () { hold(0); }, 250); if (t < 3200) return setTimeout(function () { hold(t + 100); }, 100);
+        var tk = 0; (function hold(t) { paint(1, S, ++tk); if (hover || !vis) return setTimeout(function () { hold(0); }, 100); if (t < 3200) return setTimeout(function () { hold(t + 100); }, 100);
           pop.classList.remove('full'); run(-1, 800, cx, cy, S, function () { window.__pop = null; pop.style.opacity = '0'; pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; setTimeout(next, 700); }); })(0);
       });
     }
-    // top-right and bottom-left corners of the thumbnail dissolve into animated pink dither cells
-    (function () {
-      var cv = pop.querySelector('.hero-pop-dith'); if (!cv || reduce) return;
-      var cx = cv.getContext('2d'), B = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21], last = 0, tick = 0;
-      function hash(x, y, t) { var h = (x * 374761393 + y * 668265263 + t * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
-      (function f(now) {
-        requestAnimationFrame(f);
-        if (!vis || now - last < 90) return; last = now; tick++;
-        var n = Math.round(pop.clientWidth / CELL); if (n < 6) { if (cv.width) cv.width = 0; return; }
-        if (cv.width !== n) { cv.width = n; cv.height = n; }
-        cx.clearRect(0, 0, n, n);
-        for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
-          var u = x / (n - 1), v = y / (n - 1);
-          var dd = Math.min(Math.hypot(1 - u, v), Math.hypot(u, 1 - v)) / 0.62;
-          var pr = Math.min(0.6, Math.pow(Math.max(0, 1 - dd), 1.1) * 1.25);
-          var th = B[(y & 7) * 8 + (x & 7)] / 64 * 0.6 + hash(x, y, tick >> 1) * 0.4;
-          if (pr > th) { cx.fillStyle = 'rgb(226,66,254)'; cx.fillRect(x, y, 1, 1); } else if (pr * 2.3 > th) { cx.fillStyle = 'rgb(20,20,21)'; cx.fillRect(x, y, 1, 1); }
-        }
-      })(0);
-    })();
     pop.addEventListener('mouseenter', function () { hover = true; }); pop.addEventListener('mouseleave', function () { hover = false; });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(hero);
-    if (reduce) { pop.classList.add('full'); var p0 = pool[0], S0 = size(); img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p0.i + '.webp'; pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p0.s + '/'); pop.style.opacity = '1'; place(hero.clientWidth * 0.8, hero.clientHeight * 0.32, S0); img.onload = function () { paint(1, S0); }; if (img.complete) paint(1, S0); return; }
+    if (reduce) { pop.classList.add('full'); var p0 = pool[0], S0 = size(); img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p0.i + '.webp'; pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p0.s + '/'); pop.style.opacity = '1'; place(hero.clientWidth * 0.8, hero.clientHeight * 0.32, S0); img.onload = function () { paint(1, S0, 0); }; if (img.complete) paint(1, S0, 0); return; }
     pop.style.opacity = '0'; setTimeout(next, 900);
   })();
 

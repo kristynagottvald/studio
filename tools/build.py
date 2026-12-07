@@ -179,7 +179,7 @@ def header(depth, active=""):
     <div class="nav-links">
       {a('work/', 'Work', 'work')}
       {a('about/', 'About', 'about')}
-      <a href="{p}#formats">Capabilities</a>
+      <a href="{p}#formats">Services</a>
     </div>
     <div class="nav-actions">
       <a class="nav-btn nav-btn-light" href="{p}work/">See our work</a>
@@ -330,10 +330,10 @@ def page_home():
     out += header(d)
     import json as _json
     LBL = {"thread-conference-landing": "Thread Conference", "thread-live-session": "Thread Live Session"}
-    pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"])) for k in WORK], ensure_ascii=False)
+    pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], a=("sq-" + k["img"] + "-loop") if os.path.exists(os.path.join(ROOT, "assets/img/work/sq-" + k["img"] + "-loop.mp4")) else "", n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"])) for k in WORK], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
-  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-img" aria-hidden="true"></canvas><canvas class="hero-pop-dith" aria-hidden="true"></canvas><span class="hero-pop-label"></span></a>
+  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><video class="hero-pop-vid" muted playsinline loop preload="auto" aria-hidden="true"></video><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-label"></span></a>
   <div class="hero-inner">
     <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
@@ -379,7 +379,7 @@ def page_home():
   <div class="wrap formats-grid">
     <div class="formats-card">
       <h2 class="formats-title reveal">Every format your brand needs</h2>
-      <ul class="cap-list" role="tablist" aria-label="Capabilities">{cap_items}</ul>
+      <ul class="cap-list" role="tablist" aria-label="Services">{cap_items}</ul>
       <div class="formats-actions">
         <a class="btn btn-dark btn-lg" href="contact/">Let\u2019s connect</a>
         <a class="btn btn-soft btn-lg" href="work/">See our work</a>
