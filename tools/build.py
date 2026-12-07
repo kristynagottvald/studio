@@ -9,7 +9,7 @@ import os, html, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "Vald Studio"
 TAGLINE = "An independent creative studio that gives shape to brands."
-CTA_HEAD = "Design for what’s next"
+CTA_HEAD = "Design for what’s next."
 e = html.escape
 
 ARROW = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -211,7 +211,7 @@ def cta(depth, kicker="Ready when you are"):
   <canvas class="cta-dither" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow reveal">{kicker}</p>
-    <h2 class="cta-head reveal" aria-label="{CTA_HEAD}">Design for what’s <span class="cta-word" data-words="next|possible|ahead" aria-hidden="true">next</span></h2>
+    <h2 class="cta-head reveal" aria-label="{CTA_HEAD}">Design for what’s <span class="cta-word" data-words="next|possible|ahead" aria-hidden="true">next</span>.</h2>
     <a class="btn btn-dark btn-lg reveal" href="{p}contact/">Let’s talk {ARROW}</a>
   </div>
 </section>
@@ -393,7 +393,7 @@ def page_home():
 <section class="formats" id="formats">
   <div class="wrap formats-grid">
     <div class="formats-card">
-      <h2 class="formats-title reveal">Every format your brand needs</h2>
+      <h2 class="formats-title reveal">Every format your brand needs.</h2>
       <ul class="cap-list" role="tablist" aria-label="Services">{cap_items}</ul>
       <div class="formats-actions">
         <a class="btn btn-dark btn-lg" href="contact/">Let\u2019s connect</a>
@@ -563,7 +563,7 @@ def page_contact():
       <p class="contact-note reveal">Tell us what you’re building and where it needs to go. We’ll take it from there.</p>
     </div>
     <form class="form reveal" id="contact-form" novalidate>
-      <h2 class="form-title">Tell us about you</h2>
+      <h2 class="form-title">Tell us about you.</h2>
       <label class="field"><span>My name is*</span><input type="text" name="name" autocomplete="name" required></label>
       <label class="field"><span>My email is*</span><input type="email" name="email" autocomplete="email" required></label>
       <label class="field field-select"><span>I want to</span>
@@ -596,6 +596,13 @@ def page_contact():
 
 def write(path, content):
     full = os.path.join(ROOT, path)
+    if path.endswith("index.html"):
+        url = "https://kristynagottvald.github.io/studio/" + path[: -len("index.html")]
+        content = content.replace(
+            '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="canonical" href="%s">' % url,
+            1,
+        )
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(content)
