@@ -269,6 +269,14 @@ function drawLogo(ctx, x, y, k, color, rot) {
   fillStroke(ctx, pWord, color, 10.2); ctx.restore();
 }
 function drawAttentive(ctx, x, y, w, color) { const k = w / ATT_W; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = color; ctx.fill(pAtt, 'evenodd'); ctx.restore(); }
+/* Attentive × Thread lockup: Attentive left, Thread right, in the brand lockup proportions. Returns its height. */
+const LK_W = 5274, LK_H = 918;
+function drawLockup(ctx, x, y, w, color, rot) {
+  const k = w / LK_W, aw = 2384 * k, ah = aw * ATT_H / ATT_W;
+  drawAttentive(ctx, x, y + 570 * k - ah / 2, aw, color);
+  drawLogo(ctx, x + (2384 + 405) * k, y, k, color, rot);
+  return LK_H * k;
+}
 
 /* ===== text ===== */
 const serifFont = (size, it) => (it ? 'italic ' : '') + size + "px 'Instrument Serif', Georgia, serif";
@@ -374,8 +382,8 @@ function ticker(ctx, c, dir, text) {
 function sIntro(ctx, c) {
   const { th, t, still } = c; grid(ctx, c);
   ticker(ctx, c, -1, S.tickL); ticker(ctx, c, 1, S.tickR);
-  const lw = 1000, k = lw / 2485, lh = 918 * k, top = 168 + (still ? 0 : 3 * sway(t, 0.3));
-  drawLogo(ctx, W / 2 - lw / 2, top, k, th.fg, still ? 0 : 0.012 * sway(t, 0));
+  const lw = 1500, k = lw / LK_W, lh = LK_H * k, top = 190 + (still ? 0 : 3 * sway(t, 0.3));
+  drawLockup(ctx, W / 2 - lw / 2, top, lw, th.fg, still ? 0 : 0.012 * sway(t, 0));
   let y = top + lh + 56;
   if (S.introTag) { tag(ctx, S.introTag.toUpperCase(), W / 2, y, 58, 22, th.fg, { center: true, pad: 30, ls: 5 }); y += 58 + 34; }
   if (S.introSub) serifText(ctx, S.introSub, W / 2, y + 48, 68, th.fg, { it: true, align: 'center' });
@@ -454,8 +462,7 @@ function sSession(ctx, c) {
   ctx.save(); ctx.font = sansFont(17, 600); setLS(ctx, 3); const rl = wrapText(ctx, (S.sRole || '').toUpperCase(), 2 * cw - 72); ctx.restore();
   rl.slice(0, 4).forEach((l, i) => sansText(ctx, l, X(0) + 30, nb + (nl.length - 1) * nf * 0.92 + 46 + i * 26, 17, th.fg, { wt: 600, ls: 3 }));
   // logo and Attentive in the two bottom right cells
-  const lk = 190 / 2485; drawLogo(ctx, X(5) + (cw - 190) / 2, Y(3) + rh / 2 - 918 * lk / 2, lk, th.fg, still ? 0 : 0.012 * sway(t, 0));
-  drawAttentive(ctx, X(5) + (cw - 170) / 2, Y(4) + rh / 2 - 14, 170, th.fg);
+  { const lw = cw - 40, lh = LK_H * lw / LK_W; drawLockup(ctx, X(5) + 20, Y(3) + rh / 2 - lh / 2, lw, th.fg, still ? 0 : 0.012 * sway(t, 0)); }
   // the card: yellow, hard black shadow, the title on two lines in the serif, the session label bottom left
   const kx = X(1), ky = Y(0), kw = 5 * cw, kh = 3 * rh, sx = 10;
   ctx.save(); ctx.fillStyle = DARK; ctx.fillRect(kx + sx, ky + sx, kw, kh); ctx.fillStyle = hi; ctx.fillRect(kx, ky, kw, kh); ctx.strokeStyle = DARK; ctx.lineWidth = 2; ctx.strokeRect(kx + 1, ky + 1, kw - 2, kh - 2); ctx.restore();
