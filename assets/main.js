@@ -35,6 +35,25 @@
     host.addEventListener('blur', stop);
   });
 
+  // formats: capability list drives the image card
+  var caps = [].slice.call(d.querySelectorAll('.cap')), slides = [].slice.call(d.querySelectorAll('.cap-slide'));
+  if (caps.length) {
+    var cur = 0, timer = null, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var show = function (i) {
+      cur = i;
+      caps.forEach(function (c, k) { c.classList.toggle('on', k === i); c.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); s.tabIndex = k === i ? 0 : -1; });
+    };
+    var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
+    caps.forEach(function (c, k) {
+      ['mouseenter', 'focus', 'click'].forEach(function (ev) { c.addEventListener(ev, function () { stop(); show(k); }); });
+    });
+    var host = d.querySelector('.formats');
+    if (!still && 'IntersectionObserver' in window) new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { if (!timer) timer = setInterval(function () { show((cur + 1) % caps.length); }, 3600); } else stop();
+    }).observe(host);
+  }
+
   // contact form
   var form = d.getElementById('contact-form');
   if (!form) return;

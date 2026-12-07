@@ -116,15 +116,13 @@ PILLARS = [
     ("Drive execution.", "We partner with marketing and product teams to guide high-stakes projects across the finish line."),
 ]
 
-SERVICES = [
-    ("Brand identity & systems", "Logos, type, colour and pattern languages, built as living systems with the guidelines to match."),
-    ("Web & landing pages", "Campaign sites, product pages and conference sites, designed and prototyped in code."),
-    ("Motion & film", "Brand films, product explainers, broadcast screens and social motion, made to loop and ship."),
-    ("Campaign & social creative", "High-volume ad, email and social assets that stay on brand at any speed."),
-    ("AI-native production", "Coordinated AI agents and connected toolchains for research, design, code, motion and ops."),
-    ("Product & demo storytelling", "Dashboards, product UI and demo visuals that make complex software easy to grasp."),
-    ("Events & live experiential", "Stage graphics, live screens and on-site experiences that extend the brand into the room."),
-    ("Creative direction", "Senior art direction and project leadership across the whole brief, from idea to artifact."),
+CAPS = [  # (title, caption, image, link, object-position)
+    ("Brand identity & systems", "Pattern languages and visual systems built to scale.", "cap-brand", "work/reprise/", "100% 0"),
+    ("Web & landing pages", "Landing pages that show the product doing its job.", "klir", "work/klir/", "30% center"),
+    ("Motion & film", "Motion that carries a brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
+    ("Campaign & social", "High-volume ad and social creative that stays on brand.", "cap-social", "work/", "center"),
+    ("Product & demo stories", "Product stories and demo visuals that make software easy to grasp.", "cap-product", "work/reprise/", "center"),
+    ("Live & experiential", "Live screens and stage graphics that extend the brand into the room.", "thread-live", "work/thread-live-session/", "center"),
 ]
 
 # ---------------------------------------------------------------- templates
@@ -239,10 +237,13 @@ def page_home():
         f'<article class="pillar reveal"><span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
     )
-    services = "".join(
-        f'<li class="reveal"><h3>{e(h)}</h3><p>{e(t)}</p></li>' for h, t in SERVICES
-    )
     stories = "".join(story_card(BY[s], d) for s in FEATURED)
+    cap_items = "".join(
+        f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
+        for i, (t, c, im, ln, pos) in enumerate(CAPS))
+    cap_slides = "".join(
+        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}"><img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}" style="object-position:{pos}"><span class="cap-caption">{e(c)}</span></a>'
+        for i, (t, c, im, ln, pos) in enumerate(CAPS))
     out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d, body=' class="home"')
     out += header(d)
     def fl(slug, cls):
@@ -294,11 +295,17 @@ def page_home():
   </div>
 </section>
 
-<section class="services">
-  <div class="wrap">
-    <p class="eyebrow">Capabilities</p>
-    <h2 class="h2 reveal">One studio. Every format the brief needs.</h2>
-    <ul class="service-grid">{services}</ul>
+<section class="formats">
+  <div class="wrap formats-grid">
+    <div class="formats-card">
+      <h2 class="formats-title reveal">Every format your brand needs.</h2>
+      <ul class="cap-list" role="tablist" aria-label="Capabilities">{cap_items}</ul>
+      <div class="formats-actions">
+        <a class="btn btn-dark btn-lg" href="contact/">Let\u2019s connect</a>
+        <a class="btn btn-soft btn-lg" href="work/">See our work</a>
+      </div>
+    </div>
+    <div class="formats-media">{cap_slides}</div>
   </div>
 </section>
 """
