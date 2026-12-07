@@ -107,12 +107,16 @@ SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study sl
     ("klir", 30, "klir", "Klir"),
     ("reprise", 34, "reprise", "Reprise"),
     ("postmark", 46, "postmark-awards", "Postmark Awards"),
+    ("canadian-tire", 44, None, "Canadian Tire"),
+    ("tims", 30, None, "Tim Hortons"),
+    ("shopify", 38, None, "Shopify"),
 ]
 
 
 def logo_links(prefix, case_prefix):
     return "".join(
-        f'<a class="wm" href="{case_prefix}{slug}/" aria-label="{label}"><img src="{prefix}assets/img/logos/{f}.png" alt="" style="height:{h}px" loading="lazy"></a>'
+        (f'<a class="wm" href="{case_prefix}{slug}/" aria-label="{label}">' if slug else f'<span class="wm" role="img" aria-label="{label}">')
+        + f'<img src="{prefix}assets/img/logos/{f}.png" alt="" style="height:{h}px" loading="lazy">' + ("</a>" if slug else "</span>")
         for f, h, slug, label in SHOWCASE
     )
 

@@ -108,10 +108,10 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 /* sections */
 section{position:relative}
 .showcase{padding:clamp(56px,8vw,110px) 0 clamp(24px,4vw,48px)}
-.wm-row{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.wm{display:flex;align-items:center;justify-content:center;min-height:130px;padding:20px 14px;border-right:1px solid var(--line);transition:background .25s}
+.wm-row{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.wm{display:flex;align-items:center;justify-content:center;min-height:130px;padding:20px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}
 .wm img{width:auto;max-width:82%;opacity:.72;transition:opacity .25s,transform .4s var(--ease)}
-.wm:last-child{border-right:0}
+.wm:nth-child(5n){border-right:0}
 .wm:hover{background:#efe7db}
 .wm:hover img{opacity:1;transform:scale(1.04)}
 
