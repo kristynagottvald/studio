@@ -253,6 +253,10 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 .case-block .eyebrow{margin-bottom:16px}
 .case-block p:not(.eyebrow){font-size:clamp(19px,1.9vw,24px);line-height:1.45;letter-spacing:-.015em}
 .case-brand{color:#3a3a3e}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
+.stats li{border-top:2px solid var(--ink);padding-top:14px}
+.stats strong{display:block;font-size:clamp(34px,4vw,54px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.stats span{display:block;margin-top:10px;font-size:15px;color:#3a3a3e}
 .svc{display:flex;flex-wrap:wrap;gap:10px}
 .svc li{padding:10px 16px;border:1.5px solid var(--ink);font-size:15px;font-weight:600;letter-spacing:-.005em;line-height:1}
 .points{margin-top:28px;display:grid;gap:0;border-top:1px solid var(--line)}

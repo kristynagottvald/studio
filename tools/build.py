@@ -440,6 +440,10 @@ def page_case(w):
     i = WORK.index(w)
     nxt = WORK[(i + 1) % len(WORK)]
     points = "".join(f"<li>{e(x)}</li>" for x in w["points"])
+    res = ""
+    if w.get("results"):
+        res = '<div class="case-block reveal"><p class="eyebrow">Results</p><ul class="stats">' + "".join(
+            f'<li><strong>{e(v)}</strong><span>{e(l)}</span></li>' for v, l in w["results"]) + "</ul></div>"
     svc = "".join(f"<li>{e(x.strip()[:1].upper() + x.strip()[1:])}</li>" for x in w["services"].split(","))
     gallery = ""
     if w.get("gallery"):
@@ -493,6 +497,7 @@ def page_case(w):
     <div class="case-block reveal"><p class="eyebrow">The brand</p><p class="case-brand">{e(w['brand'])}</p></div>
     <div class="case-block reveal"><p class="eyebrow">The challenge</p><p>{e(w['challenge'])}</p></div>
     <div class="case-block reveal"><p class="eyebrow">Our solution</p><p>{e(w['solution'])}</p><ul class="points">{points}</ul></div>
+    {res}
   </div>
 </section>
 {gallery}
