@@ -21,7 +21,7 @@ WORK = [
     dict(
         slug="wave", name="Wave", kind="Tax software", color="#1f4bff", fg="#fff",
         title="File your taxes without fear.",
-        blurb="Origami creatures, folded from tax paperwork, for Wave’s tax-season landing page.",
+        blurb="Wave found peace in tax season through an origami-inspired campaign.",
         img="wave", services="Web design, 3D, creative coding", format="Landing page",
         live="https://kristynagottvald.github.io/sandbox/wave-tax-landing-origami/",
         brand="Wave makes small business software that keeps money organized: accounting, receipt scanning and tax-ready reports for entrepreneurs who would rather be running their business than their spreadsheets.",
