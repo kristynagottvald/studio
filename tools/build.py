@@ -124,7 +124,7 @@ PILLARS = [
 ]
 
 CAPS = [  # (title, caption, image, link, object-position)
-    ("Branding", "See how we build brand identities that scale.", "cap-brand", "work/reprise/", "100% 0"),
+    ("Branding", "See how we build brand identities that scale.", "cap-brand.svg", "work/reprise/", "100% 0"),
     ("Web Design", "See how Klir put its product front and center.", "klir", "work/klir/", "30% center"),
     ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
     ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "cap-social", "work/reprise/", "center"),
@@ -265,6 +265,8 @@ KLIR_UI = """<div class="kui" role="img" aria-label="Klir compliance dashboard">
 def cap_art(im, i):
     if im.startswith("embed:"):
         return f'<iframe class="cap-embed" src="assets/embeds/{im[6:]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
+    if im.endswith(".svg"):
+        return f'<img class="cap-svg" src="assets/img/work/{im}" alt="">'
     return f'<img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}">'
 
 

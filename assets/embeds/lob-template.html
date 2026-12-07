@@ -498,5 +498,31 @@ function draw() {
   drawLabel(761, 699, 220, 72, '{{OFFER}}', 817, lt - offerStart, 'offer');
 }
 </script>
+<script>
+/* dither-only render: the sketch is drawn as usual, then every frame is converted to an ordered-dither field of dots */
+(function () {
+  var B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
+           [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
+  var CELL = 5, orig = window.draw;
+  window.draw = function () {
+    orig.apply(this, arguments);
+    var cv = document.querySelector('canvas'); if (!cv) return;
+    var g = cv.getContext('2d'), w = cv.width, h = cv.height, d = g.getImageData(0, 0, w, h).data;
+    var cs = CELL * (w / 1400), cols = Math.ceil(w / cs), rows = Math.ceil(h / cs);
+    var px = [];
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
+      var x = Math.min(w - 1, Math.floor((i + 0.5) * cs)), y = Math.min(h - 1, Math.floor((j + 0.5) * cs)), k = (y * w + x) * 4;
+      if (d[k + 3] < 128) continue;
+      var lum = (0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2]) / 255;
+      var v = Math.min(1, 1.25 * Math.pow(lum, 1.05));
+      if (v > (B[j & 7][i & 7] + 0.5) / 64) px.push(i, j);
+    }
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
+    g.fillStyle = '#e9e7ee';
+    for (var n = 0; n < px.length; n += 2) g.fillRect(px[n] * cs, px[n + 1] * cs, cs - 1, cs - 1);
+    g.restore();
+  };
+})();
+</script>
 </body>
 </html>
