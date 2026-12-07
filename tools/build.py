@@ -551,7 +551,7 @@ def page_about():
   </div>
 </section>
 <section class="band">
-  <div class="wrap band-row reveal"><a class="ulink" href="../work/">See the work</a></div>
+  <div class="wrap band-row reveal">{stars()}<p>We’ve helped 100+ brands. Let us partner with yours.</p><a class="ulink" href="../work/">See the work</a></div>
 </section>
 """
     out += cta(d)
