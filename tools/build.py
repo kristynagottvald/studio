@@ -132,7 +132,7 @@ def pre(depth):
     return "../" * depth
 
 
-def head(title, desc, depth, extra=""):
+def head(title, desc, depth, extra="", body=""):
     p = pre(depth)
     full = f"{title} • {SITE}" if title else f"{SITE} • {TAGLINE}"
     return f"""<!DOCTYPE html>
@@ -152,7 +152,7 @@ def head(title, desc, depth, extra=""):
 <link rel="stylesheet" href="{p}assets/styles.css">
 <script>document.documentElement.classList.add('js')</script>
 {extra}</head>
-<body>
+<body{body}>
 """
 
 
@@ -232,10 +232,6 @@ def tile(w, depth):
 # ---------------------------------------------------------------- pages
 def page_home():
     d = 0
-    marquee = "".join(
-        f'<a class="m-item" href="work/{w["slug"]}/" tabindex="-1" aria-hidden="true"><img src="assets/img/work/{w["img"]}.webp" alt="" loading="lazy" width="960" height="540"></a>'
-        for w in WORK
-    )
     showcase = "".join(
         f'<a class="wm {cls}" href="work/{slug}/">{e(name)}</a>' for name, cls, slug in SHOWCASE
     )
@@ -247,22 +243,24 @@ def page_home():
         f'<li class="reveal"><h3>{e(h)}</h3><p>{e(t)}</p></li>' for h, t in SERVICES
     )
     stories = "".join(story_card(BY[s], d) for s in FEATURED)
-    out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d)
+    out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d, body=' class="home"')
     out += header(d)
+    def fl(slug, cls):
+        w = BY[slug]
+        return f'<a class="float {cls}" href="work/{slug}/" aria-label="{e(w["name"])} case study" style="--c:{w["color"]}"><img src="assets/img/work/{w["img"]}.webp" alt="{e(w["name"])}: {e(w["title"])}" width="960" height="540"><span>{e(w["name"])}</span></a>'
+    floats = fl("wave", "f1") + fl("brickanta-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
     out += f"""<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow reveal">Vald Studio — Independent creative studio</p>
-    <h1 class="hero-title reveal">An independent creative studio that gives <em>shape</em> to brands.</h1>
-    <div class="hero-row reveal">
-      <p class="lead">A full-service creative studio for brand identity, web, motion and campaign creative. Senior taste, startup pace, one accountable team from first idea to final file.</p>
-      <div class="hero-actions">
-        <a class="btn btn-dark btn-lg" href="contact/">Let’s talk {ARROW}</a>
-        <a class="btn btn-ghost btn-lg" href="work/">See our work</a>
-      </div>
+  <div class="hero-bg" aria-hidden="true"></div>
+  {floats}
+  <div class="hero-inner">
+    <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
+    <p class="hero-lead">A full-service creative studio for brand identity, web, motion and campaign creative. Senior taste, startup pace, one accountable team from first idea to final file.</p>
+    <div class="hero-actions">
+      <a class="btn btn-tan btn-lg" href="contact/">Let\u2019s talk</a>
+      <a class="btn btn-glass btn-lg" href="work/">See our work</a>
     </div>
-    {proof()}
+    <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
   </div>
-  <div class="marquee reveal" aria-label="Selected work"><div class="m-track">{marquee}{marquee}</div></div>
 </section>
 
 <section class="showcase">
