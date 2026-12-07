@@ -391,9 +391,6 @@ def page_work():
     out += f"""<section class="page-hero">
   <div class="wrap">
     <h1 class="page-title reveal">Our Work</h1>
-    <div class="hero-row reveal">
-      {proof()}
-    </div>
   </div>
 </section>
 <section class="tiles">
