@@ -456,7 +456,7 @@ def page_case(w):
   </div>
 </section>"""
     DEMO = {"wave": "wave/index.html", "klir": "klir/index.html", "brickanta-enterprise": "brickanta-visuals/index.html", "thread-conference-landing": "thread-conference-landing/index.html",
-            "thread-live-session": "thread-live-session/index.html", "postmark-awards": "postmark-awards/postmark-brand-visuals-sketch.html"}
+            "thread-live-session": "thread-live-session/index.html", "postmark-awards": "postmark-awards/postmark-hero.html"}
     if w["slug"] in DEMO:
         dw, dh = (1920, 1080) if w["slug"] == "thread-live-session" else (1440, 714) if w["slug"] == "brickanta-enterprise" else (1440, 810)
         media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("postmark-awards", "brickanta-enterprise", "thread-live-session") else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
