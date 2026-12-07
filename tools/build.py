@@ -493,7 +493,7 @@ def page_case(w):
 </section>
 <section class="case-body">
   <div class="wrap case-grid">
-    <div class="case-block reveal"><p class="eyebrow">What we were hired for</p><ul class="svc">{svc}</ul></div>
+    <div class="case-block reveal"><p class="eyebrow">Services provided</p><ul class="svc">{svc}</ul></div>
     <div class="case-block reveal"><p class="eyebrow">The brand</p><p class="case-brand">{e(w['brand'])}</p></div>
     <div class="case-block reveal"><p class="eyebrow">The challenge</p><p>{e(w['challenge'])}</p></div>
     <div class="case-block reveal"><p class="eyebrow">Our solution</p><p>{e(w['solution'])}</p><ul class="points">{points}</ul></div>
