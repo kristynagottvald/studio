@@ -48,7 +48,7 @@ WORK = [
         img="brickanta", services="Brand expression, web design, illustration, creative coding", format="Enterprise landing page",
         live="https://kristynagottvald.github.io/sandbox/brickanta-enterprise/",
         brand="Brickanta is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
-        challenge="On large projects, what was agreed lives in inboxes and in people’s heads, and it leaves when they do. Brickanta’s enterprise page had to make that invisible cost tangible, and make a new kind of tool feel safe to adopt.",
+        challenge="Brickanta needed to scale its identity to an enterprise look. We came in and did a full rebrand: a new logo, a new visual identity, and a cohesive look that shows how the product appears alongside the visual style, so product and brand read as one.",
         solution="The page opens on the promise, “One project record. Every team. Full control.”, then proves it with a real question and a cited answer. An industrial identity of angular type, coral against deep navy and cut-out construction illustration gives the product a physical, dependable presence, and problem and solution pairs speak to the frustrations project teams live with daily.",
         points=["A question and a cited answer as the proof moment", "Angular type and coral-on-navy illustration with real weight", "Problem and solution pairs written in the voice of project teams"],
     ),
