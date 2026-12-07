@@ -109,16 +109,12 @@
     }
     function sm(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
     // draw tile at centre (x, y), size s px; mix 0 = pure dither, 1 = full colour (dissolves in Bayer order)
-    function paint(t, x, y, s, mix, op, z) {
-      if (!t.ready) return;
-      var n = Math.max(8, Math.round(s / CELL)), cv = t.cv, key = n + '|' + Math.round(mix * 16);
-      if (t.key !== key) {
-      t.key = key;
-      if (cv.width !== n) { cv.width = cv.height = n; }
+    function build(t, n, lvl) {
+      var mix = lvl / 6, c = d.createElement('canvas'); c.width = c.height = n;
       if (off.width !== n) { off.width = off.height = n; }
       var iw = t.im.naturalWidth, ih = t.im.naturalHeight, m = Math.min(iw, ih);
       octx.drawImage(t.im, (iw - m) / 2, (ih - m) / 2, m, m, 0, 0, n, n);
-      var src = octx.getImageData(0, 0, n, n), dst = t.ctx.createImageData(n, n), sd = src.data, dd = dst.data, i = 0;
+      var src = octx.getImageData(0, 0, n, n), cx = c.getContext('2d'), dst = cx.createImageData(n, n), sd = src.data, dd = dst.data, i = 0;
       for (var yy = 0; yy < n; yy++) for (var xx = 0; xx < n; xx++, i += 4) {
         var th = (B[yy & 7][xx & 7] + 0.5) / 64, lum = (0.299 * sd[i] + 0.587 * sd[i + 1] + 0.114 * sd[i + 2]) / 255;
         if (mix > 0 && ((B[(yy + 3) & 7][(xx + 5) & 7] + 0.5) / 64) < mix) { dd[i] = sd[i]; dd[i + 1] = sd[i + 1]; dd[i + 2] = sd[i + 2]; }
@@ -126,9 +122,17 @@
         else { dd[i] = BG[0]; dd[i + 1] = BG[1]; dd[i + 2] = BG[2]; }
         dd[i + 3] = 255;
       }
-      t.ctx.putImageData(dst, 0, 0);
-      }
-      var st = cv.style; st.width = st.height = (n * CELL) + 'px'; st.left = snap(x - n * CELL / 2) + 'px'; st.top = snap(y - n * CELL / 2) + 'px';
+      cx.putImageData(dst, 0, 0); return c;
+    }
+    // each tile is dithered once per mix level at the spotlight size and cached; motion is a GPU transform only
+    function paint(t, x, y, s, mix, op, z) {
+      if (!t.ready) return;
+      var n = Math.max(8, Math.round(L.S / CELL)), cv = t.cv, st = cv.style;
+      if (t.n !== n) { t.n = n; t.cache = {}; t.lvl = -1; cv.width = cv.height = n; st.width = st.height = (n * CELL) + 'px'; st.left = st.top = '0px'; st.transformOrigin = '0 0'; }
+      var lvl = Math.round(mix * 6);
+      if (t.lvl !== lvl) { t.lvl = lvl; t.ctx.drawImage(t.cache[lvl] || (t.cache[lvl] = build(t, n, lvl)), 0, 0); }
+      var k = s / L.S;
+      st.transform = 'translate3d(' + (x - s / 2) + 'px,' + (y - s / 2) + 'px,0) scale(' + k + ')';
       st.opacity = op; st.zIndex = z; st.display = op > 0.01 ? 'block' : 'none';
     }
     var prog = 0, resting = true;      // prog: which tile is in the spotlight (fractional while gliding)
@@ -170,7 +174,7 @@
         if (now - t0 >= HOLD) { state = 'move'; t0 = now; from = Math.round(prog); resting = false; hidePop(); }
         return;
       }
-      if (now - (frame.d || 0) < 45) return; frame.d = now;
+      
       var u = Math.min(1, (now - t0) / MOVE);
       prog = from + (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
       if (u >= 1) { prog = (from + 1) % N; resting = true; draw(); showPop(tiles[Math.round(prog) % N]); state = 'hold'; t0 = now; return; }

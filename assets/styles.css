@@ -441,4 +441,4 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 
 /* hero tiles: dithered project images behind the single spotlight */
 .hero-stage{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.hero-tile{position:absolute;display:none;opacity:.5;image-rendering:pixelated;image-rendering:crisp-edges;transform:none}
+.hero-tile{position:absolute;display:none;will-change:transform,opacity;opacity:.5;image-rendering:pixelated;image-rendering:crisp-edges;transform:none}
