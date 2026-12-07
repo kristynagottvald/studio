@@ -39,6 +39,16 @@ h2.sec{font-size:60px;line-height:1.02;text-align:center;text-wrap:balance}
 .wh .act{margin-left:auto;display:flex;gap:17px}
 .wh .act .btn{height:49px;padding:0 24px}
 .wh .act .btn.ghost{padding:0 24px}
+/* nav sits on the same blue as the hero: white logo, white text, white buttons */
+.wh{background:var(--blue);color:#fff}
+.wh .logo img{filter:brightness(0) invert(1)}
+.wh ul a.cur{color:var(--pink)}
+.wh ul a:hover{color:var(--pink)}
+.wh .act .btn{background:#fff;border-color:#fff;color:var(--blue)}
+.wh .act .btn:hover{background:#e8f0ff;border-color:#e8f0ff}
+.wh .act .btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.wh .act .btn.ghost:hover{background:#fff;color:var(--blue)}
+.wh .burger svg path{stroke:#fff}
 .burger{display:none;margin-left:auto;background:none;border:0;width:40px;height:40px}
 
 /* HERO (new): full-bleed blue, paper creature stop motion */
