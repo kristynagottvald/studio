@@ -78,49 +78,101 @@
     window.addEventListener('resize', function () { size(); draw(last / 1000 || 2); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(cv);
   }
-  // hero: one project at a time grows out of a single dither pixel into a square thumbnail, then shrinks back; cycles through all
+  // hero: a diagonal cascade of project tiles, all dithered except the one in the spotlight; the cascade glides one step at a time and each tile resolves into full colour as it reaches the centre
   (function () {
     var hero = d.querySelector('.hero[data-pool]'), pop = hero && hero.querySelector('.hero-pop');
     if (!pop) return;
     var pool; try { pool = JSON.parse(hero.getAttribute('data-pool')); } catch (e) { return; }
-    var img = pop.querySelector('img'), lab = pop.querySelector('.hero-pop-label'), CELL = 4, idx = 0, slot = 0, vis = true, hover = false;
+    var base = hero.getAttribute('data-base') || '', CELL = 4, DOT = [226, 66, 254], BG = [20, 20, 21];
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var SLOTS = [[0.86, 0.3], [0.86, 0.72], [0.72, 0.5], [0.92, 0.5], [0.74, 0.22], [0.74, 0.8]];
-    function size() { var w = hero.clientWidth; return snap(Math.max(112, Math.min(300, Math.round(w * 0.2)))); }
+    var B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
+             [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
+    var img = pop.querySelector('img'), lab = pop.querySelector('.hero-pop-label');
+    var stage = d.createElement('div'); stage.className = 'hero-stage'; stage.setAttribute('aria-hidden', 'true'); hero.insertBefore(stage, pop);
+    var off = d.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
+    var N = pool.length;
+    var tiles = pool.map(function (p) {
+      var cv = d.createElement('canvas'); cv.className = 'hero-tile'; stage.appendChild(cv);
+      var im = new Image(); im.crossOrigin = 'anonymous';
+      var t = { p: p, cv: cv, ctx: cv.getContext('2d'), im: im, ready: false };
+      im.onload = function () { t.ready = true; draw(); };
+      im.src = base + 'assets/img/work/' + p.i + '.webp';
+      return t;
+    });
+    var L = { W: 0, H: 0, cx: 0, cy: 0, S: 0, vx: 0, vy: 0 };
     function snap(v) { return Math.round(v / CELL) * CELL; }
-    function place(cx, cy, s) { window.__pop = { x: snap(cx - s / 2) + s / 2, y: snap(cy - s / 2) + s / 2, s: s, S: pop.__S || s }; pop.style.width = pop.style.height = s + 'px'; pop.style.left = snap(cx - s / 2) + 'px'; pop.style.top = snap(cy - s / 2) + 'px'; }
-    // the selector box grows out of its bottom-left corner like a drag-to-size handle; the image scales with it (never cell-filled)
-    function box(L, B, s) { pop.style.width = pop.style.height = s + 'px'; pop.style.left = L + 'px'; pop.style.top = (B - s) + 'px'; window.__pop = { x: L + s / 2, y: B - s / 2, s: s, S: pop.__S || s }; }
-    function run(dir, ms, L, B, S, done) {
-      var t0 = performance.now();
-      (function f(now) {
-        var u = Math.min(1, (now - t0) / ms), k = dir > 0 ? 1 - Math.pow(1 - u, 3) : 1 - u * u * u;
-        if (dir < 0) k = 1 - Math.pow(u, 3);
-        box(L, B, Math.max(CELL, S * k));
-        if (u < 1) requestAnimationFrame(f); else done();
-      })(t0);
+    function layout() {
+      var W = hero.clientWidth, H = hero.clientHeight; L.W = W; L.H = H;
+      if (W < 760) { L.S = snap(Math.min(W * 0.5, 230)); L.cx = W * 0.5; L.cy = 92 + L.S / 2; L.vx = 0.62; L.vy = 0.42; }
+      else { L.S = snap(Math.max(220, Math.min(W * 0.3, H * 0.58, 440))); L.cx = W * 0.72; L.cy = H * 0.5; L.vx = 0.64; L.vy = 0.42; }
     }
-    function next() {
-      if (!vis) { setTimeout(next, 600); return; }
-      var p = pool[idx % pool.length], sl = SLOTS[slot % SLOTS.length], S = size();
-      var W = hero.clientWidth, H = hero.clientHeight;
-      if (W < 700) sl = [[0.74, 0.26], [0.22, 0.72]][slot % 2];
-      var cx = Math.max(S / 2 + 8, Math.min(W - S / 2 - 8, W * sl[0])), cy = Math.max(S / 2 + 80, Math.min(H - S / 2 - 40, H * sl[1])), L = snap(cx - S / 2), B = snap(cy + S / 2);
-      idx++; slot++; pop.__S = S; pop.classList.remove('full'); lab.textContent = p.l || p.n;
-      var bs = (hero.getAttribute('data-base') || '') + 'assets/img/work/'; img.src = bs + p.i + '.webp';
-      img.alt = p.n + ': ' + p.t;
-      pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p.s + '/'); pop.setAttribute('aria-label', p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
-      pop.style.opacity = '1'; box(L, B, CELL);
-      run(1, 700, L, B, S, function () {
-        pop.classList.add('full');
-        (function hold(t) { if (hover || !vis) return setTimeout(function () { hold(0); }, 100); if (t < 3200) return setTimeout(function () { hold(t + 100); }, 100);
-          pop.classList.remove('full'); run(-1, 600, L, B, S, function () { window.__pop = null; pop.style.opacity = '0'; pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; setTimeout(next, 700); }); })(0);
-      });
+    function sm(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+    // draw tile at centre (x, y), size s px; mix 0 = pure dither, 1 = full colour (dissolves in Bayer order)
+    function paint(t, x, y, s, mix, op, z) {
+      if (!t.ready) return;
+      var n = Math.max(8, Math.round(s / CELL)), cv = t.cv;
+      if (cv.width !== n) { cv.width = cv.height = n; }
+      if (off.width !== n) { off.width = off.height = n; }
+      var iw = t.im.naturalWidth, ih = t.im.naturalHeight, m = Math.min(iw, ih);
+      octx.drawImage(t.im, (iw - m) / 2, (ih - m) / 2, m, m, 0, 0, n, n);
+      var src = octx.getImageData(0, 0, n, n), dst = t.ctx.createImageData(n, n), sd = src.data, dd = dst.data, i = 0;
+      for (var yy = 0; yy < n; yy++) for (var xx = 0; xx < n; xx++, i += 4) {
+        var th = (B[yy & 7][xx & 7] + 0.5) / 64, lum = (0.299 * sd[i] + 0.587 * sd[i + 1] + 0.114 * sd[i + 2]) / 255;
+        if (mix > 0 && ((B[(yy + 3) & 7][(xx + 5) & 7] + 0.5) / 64) < mix) { dd[i] = sd[i]; dd[i + 1] = sd[i + 1]; dd[i + 2] = sd[i + 2]; }
+        else if (lum > th) { dd[i] = DOT[0]; dd[i + 1] = DOT[1]; dd[i + 2] = DOT[2]; }
+        else { dd[i] = BG[0]; dd[i + 1] = BG[1]; dd[i + 2] = BG[2]; }
+        dd[i + 3] = 255;
+      }
+      t.ctx.putImageData(dst, 0, 0);
+      var st = cv.style; st.width = st.height = (n * CELL) + 'px'; st.left = snap(x - n * CELL / 2) + 'px'; st.top = snap(y - n * CELL / 2) + 'px';
+      st.opacity = op; st.zIndex = z; st.display = op > 0.01 ? 'block' : 'none';
     }
-    pop.addEventListener('mouseenter', function () { hover = true; }); pop.addEventListener('mouseleave', function () { hover = false; });
+    var prog = 0, resting = true;      // prog: which tile is in the spotlight (fractional while gliding)
+    function draw() {
+      for (var i = 0; i < N; i++) {
+        var k = i - prog; k -= N * Math.round(k / N);                    // wrap into [-N/2, N/2]
+        var a = Math.abs(k), lead = sm(a);                                // 0 at the spotlight, 1 one step away
+        var s = snap(L.S * (1 - 0.58 * lead));
+        var x = L.cx + k * L.vx * L.S, y = L.cy + k * L.vy * L.S;
+        var mix = 1 - sm(a / 0.5);                                        // full colour only at the centre
+        var op = a < 1 ? 1 - 0.45 * lead : 0.55 * (1 - sm((a - 1.2) / (k < 0 ? 1.1 : 1.9)));
+        var hidden = resting && a < 0.01;                                 // the crisp spotlight layer takes over while at rest
+        paint(tiles[i], x, y, s, mix, hidden ? 0 : op, 10 - Math.round(a * 2));
+      }
+    }
+    function showPop(t) {
+      var S = L.S, x = snap(L.cx), y = snap(L.cy);
+      img.src = base + 'assets/img/work/' + t.p.i + '.webp'; img.alt = t.p.n + ': ' + t.p.t; lab.textContent = t.p.l || t.p.n;
+      pop.style.width = pop.style.height = S + 'px'; pop.style.left = snap(x - S / 2) + 'px'; pop.style.top = snap(y - S / 2) + 'px';
+      pop.setAttribute('href', base + 'work/' + t.p.s + '/'); pop.setAttribute('aria-label', t.p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
+      pop.style.opacity = '1'; pop.classList.add('full'); window.__pop = { x: x, y: y, s: S, S: S };
+    }
+    function hidePop() { pop.style.opacity = '0'; pop.classList.remove('full'); pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; window.__pop = null; }
+    layout(); draw();
+    window.addEventListener('resize', function () { layout(); draw(); if (resting) showPop(tiles[Math.round(prog) % N]); });
+    var vis = true, hover = false;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(hero);
-    if (reduce) { pop.classList.add('full'); var p0 = pool[0], S0 = size(); img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p0.i + '.webp'; pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p0.s + '/'); pop.style.opacity = '1'; place(hero.clientWidth * 0.8, hero.clientHeight * 0.32, S0); return; }
-    pop.style.opacity = '0'; setTimeout(next, 900);
+    pop.addEventListener('mouseenter', function () { hover = true; }); pop.addEventListener('mouseleave', function () { hover = false; });
+    function ready() { return tiles.every(function (t) { return t.ready; }); }
+    if (reduce) { (function w() { if (!ready()) return setTimeout(w, 100); draw(); showPop(tiles[0]); })(); return; }
+    var HOLD = 3400, MOVE = 1200, t0 = 0, last = 0, from = 0, state = 'wait';
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!vis || !ready()) return;
+      if (state === 'wait') { state = 'hold'; t0 = now; draw(); showPop(tiles[0]); return; }
+      var dt = now - last; last = now;
+      if (state === 'hold') {
+        if (hover) { t0 += dt; return; }
+        if (now - t0 >= HOLD) { state = 'move'; t0 = now; from = Math.round(prog); resting = false; hidePop(); }
+        return;
+      }
+      if (now - (frame.d || 0) < 33) return; frame.d = now;
+      var u = Math.min(1, (now - t0) / MOVE);
+      prog = from + (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+      if (u >= 1) { prog = (from + 1) % N; resting = true; draw(); showPop(tiles[Math.round(prog) % N]); state = 'hold'; t0 = now; return; }
+      draw();
+    }
+    requestAnimationFrame(frame);
   })();
 
   // case study hero: the real build runs in a fixed-size frame scaled to fit the page width
