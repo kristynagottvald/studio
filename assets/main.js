@@ -47,7 +47,7 @@
       cv.width = W; cv.height = H; img = ctx.createImageData(W, H);
     }
     function draw(t) {
-      var data = img.data, aspect = W / H, i = 0;
+      var data = img.data, aspect = W / H, i = 0, po = window.__pop;
       for (var y = 0; y < H; y++) {
         var ny = y / H;
         for (var x = 0; x < W; x++, i += 4) {
@@ -57,6 +57,8 @@
           var g1 = 1 - Math.min(1, Math.hypot(nx - 0.08 * aspect, ny - 0.95) * 1.5);
           var g2 = 1 - Math.min(1, Math.hypot(nx - 0.95 * aspect, ny - 0.1) * 1.6);
           v = v * 0.55 + Math.max(g1, g2) * 0.75 - 0.32;
+          if (cv.className.indexOf('hero-dither') > -1) { var rx = x / W; v *= Math.max(0, Math.min(1, (rx - 0.5) / 0.3)); }
+          if (po) { var dx = x * CELL + CELL / 2 - po.x, dy = y * CELL + CELL / 2 - po.y, R = po.S * 1.15, e = 1 - Math.hypot(dx, dy) / R; if (e > 0) v += 1.1 * (po.s / po.S) * e * e; }
           var th = (B[y & 7][x & 7] + 0.5) / 64;
           if (v > th) {
             data[i] = dot[0]; data[i + 1] = dot[1]; data[i + 2] = dot[2]; data[i + 3] = 255;
@@ -76,7 +78,77 @@
     window.addEventListener('resize', function () { size(); draw(last / 1000 || 2); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(cv);
   }
-  var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [46, 46, 50]);
+  // hero: one project at a time grows out of a single dither pixel into a square thumbnail, then shrinks back; cycles through all
+  (function () {
+    var hero = d.querySelector('.hero[data-pool]'), pop = hero && hero.querySelector('.hero-pop');
+    if (!pop) return;
+    var pool; try { pool = JSON.parse(hero.getAttribute('data-pool')); } catch (e) { return; }
+    var img = pop.querySelector('img'), lab = pop.querySelector('.hero-pop-label'), CELL = 4, idx = 0, slot = 0, vis = true, hover = false;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var SLOTS = [[0.86, 0.3], [0.86, 0.72], [0.72, 0.5], [0.92, 0.5], [0.74, 0.22], [0.74, 0.8]];
+    function size() { var w = hero.clientWidth; return snap(Math.max(112, Math.min(300, Math.round(w * 0.2)))); }
+    function snap(v) { return Math.round(v / CELL) * CELL; }
+    function place(cx, cy, s) { window.__pop = { x: snap(cx - s / 2) + s / 2, y: snap(cy - s / 2) + s / 2, s: s, S: pop.__S || s }; pop.style.width = pop.style.height = s + 'px'; pop.style.left = snap(cx - s / 2) + 'px'; pop.style.top = snap(cy - s / 2) + 'px'; }
+    // the selector box grows out of its bottom-left corner like a drag-to-size handle; the image scales with it (never cell-filled)
+    function box(L, B, s) { pop.style.width = pop.style.height = s + 'px'; pop.style.left = L + 'px'; pop.style.top = (B - s) + 'px'; window.__pop = { x: L + s / 2, y: B - s / 2, s: s, S: pop.__S || s }; }
+    function run(dir, ms, L, B, S, done) {
+      var t0 = performance.now();
+      (function f(now) {
+        var u = Math.min(1, (now - t0) / ms), k = dir > 0 ? 1 - Math.pow(1 - u, 3) : 1 - u * u * u;
+        if (dir < 0) k = 1 - Math.pow(u, 3);
+        box(L, B, Math.max(CELL, S * k));
+        if (u < 1) requestAnimationFrame(f); else done();
+      })(t0);
+    }
+    function next() {
+      if (!vis) { setTimeout(next, 600); return; }
+      var p = pool[idx % pool.length], sl = SLOTS[slot % SLOTS.length], S = size();
+      var W = hero.clientWidth, H = hero.clientHeight;
+      if (W < 700) sl = [[0.74, 0.26], [0.22, 0.72]][slot % 2];
+      var cx = Math.max(S / 2 + 8, Math.min(W - S / 2 - 8, W * sl[0])), cy = Math.max(S / 2 + 80, Math.min(H - S / 2 - 40, H * sl[1])), L = snap(cx - S / 2), B = snap(cy + S / 2);
+      idx++; slot++; pop.__S = S; pop.classList.remove('full'); lab.textContent = p.l || p.n;
+      var bs = (hero.getAttribute('data-base') || '') + 'assets/img/work/'; img.src = bs + p.i + '.webp';
+      img.alt = p.n + ': ' + p.t;
+      pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p.s + '/'); pop.setAttribute('aria-label', p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
+      pop.style.opacity = '1'; box(L, B, CELL);
+      run(1, 700, L, B, S, function () {
+        pop.classList.add('full');
+        (function hold(t) { if (hover || !vis) return setTimeout(function () { hold(0); }, 100); if (t < 3200) return setTimeout(function () { hold(t + 100); }, 100);
+          pop.classList.remove('full'); run(-1, 600, L, B, S, function () { window.__pop = null; pop.style.opacity = '0'; pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; setTimeout(next, 700); }); })(0);
+      });
+    }
+    pop.addEventListener('mouseenter', function () { hover = true; }); pop.addEventListener('mouseleave', function () { hover = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(hero);
+    if (reduce) { pop.classList.add('full'); var p0 = pool[0], S0 = size(); img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p0.i + '.webp'; pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p0.s + '/'); pop.style.opacity = '1'; place(hero.clientWidth * 0.8, hero.clientHeight * 0.32, S0); return; }
+    pop.style.opacity = '0'; setTimeout(next, 900);
+  })();
+
+  // case study hero: the real build runs in a fixed-size frame scaled to fit the page width
+  (function () {
+    var fr = d.querySelector('iframe.demo'); if (!fr) return;
+    var box = fr.parentNode, w = +fr.dataset.w, h = +fr.dataset.h;
+    var sk = +fr.dataset.skip || 0; box.style.aspectRatio = w + ' / ' + h; fr.style.width = w + 'px'; fr.style.height = (h + sk) + 'px'; fr.style.top = (-sk * 1) + 'px';
+    function fit() { var k = box.clientWidth / w; fr.style.transform = 'scale(' + k + ')'; fr.style.top = (-sk * k) + 'px'; }
+    fit(); window.addEventListener('resize', fit);
+  })();
+
+  // CTA headline: the last word backspaces and types the next one
+  (function () {
+    var el = d.querySelector('.cta-word'); if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var words = el.getAttribute('data-words').split('|'), wi = 0, txt = words[0], going = false, vis = false;
+    function step() {
+      if (!vis) { going = false; return; }
+      var target = words[(wi + 1) % words.length];
+      if (txt.length > 0 && !target.startsWith(txt)) { txt = txt.slice(0, -1); el.textContent = txt || '\u200b'; return setTimeout(step, 55); }
+      if (txt.length < target.length) { txt = target.slice(0, txt.length + 1); el.textContent = txt; return setTimeout(step, 95); }
+      wi = (wi + 1) % words.length; setTimeout(step, 1900);
+    }
+    new IntersectionObserver(function (en) {
+      vis = en[0].isIntersecting; if (vis && !going) { going = true; setTimeout(step, 1400); }
+    }).observe(el);
+  })();
+
+  var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [226, 66, 254]);
   var cc = d.querySelector('.cta-dither'); if (cc && cc.getContext) initDither(cc, [190, 38, 212]);
 
   // formats: capability list drives the image card
@@ -128,9 +200,8 @@
   function syncPick() { pick.hidden = intent.value !== 'schedule a call'; }
   intent.addEventListener('change', syncPick); syncPick();
 
-  function endpoint() { // assembled at runtime
-    return ['https://formsubmit.co/ajax/', ['kgottvald', 'gmail.com'].join('@')].join('');
-  }
+  var W3F_KEY = '5b95d91c-0230-4ea2-ab2e-0695781c7dfd'; // public key from web3forms.com; it only lets people send mail to the studio inbox
+  function endpoint() { return 'https://api.web3forms.com/submit'; }
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -150,10 +221,10 @@
       'I want to': intent.value,
       company: form.elements.company.value.trim(),
       message: form.elements.message.value.trim(),
-      _subject: 'New Vald Studio inquiry: ' + intent.value,
-      _replyto: form.elements.email.value.trim(),
-      _template: 'table',
-      _captcha: 'false'
+      access_key: W3F_KEY,
+      subject: 'New Vald Studio inquiry: ' + intent.value,
+      from_name: 'Vald Studio website',
+      replyto: form.elements.email.value.trim()
     };
     if (!pick.hidden && form.elements.preferred_time.value) {
       data['preferred time'] = form.elements.preferred_time.value;
@@ -165,10 +236,11 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
-      if (!r.ok || j.success === 'false' || j.success === false) throw new Error('fail');
+      if (!r.ok || String(j.success) !== 'true') { if (window.console) console.warn('Form service:', j.message || r.status); throw new Error('fail'); }
       thanks.hidden = false; form.reset(); syncPick();
     }); }).catch(function () {
-      err.textContent = 'Something went wrong. Please try again in a moment.'; err.hidden = false;
+      err.textContent = 'Something went wrong. Please try again in a moment, or email us directly at '; err.hidden = false;
+      var a = d.createElement('a'), m = ['kgottvald', 'gmail.com'].join('@'); a.href = 'mailto:' + m; a.textContent = m; err.appendChild(a); err.appendChild(d.createTextNode('.'));
     }).then(function () { send.disabled = false; send.style.opacity = ''; });
   });
   form.addEventListener('input', function (e) { var w = e.target.closest('.field'); if (w) w.classList.remove('invalid'); });

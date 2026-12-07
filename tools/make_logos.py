@@ -53,7 +53,7 @@ def klir():
     im = Image.new("L", (W * 2, Hh * 2), 0)
     d = ImageDraw.Draw(im)
     k = 5.0  # scale of the 24x32 drop symbol
-    ox, oy = 40, 40 + 15 * k
+    ox, oy = 80, 40 + 15 * k
     # path: M0-15 C6-7 10-2 10 4 a10 10 0 0 1 -20 0 C-10-2 -6-7 0-15 Z
     pts = bezier((0, -15), (6, -7), (10, -2), (10, 4))
     for i in range(41):  # lower semicircle from (10,4) round to (-10,4)
@@ -124,3 +124,7 @@ finish("reprise", cover.convert("L").point(lambda v: max(0, min(255, (v - 60) * 
 pm = Image.open(os.path.join(SB, "postmark-awards-case-study/thumb.png")).convert("RGB").crop((190, 120, 780, 310))
 mx = ImageChops.lighter(ImageChops.lighter(pm.getchannel("R"), pm.getchannel("G")), pm.getchannel("B"))
 finish("postmark", mx.point(lambda v: max(0, min(255, (v - 30) * 255 // 90))))
+
+# Clearco: dotted wordmark, black on white (supplied artwork)
+cc = Image.open(os.path.join(ROOT, "tools/src/clearco.png")).convert("L")
+finish("clearco", cc.point(lambda v: 255 - v))

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lob template sketch</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: transparent; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; width: 100% !important; height: auto !important; max-height: 100%; }
+</style>
+<script src="../vendor/p5.min.js"></script>
+</head>
+<body>
+<script>
+const LW = 4;
+
+const C = {
+  bg: '#F8E0F9',
+  shadow: 'rgba(255,255,255,0.07)',
+  editor: '#1F2149',
+  tabBar: '#2B2D6D',
+  tabEnd: '#30327A',
+  tabSep: '#3C3E8C',
+  pillTab: '#6459DB',
+  num: '#5C51D2',
+  mag: '#B042C2',
+  lime: '#C9DA6A',
+  blue: '#5049BC',
+  blue2: '#4B49B2',
+  card: '#D244DE',
+  panel: '#E084E9',
+  line: '#E176EA',
+  pale: '#E88EEE',
+  yellow: '#EAF265',
+  btn: '#4534F2',
+  btnDown: '#2A1BC4',
+  plus: '#9382F4',
+  mark: '#D048DB',
+  chip: '#D489E4',
+  chipInk: '#8F1A96'
+};
+
+const codeLines = [
+  [[276, 312, 'mag'], [317, 515, 'blue']],
+  [[276, 351, 'mag'], [357, 399, 'lime']],
+  [[300, 328, 'mag'], [333, 370, 'lime'], [375, 445, 'lime'], [450, 478, 'mag'], [484, 560, 'lime']],
+  [[276, 308, 'blue2']],
+  [[292, 319, 'mag'], [325, 388, 'lime'], [394, 488, 'lime'], [494, 521, 'mag'], [527, 598, 'lime']],
+  [[311, 331, 'blue'], [336, 356, 'mag'], [362, 446, 'lime']],
+  [[326, 353, 'blue'], [358, 431, 'blue']],
+  [[326, 394, 'blue'], [400, 483, 'blue']]
+];
+
+const codeY = [215, 245, 275, 306, 336, 366, 396, 425];
+const numY = [213, 245, 276, 335, 366, 396, 423];
+const numLabel = ['1', '2', '3', '4', '5', '6', '7'];
+const numOfLine = [0, 1, 2, -1, 3, 4, 5, 6];
+const tabPills = [[243, 297], [353, 402], [434, 480], [504, 549], [576, 620]];
+
+const segs = [];
+let typeEnd = 0;
+let urlStart = 0;
+let offerStart = 0;
+let cycleLen = 0;
+
+// interaction: each text block's selector pops on hover and toggles on click; clicking a purple tag sends it into the postcard
+const SELS = [
+  { x: 712, y: 420, w: 143, h: 60, ants: 'text1', target: 1, amt: 1, hov: 0 },
+  { x: 966, y: 554, w: 151, h: 54, ants: 'text2', target: 0, amt: 0, hov: 0 }
+];
+const SEL_PAD = 12;
+let mouseIn = false;
+let timeOff = 0;
+const hit = { url: null, offer: null };
+
+// marching-ants hover on the postcard's two text blocks and the square image
+const ANTS = {
+  text1: { x: 705, y: 420, w: 158, h: 60, r: 8, amt: 0 },
+  text2: { x: 959, y: 551, w: 165, h: 56, r: 8, amt: 0 },
+  image: { x: 712, y: 512, w: 185, h: 196, r: 6, amt: 0 }
+};
+
+function drawAnts(a, t) {
+  if (a.amt < 0.01) return;
+  const ctx = drawingContext;
+  push();
+  noFill();
+  stroke(C.yellow);
+  strokeWeight(LW);
+  strokeCap(ROUND);
+  ctx.globalAlpha = a.amt;
+  ctx.setLineDash([8, 10]);
+  ctx.lineDashOffset = -t * 20;
+  rect(a.x, a.y, a.w, a.h, a.r);
+  ctx.setLineDash([]);
+  ctx.lineDashOffset = 0;
+  ctx.globalAlpha = 1;
+  pop();
+}
+
+function curLt() {
+  return (((millis() / 1000 + timeOff) % cycleLen) + cycleLen) % cycleLen;
+}
+
+function inRect(px, py, r, pad) {
+  return r && px >= r.x - pad && px <= r.x + r.w + pad && py >= r.y - pad && py <= r.y + r.h + pad;
+}
+
+// a tag that is on its way out lingers for a moment while the other one takes its place
+const ghost = { url: null, offer: null };
+function ghostF(kind) {
+  const g = ghost[kind];
+  if (!g) return 0;
+  const p = (millis() / 1000 - g.t0) / 0.55;
+  if (p >= 1) { ghost[kind] = null; return 0; }
+  return g.f0 * (1 - easeInOut(p));
+}
+
+// how far each tag is into the postcard right now (0 at rest, 1 landed)
+function tagF(lt) {
+  return {
+    url: max(flight(lt - urlStart, false), ghostF('url')),
+    offer: max(flight(lt - offerStart, false), ghostF('offer'))
+  };
+}
+
+// a tag can be clicked whenever it sits at rest, even while the other one is in the postcard
+function tagAt(px, py, lt) {
+  const f = tagF(lt);
+  if (f.url < 0.02 && inRect(px, py, hit.url, 0)) return 'url';
+  if (f.offer < 0.02 && inRect(px, py, hit.offer, 0)) return 'offer';
+  return null;
+}
+
+function mousePressed() {
+  if (!mouseIn) return;
+  const lt = curLt();
+  const tag = tagAt(mouseX, mouseY, lt);
+  if (tag) {
+    // play this tag's own press and arc from the start; the other tag, if it is up, eases back out
+    const other = tag === 'url' ? 'offer' : 'url';
+    const fo = tagF(lt)[other];
+    if (fo > 0.001) ghost[other] = { t0: millis() / 1000, f0: fo };
+    timeOff = (tag === 'url' ? urlStart : offerStart) - millis() / 1000;
+    return false;
+  }
+  for (const s of SELS) {
+    if (inRect(mouseX, mouseY, s, SEL_PAD)) {
+      s.target = s.target ? 0 : 1;
+      return false;
+    }
+  }
+}
+
+window.addEventListener('mousemove', () => { mouseIn = true; });
+document.documentElement.addEventListener('mouseleave', () => { mouseIn = false; });
+
+function setup() {
+  createCanvas(1400, 890);
+  textFont('Arial');
+  let at = 0.4;
+  codeLines.forEach((line, i) => {
+    line.forEach((seg, j) => {
+      const dur = (seg[1] - seg[0]) / 420 + 0.05;
+      const swap = i === 4 && (j === 1 || j === 2) ? 'B' : null;
+      segs.push({ line: i, first: j === 0, x1: seg[0], x2: seg[1], col: seg[2], s: at, d: dur, swap: swap });
+      at += dur;
+    });
+    at += 0.14;
+  });
+  typeEnd = at;
+  urlStart = typeEnd + 2.4;
+  offerStart = urlStart + 3.4;
+  cycleLen = offerStart + 4;
+}
+
+function pill(x1, x2, y, h, col, a) {
+  noStroke();
+  const c = color(col);
+  c.setAlpha(a === undefined ? 255 : a);
+  fill(c);
+  rect(x1, y - h / 2, x2 - x1, h, min(h / 2, (x2 - x1) / 2));
+}
+
+function blend01(x) {
+  return x * x * (3 - 2 * x);
+}
+
+function drawGooey(m) {
+  const y = codeY[4];
+  const e = 3 * blend01(constrain(m * 2, 0, 1));
+  const t = 6 * blend01(m);
+  noStroke();
+  fill(C.lime);
+  rect(325, y - 6, 388 + e - 325, 12, 6);
+  rect(394 - e, y - 6, 488 - (394 - e), 12, 6);
+  if (m > 0) {
+    const ctx = drawingContext;
+    ctx.fillStyle = C.lime;
+    ctx.beginPath();
+    ctx.moveTo(380, y - 6);
+    ctx.bezierCurveTo(386, y - 6, 387, y - t, 391, y - t);
+    ctx.bezierCurveTo(395, y - t, 396, y - 6, 402, y - 6);
+    ctx.lineTo(402, y + 6);
+    ctx.bezierCurveTo(396, y + 6, 395, y + t, 391, y + t);
+    ctx.bezierCurveTo(387, y + t, 386, y + 6, 380, y + 6);
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+
+function drawEditor(lt, m, kB) {
+  noStroke();
+  fill(C.shadow);
+  rect(186, 146, 514, 354);
+
+  fill(C.editor);
+  rect(212, 121, 531, 353);
+
+  fill(C.tabBar);
+  rect(331, 121, 412, 53);
+  fill(C.tabEnd);
+  rect(634, 121, 109, 53);
+  fill(C.tabSep);
+  [421, 490, 562, 634].forEach(x => rect(x - LW / 2, 121, LW, 53));
+  fill(C.editor);
+  rect(212, 121, 119, 53);
+
+  tabPills.forEach((p, i) => pill(p[0], p[1], 146.5, 13, C.pillTab, i === 0 ? 255 : 235));
+
+  textAlign(LEFT, CENTER);
+  textSize(25);
+  textStyle(BOLD);
+  noStroke();
+  segs.forEach(sg => {
+    if (sg.first && numOfLine[sg.line] >= 0 && lt >= sg.s) {
+      const c = color(C.num);
+      c.setAlpha(255 * constrain((lt - sg.s) / 0.2, 0, 1));
+      fill(c);
+      text(numLabel[numOfLine[sg.line]], 243, numY[numOfLine[sg.line]]);
+    }
+  });
+
+  segs.forEach(sg => {
+    if (lt < sg.s) return;
+    const p = constrain((lt - sg.s) / sg.d, 0, 1);
+    const w = (sg.x2 - sg.x1) * p;
+    if (sg.swap === 'B' && m > 0) return;
+    if (w > 1) pill(sg.x1, sg.x1 + w, codeY[sg.line], 12, C[sg.col], 255 * min(1, p * 2.5));
+  });
+
+  if (m > 0) drawGooey(m);
+  pill(325, 488, codeY[4], 12, C.mag, 255 * kB);
+}
+
+function drawCropMarks() {
+  stroke(C.mark);
+  strokeWeight(LW);
+  strokeCap(SQUARE);
+  line(684, 351, 684, 372);
+  line(1177, 351, 1177, 372);
+  line(684, 752, 684, 772);
+  line(1177, 752, 1177, 772);
+  line(642, 389, 664, 389);
+  line(1197, 389, 1218, 389);
+  line(642, 730, 664, 730);
+  line(1197, 730, 1218, 730);
+}
+
+function drawHandle(x, y, s) {
+  fill(C.card);
+  stroke(C.yellow);
+  strokeWeight(LW);
+  rect(x - s / 2, y - s / 2, s, s);
+}
+
+function drawSelector(s) {
+  if (s.amt < 0.01) return;
+  const scx = s.x + s.w / 2;
+  const scy = s.y + s.h / 2;
+  push();
+  translate(scx, scy);
+  scale((1 + 0.045 * s.hov) * (0.94 + 0.06 * s.amt));
+  translate(-scx, -scy);
+  drawingContext.globalAlpha = s.amt;
+  noFill();
+  stroke(C.yellow);
+  strokeWeight(LW);
+  rect(s.x, s.y, s.w, s.h);
+  const hs = 13 + 3 * s.hov;
+  drawHandle(s.x, s.y, hs);
+  drawHandle(s.x + s.w, s.y, hs);
+  drawHandle(s.x, s.y + s.h, hs);
+  drawHandle(s.x + s.w, s.y + s.h, hs);
+  drawingContext.globalAlpha = 1;
+  pop();
+}
+
+function drawPostcard(t) {
+  noStroke();
+  fill(C.card);
+  rect(682, 388, 495, 344);
+
+  fill(C.line);
+  rect(930 - LW / 2, 411, LW, 287);
+
+  fill(C.panel);
+  rect(712, 512, 185, 196);
+
+  pill(717, 850, 434, 14, C.pale, 200);
+  pill(717, 800, 464, 14, C.pale, 200);
+
+  noFill();
+  stroke(C.yellow);
+  strokeWeight(LW);
+  rect(1087, 416, 61, 75, 3);
+
+  strokeWeight(LW);
+  for (let r = 0; r < 4; r++) {
+    beginShape();
+    for (let x = 1108; x <= 1177; x += 3) {
+      const y = 437 + r * 13 + 5.5 * sin((x - 1108) * TWO_PI / 69);
+      vertex(x, y);
+    }
+    endShape();
+  }
+
+  pill(971, 1112, 568, 14, C.pale, 200);
+  pill(971, 1061, 592, 14, C.pale, 200);
+
+  SELS.forEach(drawSelector);
+  drawAnts(ANTS.image, t);
+  drawAnts(ANTS.text1, t);
+  drawAnts(ANTS.text2, t);
+
+  noFill();
+  stroke(C.yellow);
+  strokeWeight(LW);
+  drawingContext.setLineDash([8, 10]);
+  drawingContext.lineDashOffset = -t * 20;
+  strokeCap(ROUND);
+  rect(967, 628, 166, 59, 8);
+  drawingContext.setLineDash([]);
+  drawingContext.lineDashOffset = 0;
+}
+
+function easeOutBack(x) {
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * pow(x - 1, 3) + c1 * pow(x - 1, 2);
+}
+
+function easeInOut(x) {
+  return x * x * (3 - 2 * x);
+}
+
+function pressAmount(u) {
+  if (u < 0 || u > 0.34) return 0;
+  if (u < 0.16) return easeInOut(u / 0.16);
+  return 1 - easeInOut((u - 0.16) / 0.18);
+}
+
+function flight(u, pop) {
+  if (u < 0.3 || u > 3.25) return 0;
+  if (u < 0.95) return pop ? easeOutBack((u - 0.3) / 0.65) : easeInOut((u - 0.3) / 0.65);
+  if (u < 2.6) return 1;
+  return 1 - easeInOut((u - 2.6) / 0.65);
+}
+
+function spacedWidth(str, sp) {
+  let w = 0;
+  for (let i = 0; i < str.length; i++) w += textWidth(str[i]) + (i < str.length - 1 ? sp : 0);
+  return w;
+}
+
+function spacedText(str, x, y, sp) {
+  let cx = x;
+  for (let i = 0; i < str.length; i++) {
+    text(str[i], cx, y);
+    cx += textWidth(str[i]) + sp;
+  }
+}
+
+function drawLinkIcon(cx, cy, col) {
+  push();
+  translate(cx, cy);
+  rotate(-QUARTER_PI);
+  scale(LW / 75);
+  noFill();
+  stroke(col);
+  strokeWeight(75);
+  strokeCap(ROUND);
+  line(81, -127, 151, -127);
+  arc(151, 0, 254, 254, -HALF_PI, HALF_PI);
+  line(151, 127, 81, 127);
+  line(-81, -127, -151, -127);
+  arc(-151, 0, 254, 254, HALF_PI, PI + HALF_PI);
+  line(-151, 127, -81, 127);
+  line(-117, 0, 124, 0);
+  pop();
+}
+
+function drawLabel(x, y, ow, oh, label, textX, u, kind) {
+  const bcx = x + ow / 2;
+  const bcy = y + oh / 2;
+  textStyle(BOLD);
+  textSize(26);
+  const tw0 = spacedWidth(label, 3.5);
+  const w = 56 + tw0 + 26;
+  const h = 66;
+  const gf = ghostF(kind);
+  const fTl = flight(u, false);
+  const f = max(fTl, gf);
+  const fs = gf > fTl ? gf : flight(u, true);
+  const press = pressAmount(u);
+  const cx = lerp(bcx, 1050, f);
+  const bob = 3 * sin(millis() / 1000 * 2.2 + (kind === 'url' ? 0 : PI)) * (1 - constrain(f, 0, 1));
+  const cy = lerp(bcy, 657.5, f) - 70 * sin(PI * constrain(f, 0, 1)) + bob;
+  hit[kind] = { x: cx - w / 2, y: cy - h / 2, w: w, h: h };
+  const cw = lerp(w, 170, fs);
+  const ch = lerp(h, 63, fs);
+  const a1 = 1 - constrain(f / 0.45, 0, 1);
+  const a2 = constrain((f - 0.55) / 0.45, 0, 1);
+  push();
+  translate(cx, cy);
+  scale(1 - 0.06 * press);
+  noStroke();
+  fill(lerpColor(lerpColor(color(C.btn), color(C.btnDown), press), color(C.yellow), constrain(f, 0, 1)));
+  rect(-cw / 2, -ch / 2, cw, ch, 10);
+
+  if (a1 > 0) {
+    drawingContext.globalAlpha = a1;
+    stroke(C.plus);
+    strokeWeight(LW);
+    strokeCap(SQUARE);
+    line(-w / 2 + 17, 0, -w / 2 + 39, 0);
+    line(-w / 2 + 28, -11, -w / 2 + 28, 11);
+    noStroke();
+    fill(255);
+    textStyle(BOLD);
+    textSize(26);
+    textAlign(LEFT, CENTER);
+    spacedText(label, -w / 2 + 56, 1, 3.5);
+  }
+
+  if (a2 > 0) {
+    drawingContext.globalAlpha = a2;
+    textAlign(LEFT, CENTER);
+    noStroke();
+    fill(C.card);
+    if (kind === 'url') {
+      textStyle(BOLD);
+      textSize(25);
+      const tw = spacedWidth('/', 5) + 10 + spacedWidth('URL', 5);
+      const left = -(46 + tw) / 2;
+      drawLinkIcon(left + 15, 0, C.card);
+      noStroke();
+      fill(C.card);
+      spacedText('/', left + 46, 1, 5);
+      spacedText('URL', left + 46 + spacedWidth('/', 5) + 5 + 5, 1, 5);
+    } else {
+      textStyle(BOLD);
+      textSize(25);
+      const tw = spacedWidth('20% OFF', 4);
+      spacedText('20% OFF', -tw / 2, 1, 4);
+    }
+  }
+  drawingContext.globalAlpha = 1;
+  pop();
+}
+
+function draw() {
+  const t = millis() / 1000;
+  const lt = curLt();
+  const dt = min(deltaTime / 1000, 0.1);
+  const over = (a, pad) => mouseIn && inRect(mouseX, mouseY, a, pad);
+  const overTag = mouseIn && tagAt(mouseX, mouseY, lt);
+  const k1 = min(1, dt * 12);
+  const k2 = min(1, dt * 14);
+  let overSel = false;
+  SELS.forEach((s) => {
+    const o = over(s, SEL_PAD);
+    if (o) overSel = true;
+    s.amt += (s.target - s.amt) * k1;
+    // selector showing: it pops on hover. Selector removed: marching ants appear on hover instead
+    s.hov += ((o && s.target ? 1 : 0) - s.hov) * k2;
+    ANTS[s.ants].amt += ((over(ANTS[s.ants], 0) && !s.target ? 1 : 0) - ANTS[s.ants].amt) * k2;
+  });
+  ANTS.image.amt += ((over(ANTS.image, 0) ? 1 : 0) - ANTS.image.amt) * k2;
+  cursor(overSel || overTag ? 'pointer' : 'default');
+  const tf = tagF(lt);
+  clear();
+  const fm = max(tf.url, tf.offer);
+  drawEditor(lt, constrain((fm - 0.35) / 0.5, 0, 1), constrain((fm - 0.86) / 0.14, 0, 1));
+  drawCropMarks();
+  drawPostcard(t);
+  drawLabel(620, 589, 185, 72, '{{URL}}', 676, lt - urlStart, 'url');
+  drawLabel(761, 699, 220, 72, '{{OFFER}}', 817, lt - offerStart, 'offer');
+}
+</script>
+<script>
+/* dither-only render: the sketch is drawn as usual, then every frame is converted to an ordered-dither field of dots */
+(function () {
+  var B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
+           [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
+  var CELL = 5, orig = window.draw;
+  window.draw = function () {
+    orig.apply(this, arguments);
+    var cv = document.querySelector('canvas'); if (!cv) return;
+    var g = cv.getContext('2d'), w = cv.width, h = cv.height, d = g.getImageData(0, 0, w, h).data;
+    var cs = CELL * (w / 1400), cols = Math.ceil(w / cs), rows = Math.ceil(h / cs);
+    var px = [];
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
+      var x = Math.min(w - 1, Math.floor((i + 0.5) * cs)), y = Math.min(h - 1, Math.floor((j + 0.5) * cs)), k = (y * w + x) * 4;
+      if (d[k + 3] < 128) continue;
+      var lum = (0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2]) / 255;
+      var v = Math.min(1, 1.25 * Math.pow(lum, 1.05));
+      if (v > (B[j & 7][i & 7] + 0.5) / 64) px.push(i, j);
+    }
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
+    g.fillStyle = '#e242fe';
+    for (var n = 0; n < px.length; n += 2) g.fillRect(px[n] * cs, px[n + 1] * cs, cs - 1, cs - 1);
+    g.restore();
+  };
+})();
+</script>
+</body>
+</html>
