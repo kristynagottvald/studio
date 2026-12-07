@@ -47,7 +47,7 @@
       cv.width = W; cv.height = H; img = ctx.createImageData(W, H);
     }
     function draw(t) {
-      var data = img.data, aspect = W / H, i = 0;
+      var data = img.data, aspect = W / H, i = 0, po = window.__pop;
       for (var y = 0; y < H; y++) {
         var ny = y / H;
         for (var x = 0; x < W; x++, i += 4) {
@@ -57,6 +57,7 @@
           var g1 = 1 - Math.min(1, Math.hypot(nx - 0.08 * aspect, ny - 0.95) * 1.5);
           var g2 = 1 - Math.min(1, Math.hypot(nx - 0.95 * aspect, ny - 0.1) * 1.6);
           v = v * 0.55 + Math.max(g1, g2) * 0.75 - 0.32;
+          if (po) { var dx = x * CELL + CELL / 2 - po.x, dy = y * CELL + CELL / 2 - po.y, R = po.S * 1.15, e = 1 - Math.hypot(dx, dy) / R; if (e > 0) v += 1.1 * (po.s / po.S) * e * e; }
           var th = (B[y & 7][x & 7] + 0.5) / 64;
           if (v > th) {
             data[i] = dot[0]; data[i + 1] = dot[1]; data[i + 2] = dot[2]; data[i + 3] = 255;
@@ -81,12 +82,12 @@
     var hero = d.querySelector('.hero[data-pool]'), pop = hero && hero.querySelector('.hero-pop');
     if (!pop) return;
     var pool; try { pool = JSON.parse(hero.getAttribute('data-pool')); } catch (e) { return; }
-    var img = pop.querySelector('img'), CELL = 4, idx = 0, slot = 0, vis = true, hover = false;
+    var img = pop.querySelector('img'), lab = pop.querySelector('.hero-pop-label'), CELL = 4, idx = 0, slot = 0, vis = true, hover = false;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var SLOTS = [[0.885, 0.34], [0.1, 0.62], [0.885, 0.76], [0.1, 0.3], [0.1, 0.8], [0.885, 0.2]];
+    var SLOTS = [[0.86, 0.3], [0.86, 0.72], [0.72, 0.5], [0.92, 0.5], [0.74, 0.22], [0.74, 0.8]];
     function size() { var w = hero.clientWidth; return Math.max(112, Math.min(300, Math.round(w * 0.2))) ; }
     function snap(v) { return Math.round(v / CELL) * CELL; }
-    function place(cx, cy, s) { pop.style.width = pop.style.height = s + 'px'; pop.style.left = snap(cx - s / 2) + 'px'; pop.style.top = snap(cy - s / 2) + 'px'; }
+    function place(cx, cy, s) { window.__pop = { x: snap(cx - s / 2) + s / 2, y: snap(cy - s / 2) + s / 2, s: s, S: pop.__S || s }; pop.style.width = pop.style.height = s + 'px'; pop.style.left = snap(cx - s / 2) + 'px'; pop.style.top = snap(cy - s / 2) + 'px'; }
     function ease(t) { return 1 - Math.pow(1 - t, 3); }
     function run(dir, ms, cx, cy, S, done) {
       var t0 = performance.now();
@@ -103,13 +104,14 @@
       var W = hero.clientWidth, H = hero.clientHeight;
       if (W < 700) sl = [[0.74, 0.26], [0.22, 0.72]][slot % 2];
       var cx = Math.max(S / 2 + 8, Math.min(W - S / 2 - 8, W * sl[0])), cy = Math.max(S / 2 + 80, Math.min(H - S / 2 - 8, H * sl[1]));
-      idx++; slot++;
+      idx++; slot++; pop.__S = S; pop.classList.remove('full'); lab.textContent = p.l || p.n;
       img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p.i + '.webp'; img.alt = p.n + ': ' + p.t;
       pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p.s + '/'); pop.setAttribute('aria-label', p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
       pop.style.setProperty('--c', p.c); pop.style.opacity = '1'; place(cx, cy, CELL);
       run(1, 1100, cx, cy, S, function () {
+        pop.classList.add('full');
         (function hold(t) { if (hover || !vis) return setTimeout(function () { hold(0); }, 250); if (t < 3200) return setTimeout(function () { hold(t + 100); }, 100);
-          run(-1, 800, cx, cy, S, function () { pop.style.opacity = '0'; pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; setTimeout(next, 700); }); })(0);
+          pop.classList.remove('full'); run(-1, 800, cx, cy, S, function () { window.__pop = null; pop.style.opacity = '0'; pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; setTimeout(next, 700); }); })(0);
       });
     }
     pop.addEventListener('mouseenter', function () { hover = true; }); pop.addEventListener('mouseleave', function () { hover = false; });

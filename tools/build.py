@@ -317,10 +317,11 @@ def page_home():
     out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d, body=' class="home"')
     out += header(d)
     import json as _json
-    pool = _json.dumps([dict(s=k["slug"], i=k["img"], n=k["name"], c=k["color"], t=k["title"]) for k in WORK], ensure_ascii=False)
+    LBL = {"thread-conference-landing": "Thread Conference", "thread-live-session": "Thread Live Session"}
+    pool = _json.dumps([dict(s=k["slug"], i=k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"])) for k in WORK], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
-  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""></a>
+  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><span class="hero-pop-label"></span></a>
   <div class="hero-inner">
     <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
@@ -487,7 +488,7 @@ def page_about():
     out += header(d, "about")
     out += f"""<section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow reveal">About Vald Studio</p>
+    <p class="eyebrow reveal">Our studio</p>
     <h1 class="page-title reveal">Senior taste.<br>Startup pace.</h1>
     <div class="about-intro reveal">
       <p class="lead">Fifteen years in senior creative seats. Shipping at startup pace with an AI-native stack. The work sits where they meet.</p>
