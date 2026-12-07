@@ -182,7 +182,7 @@ section{position:relative}
 .foot{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:center;padding-top:36px;padding-bottom:36px}
 .foot-tag{color:#a2a2a8;font-size:15px;white-space:nowrap;flex:1 1 auto}
 @media (max-width:760px){.foot-tag{white-space:normal}}
-.foot nav{display:flex;gap:28px;font-weight:500}
+.foot nav{display:flex;gap:28px;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .foot nav a:hover{color:var(--tan)}
 .foot-copy{color:#a2a2a8;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 
@@ -224,6 +224,8 @@ section{position:relative}
 .back:hover{color:var(--ink)}
 .case-media{margin-top:clamp(32px,5vw,64px);border-radius:0;overflow:hidden;background:var(--c)}
 .case-media img{width:100%;height:auto}
+.case-media iframe.demo{position:absolute;left:0;top:0;transform-origin:0 0;aspect-ratio:auto;max-width:none;pointer-events:none;background:#fff}
+.case-media:has(iframe.demo){position:relative;aspect-ratio:16/9}
 .case-media iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#7a4bff}
 img[src*="work/wave.webp"]{object-position:25% 50%}
 .f1 img{object-position:0% 50%}

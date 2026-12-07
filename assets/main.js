@@ -140,6 +140,15 @@
     pop.style.opacity = '0'; setTimeout(next, 900);
   })();
 
+  // case study hero: the real build runs in a fixed-size frame scaled to fit the page width
+  (function () {
+    var fr = d.querySelector('iframe.demo'); if (!fr) return;
+    var box = fr.parentNode, w = +fr.dataset.w, h = +fr.dataset.h;
+    var sk = +fr.dataset.skip || 0; fr.style.width = w + 'px'; fr.style.height = (h + sk) + 'px'; fr.style.top = (-sk * 1) + 'px';
+    function fit() { var k = box.clientWidth / w; fr.style.transform = 'scale(' + k + ')'; fr.style.top = (-sk * k) + 'px'; }
+    fit(); window.addEventListener('resize', fit);
+  })();
+
   // CTA headline: the last word backspaces and types the next one
   (function () {
     var el = d.querySelector('.cta-word'); if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -208,7 +217,7 @@
   function syncPick() { pick.hidden = intent.value !== 'schedule a call'; }
   intent.addEventListener('change', syncPick); syncPick();
 
-  var W3F_KEY = 'PASTE-WEB3FORMS-ACCESS-KEY'; // public key from web3forms.com; it only lets people send mail to the studio inbox
+  var W3F_KEY = '5b95d91c-0230-4ea2-ab2e-0695781c7dfd'; // public key from web3forms.com; it only lets people send mail to the studio inbox
   function endpoint() { return 'https://api.web3forms.com/submit'; }
 
   form.addEventListener('submit', function (ev) {

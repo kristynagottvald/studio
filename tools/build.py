@@ -437,7 +437,12 @@ def page_case(w):
     <iframe src="{w['live']}" title="{e(w['name'])} live build" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
   </div>
 </section>"""
-    if w.get("embed"):
+    DEMO = {"wave": "index.html", "klir": "index.html", "brickanta-enterprise": "index.html", "thread-conference-landing": "index.html",
+            "thread-live-session": "index.html", "postmark-awards": "postmark-brand-visuals-sketch.html"}
+    if w["slug"] in DEMO:
+        dw, dh = (1920, 1080) if w["slug"] == "thread-live-session" else (1440, 810)
+        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] == "postmark-awards" else 72}" src="../../assets/demos/{w["slug"]}/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
+    elif w.get("embed"):
         media = f'<iframe src="../../{w["embed"]}" title="{e(w["name"])} hero" loading="eager" scrolling="no"></iframe>'
     else:
         media = f'<img src="../../assets/img/work/{w["img"]}.webp"{loop("../../", w)} alt="{e(w["name"])} preview" width="960" height="540">'
