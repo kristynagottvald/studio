@@ -177,7 +177,7 @@ section{position:relative}
 @media (max-width:760px){.foot-tag{white-space:normal}}
 .foot nav{display:flex;gap:28px;font-weight:500}
 .foot nav a:hover{color:var(--tan)}
-.foot-copy{color:#a79a8b;font-size:14px}
+.foot-copy{color:#a79a8b;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
 /* page heroes */
 .page-hero{padding:clamp(56px,9vw,130px) 0 clamp(24px,4vw,56px)}
