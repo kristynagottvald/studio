@@ -3,7 +3,8 @@
 
   // header state + mobile menu
   var header = d.querySelector('.site-header');
-  function onScroll() { header && header.classList.toggle('scrolled', window.scrollY > 8); }
+  var heroEl = d.querySelector('.hero');
+  function onScroll() { if (!header) return; var lim = heroEl ? heroEl.offsetHeight - 90 : 8; header.classList.toggle('scrolled', window.scrollY > lim); }
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
   var toggle = d.querySelector('.nav-toggle');
   if (toggle) toggle.addEventListener('click', function () {
@@ -59,7 +60,7 @@
           v = v * 0.55 + Math.max(g1, g2) * 0.75 - 0.32;
           var th = (B[y & 7][x & 7] + 0.5) / 64;
           if (v > th) {
-            var hot = v > 0.8 && ((x * 7 + y * 13) % 5 === 0);
+            var hot = false;
             data[i] = hot ? 226 : 46; data[i + 1] = hot ? 66 : 46; data[i + 2] = hot ? 254 : 50; data[i + 3] = hot ? 255 : 255;
           } else { data[i + 3] = 0; }
         }
