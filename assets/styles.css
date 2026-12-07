@@ -138,10 +138,7 @@ section{position:relative}
 .story-top p{margin-top:12px;opacity:.78;font-size:16px;max-width:26em}
 .story-media{position:relative;flex:1;min-height:200px;margin:22px 0 76px;display:flex;align-items:center;justify-content:center;transition:transform .6s var(--ease)}
 .story-media img{position:absolute;display:block;max-width:none;box-shadow:none;border-radius:0}
-.story-wave .story-media img{left:0;top:0;width:100%;height:100%;object-fit:contain;transform:scale(1.45)}
-.story-klir .story-media{justify-content:flex-end;margin-right:-34px}
-.story-klir .story-media img{right:0;top:0;height:100%;width:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
-.story-postmark-awards .story-media img{left:8%;top:0;width:84%;height:100%;object-fit:contain}
+.story-klir .story-media{justify-content:flex-end;margin-right:-34px;container-type:size}
 .story:hover .story-media{transform:scale(1.04)}
 .story-foot{position:absolute;left:34px;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
 .story-brand{font-weight:700;font-size:26px;letter-spacing:-.035em}
@@ -330,3 +327,59 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
   .proof{padding:22px 26px}
   .stars svg{width:24px;height:24px}
 }
+
+/* Klir dashboard (code-animated), sized from the card media height */
+.kui{position:absolute;right:0;top:0;height:100%;aspect-ratio:48/38;font-size:calc(100cqh/38);display:flex;background:#f5f6fb;color:#1a1850;font-family:"Inter Tight","Hanken Grotesk",sans-serif;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);text-align:left;overflow:hidden}
+.kui *{box-sizing:border-box;margin:0}
+.kui small{display:block;font-size:.95em;color:#6a6990}
+.kui .mono{font-family:var(--mono);font-weight:500}
+.kui-side{width:10.5em;background:#fff;padding:1.6em .9em;display:flex;flex-direction:column;gap:.35em;font-size:1.05em;color:#6a6990;border-right:1px solid #e8e8f3}
+.kui-logo{display:flex;align-items:center;gap:.4em;font-size:1.25em;color:#1a1850;margin-bottom:1.1em}
+.kui-logo i{width:.8em;height:1.05em;background:#3b32e0;border-radius:50% 50% 50% 50%/65% 65% 35% 35%}
+.kui-side span{padding:.6em .7em;display:flex;justify-content:space-between;align-items:center}
+.kui-side span.on{background:#ebe9ff;color:#2a24a8}
+.kui-side em{font-style:normal;background:#fde4e8;color:#d23a54;font-size:.85em;padding:.1em .5em}
+.kui-main{flex:1;padding:1.5em 1.6em;display:flex;flex-direction:column;gap:1.2em;min-width:0}
+.kui-head{display:flex;align-items:center;gap:.7em}
+.kui-head h4{font-size:1.7em;font-weight:500;margin-right:.3em}
+.kui-head u{text-decoration:none;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;padding:.4em .8em;background:#ebe9ff;color:#3b32e0;border:1px solid #d9d6ff}
+.kui-head u.o{background:#fff;color:#444;border-color:#e2e2ee}
+.kui-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.9em}
+.kui-stats>div,.kui-card{background:#fff;border:1px solid #e8e8f3;padding:1em 1.1em}
+.kui-stats strong{display:block;font-size:2.1em;font-weight:500;margin:.3em 0 .25em;line-height:1}
+.kui-stats em{font-style:normal;font-size:.9em;color:#6a6990}
+.kui-stats em.g{color:#169a5a}.kui-stats em.a{color:#c27a0a}
+.kui-count::after{content:"2";animation:kcount 9s steps(1) infinite}
+@keyframes kcount{0%,40%{content:"1"}41%,100%{content:"2"}}
+.kui-row{display:grid;grid-template-columns:1.9fr 1fr;gap:.9em;flex:1;min-height:0}
+.kui-card{display:flex;flex-direction:column;min-height:0}
+.kui-tabs{display:flex;gap:.5em;font-size:.95em;margin-bottom:.9em}
+.kui-tabs b,.kui-tabs span{padding:.4em .9em;border:1px solid #e2e2ee;font-weight:400}
+.kui-tabs b{background:#3b32e0;color:#fff;border-color:#3b32e0}
+.kui-t{display:flex;justify-content:space-between;align-items:flex-start;gap:1em}
+.kui-t h5,.kui-feed h5{font-size:1.25em;font-weight:500}
+.kui-t mark{background:#fff0d4;color:#b36d00;font-family:var(--mono);font-size:.85em;padding:.4em .7em;opacity:0;animation:kfade 9s infinite}
+@keyframes kfade{0%,38%{opacity:0}46%,92%{opacity:1}100%{opacity:0}}
+.kui-trend svg{flex:1;min-height:0;width:100%;margin:.5em 0}
+.kui-trend .lim{stroke:#f08b9a;stroke-width:.35;stroke-dasharray:1.6 1.2;vector-effect:non-scaling-stroke;stroke-width:1}
+.kui-trend .wrn{stroke:#f2c36b;stroke-dasharray:1.6 1.2;vector-effect:non-scaling-stroke;stroke-width:1}
+.kui-trend .ln{fill:none;stroke:#3b32e0;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:kdraw 9s ease-in-out infinite}
+@keyframes kdraw{0%{stroke-dashoffset:1}40%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.kui-trend .dot{fill:#3b32e0;opacity:0;animation:kfade 9s infinite}
+.kui-foot{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+.kui-foot>div{border:1px solid #e8e8f3;padding:.7em .9em;position:relative}
+.kui-foot small{color:#1a1850;font-size:1em}.kui-foot span{font-size:.9em;color:#6a6990}
+.kui-tg{position:absolute;right:.8em;top:50%;width:2.6em;height:1.4em;margin-top:-.7em;border-radius:1em;background:#c9c8e6;animation:ktg 9s infinite}
+.kui-tg::after{content:"";position:absolute;top:.2em;left:.2em;width:1em;height:1em;border-radius:50%;background:#fff;animation:ktgd 9s infinite}
+@keyframes ktg{0%,44%{background:#c9c8e6}50%,92%{background:#3b32e0}100%{background:#c9c8e6}}
+@keyframes ktgd{0%,44%{left:.2em}50%,92%{left:1.4em}100%{left:.2em}}
+.kui-feed{gap:.7em}
+.kui-feed p{font-size:1em;display:grid;grid-template-columns:auto 1fr;column-gap:.6em;opacity:0;animation:kitem 9s ease-out infinite;animation-delay:calc(var(--i)*.55s)}
+.kui-feed p b{width:.7em;height:.7em;border-radius:50%;margin-top:.35em;grid-row:span 2}
+.kui-feed p span{font-size:.9em;color:#6a6990}
+.kui-feed .y{background:#e5a02d}.kui-feed .b{background:#3b32e0}.kui-feed .p{background:#8a86b8}.kui-feed .g{background:#27a867}
+@keyframes kitem{0%{opacity:0;transform:translateY(.8em)}8%,90%{opacity:1;transform:none}98%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.kui *{animation:none!important}.kui .ln{stroke-dashoffset:0}.kui mark,.kui .dot,.kui-feed p{opacity:1}}
+
+.story-embed{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:none;color-scheme:normal}
+.story-wave .story-embed{inset:-12% -10% -4%;width:120%;height:116%}

@@ -21,7 +21,7 @@ WORK = [
     dict(
         slug="wave", name="Wave", kind="Tax software", color="#1f4bff", fg="#fff",
         title="File your taxes without fear.",
-        blurb="An origami spider, folded from tax paperwork, for Wave’s tax-season landing page.",
+        blurb="Origami creatures, folded from tax paperwork, for Wave’s tax-season landing page.",
         img="wave", services="Web design, 3D, creative coding", format="Landing page",
         live="https://kristynagottvald.github.io/sandbox/wave-tax-landing-origami/",
         brand="Wave makes small business software that keeps money organized: accounting, receipt scanning and tax-ready reports for entrepreneurs who would rather be running their business than their spreadsheets.",
@@ -230,12 +230,53 @@ def proof():
     return f"""<div class="proof">{stars()}<p>Helped over 100+ businesses</p></div>"""
 
 
+KLIR_UI = """<div class="kui" role="img" aria-label="Klir compliance dashboard">
+  <aside class="kui-side"><b class="kui-logo"><i></i>Klir</b>
+    <span class="on">Overview</span><span>Monitoring</span><span>Alerts<em>2</em></span><span>Tasks</span><span>DMR reports</span><span>Assets</span></aside>
+  <div class="kui-main">
+    <div class="kui-head"><h4>Halifax Water</h4><u>Wastewater</u><u class="o">Drinking water</u></div>
+    <div class="kui-stats">
+      <div><small>Permit compliance</small><strong class="mono">Compliant</strong><em class="g">All limits within range</em></div>
+      <div><small>Open alerts</small><strong class="mono kui-count"></strong><em class="a">1 warning, 1 advisory</em></div>
+      <div><small>Tasks due this week</small><strong class="mono">7</strong><em>5 on track</em></div>
+    </div>
+    <div class="kui-row">
+      <div class="kui-card kui-trend">
+        <div class="kui-tabs"><b>Trends</b><span>Effluent</span><span>Tasks</span></div>
+        <div class="kui-t"><div><small>Ammonia, Mill Cove WWTF</small><h5>Trending toward limit</h5></div><mark>Warning at 80%</mark></div>
+        <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="4" x2="100" y2="4" class="lim"/><line x1="0" y1="11" x2="100" y2="11" class="wrn"/>
+          <path class="ln" pathLength="1" d="M0 36 C10 36 14 35 22 33 S38 30 50 27 S72 20 84 15 L96 12"/>
+          <circle class="dot" cx="96" cy="12" r="1.7"/>
+        </svg>
+        <div class="kui-foot"><div><small>Warning alert</small><span>Notify at 80% of limit</span><i class="kui-tg"></i></div><div><small>Notify</small><span>Operations team, on call</span></div></div>
+      </div>
+      <div class="kui-card kui-feed"><h5>Alerts and activity</h5>
+        <p style="--i:0"><b class="y"></b>Ammonia trending up<span>Mill Cove WWTF, limit in 6 days</span></p>
+        <p style="--i:1"><b class="b"></b>DMR report ready<span>November effluent data</span></p>
+        <p style="--i:2"><b class="p"></b>Sampling task due<span>Herring Cove WWTF</span></p>
+        <p style="--i:3"><b class="g"></b>Field data synced<span>14 bench sheets captured</span></p>
+      </div>
+    </div>
+  </div>
+</div>"""
+
+
+EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
+
+
+def story_art(w, p):
+    if w["slug"] == "klir":
+        return KLIR_UI
+    return f'<iframe class="story-embed" src="{p}assets/embeds/{EMBEDS[w["slug"]]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
+
+
 def story_card(w, depth, big=False):
     p = pre(depth)
     href = f"{p}work/{w['slug']}/"
     return f"""<a class="story story-{w['slug']} reveal" href="{href}" style="--c:{w['color']};--fg:{w['fg']}">
   <div class="story-top"><h3>{e(w['title'])}</h3><p>{e(w['blurb'])}</p></div>
-  <div class="story-media"><img src="{p}assets/img/work/story-{w['slug'].split('-')[0]}.webp" alt="{e(w['name'])} {e(w['kind'].lower())} preview" loading="lazy"></div>
+  <div class="story-media">{story_art(w, p)}</div>
   <div class="story-foot"><span class="story-brand">{e(w['name'])}</span><span class="story-go">{ARROW}</span></div>
 </a>"""
 
