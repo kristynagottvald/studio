@@ -56,11 +56,11 @@
                 + 0.14 * Math.sin((nx + ny) * 9 + t * 0.5);
           var g1 = 1 - Math.min(1, Math.hypot(nx - 0.08 * aspect, ny - 0.95) * 1.5);
           var g2 = 1 - Math.min(1, Math.hypot(nx - 0.95 * aspect, ny - 0.1) * 1.6);
-          v = v * 0.55 + Math.max(g1, g2) * 0.75 - 0.18;
+          v = v * 0.55 + Math.max(g1, g2) * 0.75 - 0.32;
           var th = (B[y & 7][x & 7] + 0.5) / 64;
           if (v > th) {
-            var hot = v > 0.93 && ((x * 7 + y * 13) % 5 === 0);
-            data[i] = hot ? 226 : 72; data[i + 1] = hot ? 66 : 72; data[i + 2] = hot ? 254 : 76; data[i + 3] = hot ? 255 : 255;
+            var hot = v > 0.8 && ((x * 7 + y * 13) % 5 === 0);
+            data[i] = hot ? 226 : 46; data[i + 1] = hot ? 66 : 46; data[i + 2] = hot ? 254 : 50; data[i + 3] = hot ? 255 : 255;
           } else { data[i + 3] = 0; }
         }
       }
