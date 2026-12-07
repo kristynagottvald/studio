@@ -524,7 +524,7 @@ def page_about():
     values = [
         ("Straightforward by design", "We move with purpose and precision. Our process is streamlined, our communication is clear, and our work delivers exceptional value. Clients trust us to get it right and get it done without wasting time or momentum."),
         ("Think beyond the brief", "We don’t just make things look great. We solve big, complex business challenges, driving real business impact. We’re thinkers and doers who get to the root of the problem and move things forward."),
-        ("In it together", "We augment your team — giving you the bandwidth, clarity, and confidence to do more of what matters. Emotionally, we help you breathe easier. No walls. No friction. Just shared focus on results."),
+        ("In it together", "We augment your team, giving you the bandwidth, clarity, and confidence to do more of what matters. Emotionally, we help you breathe easier. No walls. No friction. Just shared focus on results."),
     ]
     cards_h = "".join(f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for i, (h, t) in enumerate(cards))
     values_h = "".join(f'<article class="value reveal"><h3>{e(h)}</h3><p>{e(t)}</p></article>' for h, t in values)
@@ -551,7 +551,7 @@ def page_about():
   </div>
 </section>
 <section class="band">
-  <div class="wrap band-row reveal"><a class="ulink" href="../work/">See the work</a></div>
+  <div class="wrap band-row reveal">{stars()}<p>We’ve helped 100+ brands. Let us partner with yours.</p><a class="ulink" href="../work/">See the work</a></div>
 </section>
 """
     out += cta(d)

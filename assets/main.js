@@ -37,8 +37,8 @@
   });
 
   // hero: charcoal ordered-dither field
-  function initDither(cv, dot) {
-    var ctx = cv.getContext('2d'), CELL = 4, W = 0, H = 0, img, raf = 0, vis = true;
+  function initDither(cv, dot, cell) {
+    var ctx = cv.getContext('2d'), CELL = cell || 4, W = 0, H = 0, img, raf = 0, vis = true;
     var B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
              [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
     function size() {
@@ -49,8 +49,9 @@
     function draw(t) {
       var data = img.data, aspect = W / H, i = 0, po = window.__pop;
       for (var y = 0; y < H; y++) {
-        var ny = y / H;
+        var ny = y / H, isHero = cv.className.indexOf('hero-dither') > -1;
         for (var x = 0; x < W; x++, i += 4) {
+          if (isHero && x < W * 0.3) { data[i + 3] = 0; continue; }
           var nx = x / W * aspect;
           var v = 0.5 + 0.22 * Math.sin(nx * 5.2 + t * 0.35) + 0.18 * Math.sin(ny * 6.1 - t * 0.28 + nx * 2.2)
                 + 0.14 * Math.sin((nx + ny) * 9 + t * 0.5);
@@ -70,7 +71,7 @@
     var last = 0;
     function loop(ts) {
       raf = requestAnimationFrame(loop);
-      if (!vis || ts - last < 55) return;
+      if (!vis || ts - last < 80) return;
       last = ts; draw(ts / 1000);
     }
     size(); draw(2);
@@ -83,7 +84,7 @@
     var hero = d.querySelector('.hero[data-pool]'), pop = hero && hero.querySelector('.hero-pop');
     if (!pop) return;
     var pool; try { pool = JSON.parse(hero.getAttribute('data-pool')); } catch (e) { return; }
-    var base = hero.getAttribute('data-base') || '', CELL = 4, DOT = [226, 66, 254], BG = [20, 20, 21];
+    var base = hero.getAttribute('data-base') || '', CELL = 6, DOT = [226, 66, 254], BG = [20, 20, 21];
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
              [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
@@ -103,14 +104,16 @@
     function snap(v) { return Math.round(v / CELL) * CELL; }
     function layout() {
       var W = hero.clientWidth, H = hero.clientHeight; L.W = W; L.H = H;
-      if (W < 760) { L.S = snap(Math.min(W * 0.5, 230)); L.cx = W * 0.5; L.cy = 92 + L.S / 2; L.vx = 0.62; L.vy = 0.42; }
-      else { L.S = snap(Math.max(220, Math.min(W * 0.3, H * 0.58, 440))); L.cx = W * 0.72; L.cy = H * 0.5; L.vx = 0.64; L.vy = 0.42; }
+      if (W < 760) { L.S = snap(Math.min(W * 0.5, 230)); L.cx = W * 0.5; L.cy = 92 + L.S / 2; L.vx = 0.5; L.vy = -0.33; }
+      else { L.S = snap(Math.max(220, Math.min(W * 0.3, H * 0.58, 440))); L.cx = W * 0.72; L.cy = H * 0.5; L.vx = 0.5; L.vy = -0.33; }
     }
     function sm(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
     // draw tile at centre (x, y), size s px; mix 0 = pure dither, 1 = full colour (dissolves in Bayer order)
     function paint(t, x, y, s, mix, op, z) {
       if (!t.ready) return;
-      var n = Math.max(8, Math.round(s / CELL)), cv = t.cv;
+      var n = Math.max(8, Math.round(s / CELL)), cv = t.cv, key = n + '|' + Math.round(mix * 16);
+      if (t.key !== key) {
+      t.key = key;
       if (cv.width !== n) { cv.width = cv.height = n; }
       if (off.width !== n) { off.width = off.height = n; }
       var iw = t.im.naturalWidth, ih = t.im.naturalHeight, m = Math.min(iw, ih);
@@ -124,6 +127,7 @@
         dd[i + 3] = 255;
       }
       t.ctx.putImageData(dst, 0, 0);
+      }
       var st = cv.style; st.width = st.height = (n * CELL) + 'px'; st.left = snap(x - n * CELL / 2) + 'px'; st.top = snap(y - n * CELL / 2) + 'px';
       st.opacity = op; st.zIndex = z; st.display = op > 0.01 ? 'block' : 'none';
     }
@@ -166,7 +170,7 @@
         if (now - t0 >= HOLD) { state = 'move'; t0 = now; from = Math.round(prog); resting = false; hidePop(); }
         return;
       }
-      if (now - (frame.d || 0) < 33) return; frame.d = now;
+      if (now - (frame.d || 0) < 45) return; frame.d = now;
       var u = Math.min(1, (now - t0) / MOVE);
       prog = from + (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
       if (u >= 1) { prog = (from + 1) % N; resting = true; draw(); showPop(tiles[Math.round(prog) % N]); state = 'hold'; t0 = now; return; }
@@ -208,7 +212,7 @@
     }).observe(el);
   })();
 
-  var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [226, 66, 254]);
+  var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [226, 66, 254], 6);
   var cc = d.querySelector('.cta-dither'); if (cc && cc.getContext) initDither(cc, [190, 38, 212]);
 
   // formats: capability list drives the image card

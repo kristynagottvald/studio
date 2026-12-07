@@ -210,9 +210,9 @@ section{position:relative}
 .case-title{font-size:clamp(34px,5.4vw,84px);max-width:20ch}
 .about-intro{display:grid;gap:22px;max-width:46em;margin-top:clamp(28px,4vw,56px)}
 .about-intro p:not(.lead){color:#3a3a3e;font-size:19px}
-.page-hero-c{text-align:center;padding-bottom:clamp(36px,5vw,72px)}
-.page-hero-c .page-title{margin:0 auto;max-width:none;font-size:clamp(40px,5.6vw,76px);letter-spacing:-.045em}
-.page-sub{margin:clamp(16px,2vw,26px) auto 0;max-width:30em;font-size:clamp(17px,1.5vw,20px);color:#3a3a3e;letter-spacing:-.01em}
+.page-hero-c{text-align:left;padding-bottom:clamp(36px,5vw,72px)}
+.page-hero-c .page-title{margin:0;max-width:none;font-size:clamp(40px,5.6vw,76px);letter-spacing:-.045em}
+.page-sub{margin:clamp(16px,2vw,26px) 0 0;max-width:30em;font-size:clamp(17px,1.5vw,20px);color:#3a3a3e;letter-spacing:-.01em}
 .tiles{padding:0}
 .tile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(40px,5vw,72px) 16px}
 .tile-media{border-radius:0;overflow:hidden;background:var(--c)}
