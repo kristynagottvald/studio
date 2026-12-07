@@ -125,8 +125,6 @@ nav.back,.panel,.meta{display:none!important}
       <label class="f" data-for="intro"><span>Sub line</span><input type="text" id="introSub"></label>
       <label class="f" data-for="intro"><span>Left ticker</span><input type="text" id="tickL"></label>
       <label class="f" data-for="intro"><span>Right ticker</span><input type="text" id="tickR"></label>
-      <label class="f" data-for="intro"><span>Host one</span><input type="text" id="host1"></label>
-      <label class="f" data-for="intro"><span>Host two</span><input type="text" id="host2"></label>
 
       <label class="f" data-for="live"><span>Question 1 from the audience</span><textarea id="q1" rows="3"></textarea></label>
       <label class="f" data-for="live"><span>Asked by</span><input type="text" id="qn1"></label>
@@ -187,7 +185,7 @@ const S = {
   layout: 'soon', themes: { soon: 'yellow', intro: 'ink', live: 'yellow', session: 'cream', statement: 'cream' },
   lines: true, anim: true, auto: false, weight: 5,
   soonHead: 'Stream starts\n*soon*', soonTag: 'Live on LinkedIn',
-  introTag: 'Episode 1', introSub: 'SMS marketing, answered live', tickL: 'Feat. Maya Chen of Northwind', tickR: 'Jordan Ellis of Lumen & Co', host1: 'Maya Chen', host2: 'Jordan Ellis',
+  introTag: 'Episode 1', introSub: 'SMS marketing, answered live', tickL: 'Feat. Maya Chen of Northwind', tickR: 'Jordan Ellis of Lumen & Co',
   q1: 'How often is too often for SMS? We text four times a week and opt-outs keep creeping up.', qn1: 'Dana Okafor',
   q2: 'Should SMS replace email in our welcome flow, or just sit on top of it?', qn2: 'Marcus Lee',
   q3: 'What is a realistic opt-in rate from a popup, and how do we keep it compliant?', qn3: 'Tomás Rivera',
@@ -272,8 +270,12 @@ function drawAttentive(ctx, x, y, w, color) { const k = w / ATT_W; ctx.save(); c
 /* Attentive × Thread lockup: Attentive left, Thread right, in the brand lockup proportions. Returns its height. */
 const LK_W = 5274, LK_H = 918;
 function drawLockup(ctx, x, y, w, color, rot) {
-  const k = w / LK_W, aw = 2384 * k, ah = aw * ATT_H / ATT_W;
-  drawAttentive(ctx, x, y + 570 * k - ah / 2, aw, color);
+  const k = w / LK_W, aw = 2384 * k * 0.86, ah = aw * ATT_H / ATT_W, cy = y + 570 * k;
+  drawAttentive(ctx, x + 2384 * k - aw, cy - ah / 2, aw, color);
+  // the x that ties the two names together
+  const gx = x + (2384 + 202) * k, arm = 62 * k;
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, 24 * k); ctx.lineCap = 'butt';
+  ctx.beginPath(); ctx.moveTo(gx - arm, cy - arm); ctx.lineTo(gx + arm, cy + arm); ctx.moveTo(gx + arm, cy - arm); ctx.lineTo(gx - arm, cy + arm); ctx.stroke(); ctx.restore();
   drawLogo(ctx, x + (2384 + 405) * k, y, k, color, rot);
   return LK_H * k;
 }
@@ -387,11 +389,6 @@ function sIntro(ctx, c) {
   let y = top + lh + 56;
   if (S.introTag) { tag(ctx, S.introTag.toUpperCase(), W / 2, y, 58, 22, th.fg, { center: true, pad: 30, ls: 5 }); y += 58 + 34; }
   if (S.introSub) serifText(ctx, S.introSub, W / 2, y + 48, 68, th.fg, { it: true, align: 'center' });
-  // HOSTED BY  NAME x NAME, each name with a pen underline
-  const fs = 32, ls = 4.5, by = GY1 - 66, hb = 'HOSTED BY', n1 = (S.host1 || '').toUpperCase(), n2 = (S.host2 || '').toUpperCase();
-  const parts = [[hb, 500, 0]]; if (n1) parts.push([n1, 700, 1]); if (n1 && n2) parts.push(['X', 500, 0]); if (n2) parts.push([n2, 700, 2]);
-  const sp = 26, ws = parts.map((p) => sansW(ctx, p[0], fs, p[1], ls)), total = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1); let x = W / 2 - total / 2;
-  parts.forEach((p, i) => { sansText(ctx, p[0], x, by, fs, th.fg, { wt: p[1], ls }); if (p[2]) underline(ctx, x, by + 10, ws[i], th.fg, t, still, 3 + p[2] * 2); x += ws[i] + sp; });
 }
 
 /* ===== 3. an audience question over the live view ===== */
@@ -507,7 +504,7 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
-const TEXTS = ['soonHead', 'soonTag', 'introTag', 'introSub', 'tickL', 'tickR', 'host1', 'host2', 'q1', 'qn1', 'q2', 'qn2', 'q3', 'qn3', 'n1', 'n2', 'n3', 'sKick', 'sTitle', 'sSpeaker', 'sRole', 'stKick', 'stText', 'date'], CHECKS = ['lines', 'anim', 'auto'], RANGES = ['weight'];
+const TEXTS = ['soonHead', 'soonTag', 'introTag', 'introSub', 'tickL', 'tickR', 'q1', 'qn1', 'q2', 'qn2', 'q3', 'qn3', 'n1', 'n2', 'n3', 'sKick', 'sTitle', 'sSpeaker', 'sRole', 'stKick', 'stText', 'date'], CHECKS = ['lines', 'anim', 'auto'], RANGES = ['weight'];
 function syncUI() {
   document.querySelectorAll('#layout .chip').forEach((b) => { b.classList.toggle('on', b.dataset.v === S.layout); b.setAttribute('aria-pressed', b.dataset.v === S.layout); });
   document.querySelectorAll('#theme .sw').forEach((b) => b.classList.toggle('on', b.dataset.v === S.themes[S.layout]));
