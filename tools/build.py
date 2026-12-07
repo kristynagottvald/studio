@@ -124,7 +124,7 @@ PILLARS = [
 ]
 
 CAPS = [  # (title, caption, image, link, object-position)
-    ("Branding", "See how Reprise built a pattern language that scales.", "cap-brand", "work/reprise/", "100% 0"),
+    ("Branding", "See how we build brand identities that scale.", "cap-brand", "work/reprise/", "100% 0"),
     ("Web Design", "See how Klir put its product front and center.", "klir", "work/klir/", "30% center"),
     ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
     ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "cap-social", "work/reprise/", "center"),
@@ -359,7 +359,7 @@ def page_home():
 <section class="formats" id="formats">
   <div class="wrap formats-grid">
     <div class="formats-card">
-      <h2 class="formats-title reveal">Every format your brand needs.</h2>
+      <h2 class="formats-title reveal">Every format your brand needs</h2>
       <ul class="cap-list" role="tablist" aria-label="Capabilities">{cap_items}</ul>
       <div class="formats-actions">
         <a class="btn btn-dark btn-lg" href="contact/">Let\u2019s connect</a>
