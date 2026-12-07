@@ -124,12 +124,12 @@ PILLARS = [
 ]
 
 CAPS = [  # (title, caption, image, link, object-position)
-    ("Brand identity & systems", "Pattern languages and visual systems built to scale.", "cap-brand", "work/reprise/", "100% 0"),
-    ("Web & landing pages", "Landing pages that show the product doing its job.", "klir", "work/klir/", "30% center"),
-    ("Motion & film", "Motion that carries a brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
-    ("Campaign & social", "High-volume ad and social creative that stays on brand.", "cap-social", "work/", "center"),
-    ("Product & demo stories", "Product stories and demo visuals that make software easy to grasp.", "cap-product", "work/reprise/", "center"),
-    ("Live & experiential", "Live screens and stage graphics that extend the brand into the room.", "thread-live", "work/thread-live-session/", "center"),
+    ("Branding", "See how Reprise built a pattern language that scales.", "cap-brand", "work/reprise/", "100% 0"),
+    ("Web Design", "See how Klir put its product front and center.", "klir", "work/klir/", "30% center"),
+    ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
+    ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "cap-social", "work/reprise/", "center"),
+    ("Product", "See how Reprise made software easy to grasp in a demo.", "cap-product", "work/reprise/", "center"),
+    ("Experiential Design", "See how Thread brought its brand into the room, live.", "thread-live", "work/thread-live-session/", "center"),
 ]
 
 # ---------------------------------------------------------------- templates
@@ -174,7 +174,7 @@ def header(depth, active=""):
         cur = ' aria-current="page"' if active == key else ""
         return f'<a href="{p}{href}"{cur}>{label}</a>'
     return f"""<header class="site-header">
-  <a class="brand" href="{p or './'}" aria-label="{SITE} home"><span class="wm-v">Vald</span><span class="wm-s">Studio</span></a>
+  <a class="brand" href="{p or './'}" aria-label="{SITE} home"><span class="wm-v" aria-hidden="true"></span><span class="wm-s">Studio</span></a>
   <nav class="nav" id="nav" aria-label="Primary">
     <div class="nav-links">
       {a('work/', 'Work', 'work')}
@@ -195,10 +195,11 @@ def header(depth, active=""):
 def cta(depth, kicker="Ready when you are"):
     p = pre(depth)
     return f"""<section class="cta">
+  <canvas class="cta-dither" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow reveal">{kicker}</p>
     <h2 class="cta-head reveal">{CTA_HEAD}</h2>
-    <a class="btn btn-light btn-lg reveal" href="{p}contact/">Let’s talk {ARROW}</a>
+    <a class="btn btn-dark btn-lg reveal" href="{p}contact/">Let’s talk {ARROW}</a>
   </div>
 </section>
 """
@@ -209,7 +210,7 @@ def footer(depth):
     return f"""</main>
 <footer class="site-footer">
   <div class="wrap foot">
-    <a class="brand" href="{p or './'}"><span class="wm-v">Vald</span><span class="wm-s">Studio</span></a>
+    <a class="brand" href="{p or './'}"><span class="wm-v" aria-hidden="true"></span><span class="wm-s">Studio</span></a>
     <p class="foot-tag">{TAGLINE}</p>
     <nav aria-label="Footer"><a href="{p}work/">Work</a><a href="{p}about/">About</a><a href="{p}contact/">Contact</a></nav>
     <p class="foot-copy">© {SITE}</p>
@@ -232,10 +233,9 @@ def proof():
 def story_card(w, depth, big=False):
     p = pre(depth)
     href = f"{p}work/{w['slug']}/"
-    return f"""<a class="story reveal" href="{href}" style="--c:{w['color']};--fg:{w['fg']}">
-  <div class="story-top"><h3>{e(w['title'])}</h3><p>{e(w['blurb'])}</p></div>
-  <div class="story-media"><img src="{p}assets/img/work/{w['img']}.webp"{loop(p, w)} alt="{e(w['name'])} {e(w['kind'].lower())} preview" loading="lazy" width="960" height="540"></div>
-  <div class="story-foot"><span class="story-brand">{e(w['name'])}</span><span class="story-go">{ARROW}</span></div>
+    return f"""<a class="story story-{w['slug']} reveal" href="{href}" aria-label="{e(w['name'])} case study" style="--c:{w['color']};--fg:{w['fg']}">
+  <div class="story-media"><img src="{p}assets/img/work/story-{w['slug'].split('-')[0]}.webp" alt="" loading="lazy"></div>
+  <span class="story-go">{ARROW}</span>
 </a>"""
 
 
@@ -260,7 +260,7 @@ def page_home():
         f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     cap_slides = "".join(
-        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}"><img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}" style="object-position:{pos}"><span class="cap-caption">{e(c)}</span></a>'
+        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}"><img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}"><span class="cap-caption">{e(c)}</span></a>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d, body=' class="home"')
     out += header(d)
@@ -322,7 +322,7 @@ def page_home():
         <a class="btn btn-soft btn-lg" href="work/">See our work</a>
       </div>
     </div>
-    <div class="formats-media">{cap_slides}</div>
+    <div class="formats-media"><canvas class="cap-dither" aria-hidden="true"></canvas>{cap_slides}</div>
   </div>
 </section>
 """
@@ -339,10 +339,8 @@ def page_work():
     out += header(d, "work")
     out += f"""<section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow reveal">Our work</p>
-    <h1 class="page-title reveal">Powerfully expressive. <span class="dim">Incredibly precise.</span></h1>
+    <h1 class="page-title reveal">Our Work</h1>
     <div class="hero-row reveal">
-      <p class="lead">Seven case studies across tax software, water tech, construction, conferences, demos and direct mail. Open any of them for the brand, the challenge and our solution.</p>
       {proof()}
     </div>
   </div>
@@ -397,7 +395,7 @@ def page_case(w):
     out += f"""<section class="case-hero" style="--c:{w['color']};--fg:{w['fg']}">
   <div class="wrap">
     <p class="eyebrow reveal">Case study</p>
-    <h1 class="page-title reveal">{e(w['title'])}</h1>
+    <h1 class="page-title case-title reveal">{e(w['title'])}</h1>
   </div>
   <div class="wrap"><div class="case-media reveal">{media}</div></div>
 </section>

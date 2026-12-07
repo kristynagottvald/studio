@@ -37,8 +37,7 @@
   });
 
   // hero: charcoal ordered-dither field
-  var cv = d.querySelector('.hero-dither');
-  if (cv && cv.getContext) (function () {
+  function initDither(cv, dot) {
     var ctx = cv.getContext('2d'), CELL = 4, W = 0, H = 0, img, raf = 0, vis = true;
     var B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
              [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
@@ -60,8 +59,7 @@
           v = v * 0.55 + Math.max(g1, g2) * 0.75 - 0.32;
           var th = (B[y & 7][x & 7] + 0.5) / 64;
           if (v > th) {
-            var hot = false;
-            data[i] = hot ? 226 : 46; data[i + 1] = hot ? 66 : 46; data[i + 2] = hot ? 254 : 50; data[i + 3] = hot ? 255 : 255;
+            data[i] = dot[0]; data[i + 1] = dot[1]; data[i + 2] = dot[2]; data[i + 3] = 255;
           } else { data[i + 3] = 0; }
         }
       }
@@ -77,17 +75,41 @@
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(loop);
     window.addEventListener('resize', function () { size(); draw(last / 1000 || 2); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(cv);
-  })();
+  }
+  var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [46, 46, 50]);
+  var cc = d.querySelector('.cta-dither'); if (cc && cc.getContext) initDither(cc, [190, 38, 212]);
 
   // formats: capability list drives the image card
   var caps = [].slice.call(d.querySelectorAll('.cap')), slides = [].slice.call(d.querySelectorAll('.cap-slide'));
   if (caps.length) {
     var cur = 0, timer = null, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dc = d.querySelector('.cap-dither');
+    var B = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+    var paint = function () { // a new random ordered-dither field each time the slide changes
+      if (!dc) return;
+      var w = dc.clientWidth, h = dc.clientHeight; if (!w) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), cell = 4;
+      dc.width = Math.round(w * dpr); dc.height = Math.round(h * dpr);
+      var g = dc.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.fillStyle = '#141415'; g.fillRect(0, 0, w, h);
+      var n = 4 + Math.floor(Math.random() * 3), bl = [];
+      for (var q = 0; q < n; q++) bl.push([Math.random() * w, Math.random() * h, (0.25 + Math.random() * 0.5) * Math.max(w, h), 0.5 + Math.random() * 0.5]);
+      var f1 = 0.004 + Math.random() * 0.01, f2 = 0.004 + Math.random() * 0.01, p1 = Math.random() * 6.3, p2 = Math.random() * 6.3;
+      g.fillStyle = 'rgb(46,46,50)';
+      for (var y = 0; y < h; y += cell) for (var x = 0; x < w; x += cell) {
+        var v = 0.08 + 0.2 * Math.sin(x * f1 + p1) * Math.cos(y * f2 + p2);
+        for (q = 0; q < n; q++) { var dx = x - bl[q][0], dy = y - bl[q][1]; v += bl[q][3] * Math.exp(-(dx * dx + dy * dy) / (2 * bl[q][2] * bl[q][2] * 0.25)) * 0.9; }
+        v += (Math.random() - 0.5) * 0.12;
+        if (v > (B[(y / cell) & 3][(x / cell) & 3] + 0.5) / 16) g.fillRect(x, y, cell - 1, cell - 1);
+      }
+    };
     var show = function (i) {
+      if (i !== cur || !dc.width) paint();
       cur = i;
       caps.forEach(function (c, k) { c.classList.toggle('on', k === i); c.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
       slides.forEach(function (s, k) { s.classList.toggle('on', k === i); s.tabIndex = k === i ? 0 : -1; });
     };
+    paint(); window.addEventListener('resize', paint);
     var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
     caps.forEach(function (c, k) {
       ['mouseenter', 'focus', 'click'].forEach(function (ev) { c.addEventListener(ev, function () { stop(); show(k); }); });
