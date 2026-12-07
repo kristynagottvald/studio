@@ -53,7 +53,7 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 .nav-btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:0;border:1.5px solid transparent;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:transform .3s var(--ease),background .25s,color .25s}
 .nav-btn:hover{transform:translateY(-2px)}
 .nav-btn-pink{background:var(--tan);color:#141415}
-.nav-btn-pink:hover{background:#ec6bff}
+.nav-btn-pink:hover{background:#141415;color:#fff}
 .nav-btn-light{background:transparent;color:var(--ink);border-color:var(--ink)}
 .nav-btn-light:hover{background:var(--tan);border-color:var(--tan);color:#141415}
 .btn-mono{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
