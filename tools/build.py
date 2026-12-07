@@ -124,12 +124,12 @@ PILLARS = [
 ]
 
 CAPS = [  # (title, caption, image, link, object-position)
-    ("Brand identity & systems", "Pattern languages and visual systems built to scale.", "cap-brand", "work/reprise/", "100% 0"),
-    ("Web & landing pages", "Landing pages that show the product doing its job.", "klir", "work/klir/", "30% center"),
-    ("Motion & film", "Motion that carries a brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
-    ("Campaign & social", "High-volume ad and social creative that stays on brand.", "cap-social", "work/", "center"),
-    ("Product & demo stories", "Product stories and demo visuals that make software easy to grasp.", "cap-product", "work/reprise/", "center"),
-    ("Live & experiential", "Live screens and stage graphics that extend the brand into the room.", "thread-live", "work/thread-live-session/", "center"),
+    ("Branding", "Pattern languages and visual systems built to scale.", "cap-brand", "work/reprise/", "100% 0"),
+    ("Web Design", "Landing pages that show the product doing its job.", "klir", "work/klir/", "30% center"),
+    ("Motion Design", "Motion that carries a brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
+    ("Campaigns", "High-volume ad and social creative that stays on brand.", "cap-social", "work/", "center"),
+    ("Product", "Product stories and demo visuals that make software easy to grasp.", "cap-product", "work/reprise/", "center"),
+    ("Experiential Design", "Live screens and stage graphics that extend the brand into the room.", "thread-live", "work/thread-live-session/", "center"),
 ]
 
 # ---------------------------------------------------------------- templates
@@ -232,10 +232,9 @@ def proof():
 def story_card(w, depth, big=False):
     p = pre(depth)
     href = f"{p}work/{w['slug']}/"
-    return f"""<a class="story reveal" href="{href}" style="--c:{w['color']};--fg:{w['fg']}">
-  <div class="story-top"><h3>{e(w['title'])}</h3><p>{e(w['blurb'])}</p></div>
-  <div class="story-media"><img src="{p}assets/img/work/{w['img']}.webp"{loop(p, w)} alt="{e(w['name'])} {e(w['kind'].lower())} preview" loading="lazy" width="960" height="540"></div>
-  <div class="story-foot"><span class="story-brand">{e(w['name'])}</span><span class="story-go">{ARROW}</span></div>
+    return f"""<a class="story story-{w['slug']} reveal" href="{href}" aria-label="{e(w['name'])} case study" style="--c:{w['color']};--fg:{w['fg']}">
+  <div class="story-media"><img src="{p}assets/img/work/story-{w['slug'].split('-')[0]}.webp" alt="" loading="lazy"></div>
+  <span class="story-go">{ARROW}</span>
 </a>"""
 
 
