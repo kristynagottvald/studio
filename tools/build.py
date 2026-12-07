@@ -322,7 +322,7 @@ def tile(w, depth):
     p = pre(depth)
     return f"""<a class="tile reveal" href="{p}work/{w['slug']}/" style="--c:{w['color']}">
   <div class="tile-media"><img src="{p}assets/img/work/{w['img']}.webp"{loop(p, w)} alt="{e(w['name'])}: {e(w['title'])}" loading="lazy" width="960" height="540"></div>
-  <div class="tile-meta"><div><h3>{e(w['name'])}</h3><p>{e(w['kind'])}</p></div><span class="tile-go">{ARROW_UR}</span></div>
+  <div class="tile-meta"><p class="tile-name">{e(w['name'])}</p><h3>{e(w['title'])}</h3></div>
 </a>"""
 
 
@@ -414,9 +414,10 @@ def page_work():
     showcase = logo_links("../", "")
     out = head("Work", "Selected work from Vald Studio: brand systems, landing pages, live broadcast screens and identities for Wave, Thread, Brickanta, Klir, Reprise and the Postmark Awards.", d)
     out += header(d, "work")
-    out += f"""<section class="page-hero">
+    out += f"""<section class="page-hero page-hero-c">
   <div class="wrap">
-    <h1 class="page-title reveal">Our Work</h1>
+    <h1 class="page-title reveal">Case studies</h1>
+    <p class="page-sub reveal">Brand, web and motion work for the teams moving their categories forward.</p>
   </div>
 </section>
 <section class="tiles">
