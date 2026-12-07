@@ -83,7 +83,6 @@ WORK = [
         challenge="Reprise’s agency-led rebrand was already done when we came in. It lived on static slides: brand foundations in theory, with no motion, and no clear answer for how the product and the brand could coexist.",
         solution="We took those foundations as the starting point and led art direction across social, presentation, motion and web, so the rebrand moved from theory on slides to direction that works in real, multichannel applications. Four brand pillars, Solve, Align, Scale and Evolve, each pair with a pattern: concentric lines, a modular grid, sweeping arcs and layered stripes. The patterns carry from campaigns and presentations through to product UI.",
         points=["Four pillars, each with its own pattern language", "One system across social, decks, motion and web", "Product UI and brand designed to coexist"],
-        gallery=["reprise-04", "reprise-05", "reprise-06", "reprise-07", "reprise-08", "reprise-11"],
         live_label="See the full case study",
     ),
     dict(
