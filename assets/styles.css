@@ -31,11 +31,11 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 .btn:hover svg{transform:translateX(3px)}
 .btn-lg{height:58px;padding:0 32px;font-size:17px}
 .btn-dark{background:var(--ink);color:var(--bg)}
-.btn-dark:hover{background:#000;transform:translateY(-2px)}
+.btn-dark:hover{background:var(--tan);color:#141415;transform:translateY(-2px)}
 .btn-light{background:var(--bg);color:var(--ink)}
-.btn-light:hover{background:#fff;transform:translateY(-2px)}
+.btn-light:hover{background:var(--tan);color:#141415;transform:translateY(-2px)}
 .btn-ghost{border-color:var(--ink);color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+.btn-ghost:hover{background:var(--tan);border-color:var(--tan);color:#141415}
 .ulink{font-weight:500;border-bottom:1.5px solid currentColor;padding-bottom:1px;transition:opacity .2s}
 .ulink:hover{opacity:.6}
 
@@ -55,7 +55,7 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 .nav-btn-pink{background:var(--tan);color:#141415}
 .nav-btn-pink:hover{background:#ec6bff}
 .nav-btn-light{background:transparent;color:var(--ink);border-color:var(--ink)}
-.nav-btn-light:hover{background:var(--ink);color:var(--bg)}
+.nav-btn-light:hover{background:var(--tan);border-color:var(--tan);color:#141415}
 .btn-mono{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .nav-toggle{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
 .nav-toggle span{position:absolute;left:11px;right:11px;height:1.8px;background:var(--ink);transition:transform .3s var(--ease),top .3s var(--ease)}
@@ -73,7 +73,7 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 .btn-tan{background:var(--tan);color:#141415}
 .btn-tan:hover{background:#ec6bff;transform:translateY(-2px)}
 .btn-glass{color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.1) 55%,rgba(255,255,255,.22));-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);border:0;box-shadow:inset 0 0 14px rgba(255,255,255,.1),0 10px 26px -12px rgba(14,5,70,.55)}
-.btn-glass:hover{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.16) 55%,rgba(255,255,255,.3));transform:translateY(-2px)}
+.btn-glass:hover{background:var(--tan);color:#141415;transform:translateY(-2px)}
 
 .hero{position:relative;min-height:max(100svh,720px);margin-top:-67px;padding:120px var(--pad) 90px;display:grid;place-items:center start;overflow:hidden;color:#fff;isolation:isolate;background:#141415}
 .hero-bg{position:absolute;inset:0;z-index:-1;background:#141415}
@@ -156,7 +156,8 @@ section{position:relative}
 .story-brickanta-enterprise{grid-column:1/-1;min-height:0;background:#0e1f4c}
 .story-brickanta-enterprise .story-top h3{max-width:none}
 .story-brickanta-enterprise .story-media{min-height:0;margin:28px -34px 70px;display:block}
-.story-brickanta-enterprise .story-media img{position:static;width:100%;height:auto}
+.story-brickanta-enterprise .story-media{aspect-ratio:1440/714;overflow:hidden}
+.story-bk{position:absolute;left:0;top:0;width:1440px;height:714px;border:0;transform-origin:0 0;pointer-events:none;background:#0e1f4c;color-scheme:normal}
 .story:hover .story-media{transform:scale(1.04)}
 .story-foot{position:absolute;left:34px;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
 .story-brand{font-weight:700;font-size:26px;letter-spacing:-.035em}
@@ -175,7 +176,7 @@ section{position:relative}
 .cap.on{color:var(--ink)}
 .formats-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(32px,4vw,56px)}
 .btn-soft{background:#ece7df;color:var(--ink)}
-.btn-soft:hover{background:#e2dbd0;transform:translateY(-2px)}
+.btn-soft:hover{background:var(--tan);color:#141415;transform:translateY(-2px)}
 .formats-media{position:relative;border-radius:0;overflow:hidden;background:#141415;min-height:420px}
 .cap-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease);pointer-events:none}
 .cap-slide.on{opacity:1;pointer-events:auto}
@@ -378,7 +379,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 .kui-stats em{font-style:normal;font-size:.9em;color:#6a6990}
 .kui-stats em.g{color:#169a5a}.kui-stats em.a{color:#c27a0a}
 .kui-count::after{content:"2";animation:kcount 9s steps(1) infinite}
-@keyframes kcount{0%,40%{content:"1"}41%,100%{content:"2"}}
+@keyframes kcount{0%,40%{content:"1"}41%,93%{content:"2"}93.1%,100%{content:"1"}}
 .kui-row{display:grid;grid-template-columns:1.9fr 1fr;gap:.9em;flex:1;min-height:0}
 .kui-card{display:flex;flex-direction:column;min-height:0}
 .kui-tabs{display:flex;gap:.5em;font-size:.95em;margin-bottom:.9em}
@@ -387,26 +388,30 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 .kui-t{display:flex;justify-content:space-between;align-items:flex-start;gap:1em}
 .kui-t h5,.kui-feed h5{font-size:1.25em;font-weight:500}
 .kui-t mark{background:#fff0d4;color:#b36d00;font-family:var(--mono);font-size:.85em;padding:.4em .7em;opacity:0;animation:kfade 9s infinite}
-@keyframes kfade{0%,38%{opacity:0}46%,92%{opacity:1}100%{opacity:0}}
+@keyframes kfade{0%,38%{opacity:0}46%,88%{opacity:1}93%,100%{opacity:0}}
 .kui-trend svg{flex:1;min-height:0;width:100%;margin:.5em 0}
 .kui-trend .lim{stroke:#f08b9a;stroke-width:.35;stroke-dasharray:1.6 1.2;vector-effect:non-scaling-stroke;stroke-width:1}
 .kui-trend .wrn{stroke:#f2c36b;stroke-dasharray:1.6 1.2;vector-effect:non-scaling-stroke;stroke-width:1}
 .kui-trend .ln{fill:none;stroke:#3b32e0;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:kdraw 9s ease-in-out infinite}
-@keyframes kdraw{0%{stroke-dashoffset:1}40%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes kdraw{0%{stroke-dashoffset:1;opacity:1}40%,88%{stroke-dashoffset:0;opacity:1}93%{stroke-dashoffset:0;opacity:0}93.1%,100%{stroke-dashoffset:1;opacity:0}}
 .kui-trend .dot{fill:#3b32e0;opacity:0;animation:kfade 9s infinite}
 .kui-foot{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
 .kui-foot>div{border:1px solid #e8e8f3;padding:.7em .9em;position:relative}
 .kui-foot small{color:#1a1850;font-size:1em}.kui-foot span{font-size:.9em;color:#6a6990}
 .kui-tg{position:absolute;right:.8em;top:50%;width:2.6em;height:1.4em;margin-top:-.7em;border-radius:1em;background:#c9c8e6;animation:ktg 9s infinite}
 .kui-tg::after{content:"";position:absolute;top:.2em;left:.2em;width:1em;height:1em;border-radius:50%;background:#fff;animation:ktgd 9s infinite}
-@keyframes ktg{0%,44%{background:#c9c8e6}50%,92%{background:#3b32e0}100%{background:#c9c8e6}}
-@keyframes ktgd{0%,44%{left:.2em}50%,92%{left:1.4em}100%{left:.2em}}
+@keyframes ktg{0%,44%{background:#c9c8e6}50%,93%{background:#3b32e0}93.1%,100%{background:#c9c8e6}}
+@keyframes ktgd{0%,44%{left:.2em}50%,93%{left:1.4em}93.1%,100%{left:.2em}}
 .kui-feed{gap:.7em}
-.kui-feed p{font-size:1em;display:grid;grid-template-columns:auto 1fr;column-gap:.6em;opacity:0;animation:kitem 9s ease-out infinite;animation-delay:calc(var(--i)*.55s)}
+.kui-feed p{font-size:1em;display:grid;grid-template-columns:auto 1fr;column-gap:.6em;opacity:0;animation:kitem0 9s ease-out infinite}
+.kui-feed p[style*="--i:1"]{animation-name:kitem1}.kui-feed p[style*="--i:2"]{animation-name:kitem2}.kui-feed p[style*="--i:3"]{animation-name:kitem3}
 .kui-feed p b{width:.7em;height:.7em;border-radius:50%;margin-top:.35em;grid-row:span 2}
 .kui-feed p span{font-size:.9em;color:#6a6990}
 .kui-feed .y{background:#e5a02d}.kui-feed .b{background:#3b32e0}.kui-feed .p{background:#8a86b8}.kui-feed .g{background:#27a867}
-@keyframes kitem{0%{opacity:0;transform:translateY(.8em)}8%,90%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes kitem0{0%,0%{opacity:0;transform:translateY(.8em)}6%,88%{opacity:1;transform:none}93%,100%{opacity:0;transform:none}}
+@keyframes kitem1{0%,6%{opacity:0;transform:translateY(.8em)}12%,88%{opacity:1;transform:none}93%,100%{opacity:0;transform:none}}
+@keyframes kitem2{0%,12%{opacity:0;transform:translateY(.8em)}18%,88%{opacity:1;transform:none}93%,100%{opacity:0;transform:none}}
+@keyframes kitem3{0%,18%{opacity:0;transform:translateY(.8em)}24%,88%{opacity:1;transform:none}93%,100%{opacity:0;transform:none}}
 @media (prefers-reduced-motion:reduce){.kui *{animation:none!important}.kui .ln{stroke-dashoffset:0}.kui mark,.kui .dot,.kui-feed p{opacity:1}}
 
 .story-embed{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:none;color-scheme:normal}

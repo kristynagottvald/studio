@@ -132,6 +132,14 @@
     fit(); window.addEventListener('resize', fit);
   })();
 
+  // home Brickanta story: animated visuals in a fixed-size frame scaled to the card
+  (function () {
+    var fr = d.querySelector('iframe.story-bk'); if (!fr) return;
+    var box = fr.parentNode, w = +fr.dataset.w;
+    function fit() { fr.style.transform = 'scale(' + (box.clientWidth / w) + ')'; }
+    fit(); window.addEventListener('resize', fit);
+  })();
+
   // CTA headline: the last word backspaces and types the next one
   (function () {
     var el = d.querySelector('.cta-word'); if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
