@@ -53,7 +53,7 @@ WORK = [
     ),
     dict(
         slug="thread-conference-landing", name="Thread", kind="SMS marketing conference", color="#ffee6e", fg="#15120a",
-        title="Let’s talk. It’s Thread.",
+        title="The SMS conference.",
         blurb="A calligraphic, grid-bound conference site for Attentive’s Thread, built to register.",
         img="thread-landing", services="Web design, art direction, creative coding", format="Conference landing page",
         live="https://kristynagottvald.github.io/sandbox/thread-conference-landing/",
