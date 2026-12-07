@@ -518,7 +518,7 @@ function draw() {
       if (v > (B[j & 7][i & 7] + 0.5) / 64) px.push(i, j);
     }
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
-    g.fillStyle = '#e9e7ee';
+    g.fillStyle = '#e242fe';
     for (var n = 0; n < px.length; n += 2) g.fillRect(px[n] * cs, px[n + 1] * cs, cs - 1, cs - 1);
     g.restore();
   };

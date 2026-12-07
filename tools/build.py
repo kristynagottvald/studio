@@ -125,11 +125,11 @@ PILLARS = [
 
 CAPS = [  # (title, caption, image, link, object-position)
     ("Branding", "See how we build brand identities that scale.", "cap-brand.svg", "work/reprise/", "100% 0"),
-    ("Web Design", "See how Klir put its product front and center.", "klir", "work/klir/", "30% center"),
-    ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
-    ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "cap-social", "work/reprise/", "center"),
+    ("Web Design", "See how Klir put its product front and center.", "dither-web.png", "work/klir/", "30% center"),
+    ("Motion Design", "See how Reprise carried its brand from slide to screen.", "dither-motion.png", "work/reprise/", "center"),
+    ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "dither-social.png", "work/reprise/", "center"),
     ("Product", "See how we make product workflows easy to grasp.", "embed:lob-template", "work/reprise/", "center"),
-    ("Experiential Design", "See how Thread brought its brand into the room, live.", "thread-live", "work/thread-live-session/", "center"),
+    ("Experiential Design", "See how Thread brought its brand into the room, live.", "dither-live.png", "work/thread-live-session/", "center"),
 ]
 
 # ---------------------------------------------------------------- templates
@@ -265,6 +265,8 @@ KLIR_UI = """<div class="kui" role="img" aria-label="Klir compliance dashboard">
 def cap_art(im, i):
     if im.startswith("embed:"):
         return f'<iframe class="cap-embed" src="assets/embeds/{im[6:]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
+    if im.startswith("dither-"):
+        return f'<img class="cap-dith" src="assets/img/work/{im}" alt="" loading="{"eager" if i == 0 else "lazy"}">'
     if im.endswith(".svg"):
         return f'<img class="cap-svg" src="assets/img/work/{im}" alt="">'
     return f'<img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}">'
@@ -353,7 +355,7 @@ def page_home():
     <div class="stories-head">
       <div>
         <p class="eyebrow">Success stories</p>
-        <h2 class="h2 reveal">Work that moved the brand.</h2>
+        <h2 class="h2 reveal">Work that moved<br>the brand.</h2>
       </div>
       <div class="stories-side reveal">
         <p>From a stronger foundation to a faster campaign launch. See what we’ve built with the teams moving their categories forward.</p>
