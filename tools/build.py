@@ -445,8 +445,8 @@ def page_case(w):
     out += header(d, "work")
     out += f"""<section class="case-hero" style="--c:{w['color']};--fg:{w['fg']}">
   <div class="wrap">
-    <p class="eyebrow reveal">Case study</p>
-    <h1 class="page-title case-title reveal">{e(w['title'])}</h1>
+    <p class="eyebrow reveal">Case study · {e(w['kind'])}</p>
+    <h1 class="page-title case-title reveal">{e(w['name'])}</h1>
   </div>
   <div class="wrap"><div class="case-media reveal">{media}</div></div>
 </section>
