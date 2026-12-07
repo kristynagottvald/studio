@@ -101,14 +101,14 @@
         var iw = img.naturalWidth, ih = img.naturalHeight, c = Math.min(iw, ih);
         pctx.drawImage(img, (iw - c) / 2, (ih - c) / 2, c, c, 0, 0, S, S);
       }
-      var m = mctx.createImageData(n, n), e = 0.14, pk = [226, 66, 254];
+      var m = mctx.createImageData(n, n), e = 0.22, pk = [226, 66, 254];
       var pm = pctx.getImageData(0, 0, S, S), pd = pm.data;
       for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
         var th = PB[(y & 7) * 8 + (x & 7)] / 64 * 0.7 + ph(x, y) * 0.3, kk = k * (1 + e) - e * 0;
         var st = kk > th + e ? 2 : kk > th ? 1 : 0;
         for (var yy = 0; yy < CELL; yy++) for (var xx = 0; xx < CELL; xx++) {
           var o = (((y * CELL + yy) * S) + x * CELL + xx) * 4;
-          if (st === 0) pd[o + 3] = 0; else if (st === 1) { pd[o] = pk[0]; pd[o + 1] = pk[1]; pd[o + 2] = pk[2]; pd[o + 3] = 255; }
+          if (st === 0) pd[o + 3] = 0; else if (st === 1) { var pinkc = ph(y + 91, x + 17) < 0.5; pd[o] = pinkc ? pk[0] : 20; pd[o + 1] = pinkc ? pk[1] : 20; pd[o + 2] = pinkc ? pk[2] : 21; pd[o + 3] = 255; }
         }
       }
       pctx.putImageData(pm, 0, 0);
@@ -147,13 +147,13 @@
         if (!vis || now - last < 90) return; last = now; tick++;
         var n = Math.round(pop.clientWidth / CELL); if (n < 6) { if (cv.width) cv.width = 0; return; }
         if (cv.width !== n) { cv.width = n; cv.height = n; }
-        cx.clearRect(0, 0, n, n); cx.fillStyle = 'rgb(226,66,254)';
+        cx.clearRect(0, 0, n, n);
         for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
           var u = x / (n - 1), v = y / (n - 1);
           var dd = Math.min(Math.hypot(1 - u, v), Math.hypot(u, 1 - v)) / 0.62;
-          var pr = Math.pow(Math.max(0, 1 - dd), 1.1) * 1.25;
+          var pr = Math.min(0.6, Math.pow(Math.max(0, 1 - dd), 1.1) * 1.25);
           var th = B[(y & 7) * 8 + (x & 7)] / 64 * 0.6 + hash(x, y, tick >> 1) * 0.4;
-          if (pr > th) cx.fillRect(x, y, 1, 1);
+          if (pr > th) { cx.fillStyle = 'rgb(226,66,254)'; cx.fillRect(x, y, 1, 1); } else if (pr * 2.3 > th) { cx.fillStyle = 'rgb(20,20,21)'; cx.fillRect(x, y, 1, 1); }
         }
       })(0);
     })();
