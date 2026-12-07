@@ -179,7 +179,7 @@ def header(depth, active=""):
     <div class="nav-links">
       {a('work/', 'Work', 'work')}
       {a('about/', 'About', 'about')}
-      <a href="{p}#formats">Capabilities</a>
+      <a href="{p}#formats">Services</a>
     </div>
     <div class="nav-actions">
       <a class="nav-btn nav-btn-light" href="{p}work/">See our work</a>
@@ -225,6 +225,18 @@ def footer(depth):
 def stars():
     return f'<div class="stars" role="img" aria-label="Five stars">{STAR * 5}</div>'
 
+
+
+import random as _r
+def corner_cells(seed):
+    """8-13 randomised dither cells in the top-right corner of a card (6px grid, denser toward the corner)."""
+    r = _r.Random(seed); n = r.randint(8, 13)
+    grid = [(c, ro) for c in range(7) for ro in range(7)]
+    w = [max(0.05, 1.0 - ((6 - c) ** 2 + ro ** 2) ** 0.5 / 7.5) ** 2 for c, ro in grid]
+    picks = set()
+    while len(picks) < n:
+        picks.add(r.choices(grid, w)[0])
+    return '<span class="dc" aria-hidden="true">' + "".join(f'<i style="right:{c * 6}px;top:{ro * 6}px"></i>' for c, ro in sorted(picks)) + '</span>'
 
 def proof():
     return f"""<div class="proof">{stars()}<p>Helped over 100+ businesses</p></div>"""
@@ -304,7 +316,7 @@ def page_home():
     d = 0
     showcase = logo_links("", "work/")
     pillars = "".join(
-        f'<article class="pillar reveal"><span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
+        f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
     )
     stories = "".join(story_card(BY[s], d) for s in FEATURED)
@@ -318,10 +330,10 @@ def page_home():
     out += header(d)
     import json as _json
     LBL = {"thread-conference-landing": "Thread Conference", "thread-live-session": "Thread Live Session"}
-    pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"])) for k in WORK], ensure_ascii=False)
+    pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], a=("sq-" + k["img"] + "-loop") if os.path.exists(os.path.join(ROOT, "assets/img/work/sq-" + k["img"] + "-loop.mp4")) else "", n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"])) for k in WORK], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
-  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-dith" aria-hidden="true"></canvas><span class="hero-pop-label"></span></a>
+  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><video class="hero-pop-vid" muted playsinline loop preload="auto" aria-hidden="true"></video><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-label"></span></a>
   <div class="hero-inner">
     <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
@@ -367,7 +379,7 @@ def page_home():
   <div class="wrap formats-grid">
     <div class="formats-card">
       <h2 class="formats-title reveal">Every format your brand needs</h2>
-      <ul class="cap-list" role="tablist" aria-label="Capabilities">{cap_items}</ul>
+      <ul class="cap-list" role="tablist" aria-label="Services">{cap_items}</ul>
       <div class="formats-actions">
         <a class="btn btn-dark btn-lg" href="contact/">Let\u2019s connect</a>
         <a class="btn btn-soft btn-lg" href="work/">See our work</a>
@@ -391,9 +403,6 @@ def page_work():
     out += f"""<section class="page-hero">
   <div class="wrap">
     <h1 class="page-title reveal">Our Work</h1>
-    <div class="hero-row reveal">
-      {proof()}
-    </div>
   </div>
 </section>
 <section class="tiles">
@@ -437,7 +446,12 @@ def page_case(w):
     <iframe src="{w['live']}" title="{e(w['name'])} live build" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
   </div>
 </section>"""
-    if w.get("embed"):
+    DEMO = {"wave": "index.html", "klir": "index.html", "brickanta-enterprise": "index.html", "thread-conference-landing": "index.html",
+            "thread-live-session": "index.html", "postmark-awards": "postmark-brand-visuals-sketch.html"}
+    if w["slug"] in DEMO:
+        dw, dh = (1920, 1080) if w["slug"] == "thread-live-session" else (1440, 810)
+        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] == "postmark-awards" else 72}" src="../../assets/demos/{w["slug"]}/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
+    elif w.get("embed"):
         media = f'<iframe src="../../{w["embed"]}" title="{e(w["name"])} hero" loading="eager" scrolling="no"></iframe>'
     else:
         media = f'<img src="../../assets/img/work/{w["img"]}.webp"{loop("../../", w)} alt="{e(w["name"])} preview" width="960" height="540">'
@@ -482,7 +496,7 @@ def page_about():
         ("Think beyond the brief", "We don’t just make things look great. We solve big, complex business challenges, driving real business impact. We’re thinkers and doers who get to the root of the problem and move things forward."),
         ("In it together", "We augment your team — giving you the bandwidth, clarity, and confidence to do more of what matters. Emotionally, we help you breathe easier. No walls. No friction. Just shared focus on results."),
     ]
-    cards_h = "".join(f'<article class="pillar reveal"><span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for i, (h, t) in enumerate(cards))
+    cards_h = "".join(f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for i, (h, t) in enumerate(cards))
     values_h = "".join(f'<article class="value reveal"><h3>{e(h)}</h3><p>{e(t)}</p></article>' for h, t in values)
     out = head("About", "Senior taste. Startup pace. Vald Studio is a full-service independent creative studio pairing fifteen years of senior creative leadership with an AI-native stack.", d)
     out += header(d, "about")
