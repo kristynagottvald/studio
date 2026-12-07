@@ -103,6 +103,8 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 .home .site-header:not(.scrolled){color:#fff;background:transparent;border-bottom-color:transparent}
 .home .site-header:not(.scrolled) .nav-btn-light{background:#fff;color:#141415;border-color:#fff}
 .home .site-header:not(.scrolled) .nav-toggle span{background:#fff}
+.home .nav-actions{transition:opacity .3s ease,visibility .3s}
+@media (min-width:761px){.home .site-header:not(.scrolled) .nav-actions{opacity:0;visibility:hidden;pointer-events:none}}
 
 
 /* sections */
