@@ -39,7 +39,7 @@ WORK = [
         brand="Klir is a compliance and operations platform for water. It digitally transforms compliance programs and operational data, giving municipal drinking water and wastewater teams proactive insight into water quality and system performance.",
         challenge="Water compliance is high stakes and unglamorous, with permits, limits, reports and field data spread across teams. Klir needed to feel calm, credible and clearly built for water, and to prove the product rather than describe it.",
         solution="We positioned Klir as one operational hub for every team that touches compliance, and built the story around the promise: “One Operational Hub. All Teams. Built for Water.” Instead of listing features, the page shows the product at work, including the early warning Klir exists to give, so a skeptical buyer sees the value before they read a word of jargon. Identity and web presence share one clear product story.",
-        points=["Positioned Klir as the calm, credible operating hub for water, not another compliance tool", "Led with the product: showing the early warning at work makes the value clear to a skeptical buyer without a word of jargon", "One story for every team that touches compliance, from the field to leadership", "A tone that earns trust in a high-stakes, unglamorous category"],
+        points=["Positioned Klir as the calm operating hub for water rather than another compliance tool", "Led with the product, so a skeptical buyer sees the early warning at work and gets the value without jargon", "One story for every team that touches compliance", "A tone that earns trust in a high-stakes category"],
     ),
     dict(
         slug="brickanta-enterprise", name="Brickanta", kind="Construction tech", color="#1d1c4d", fg="#fff",
@@ -50,7 +50,7 @@ WORK = [
         brand="Brickanta is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
         challenge="Brickanta needed to scale its identity to an enterprise look. We came in and did a full rebrand: a new logo, a new visual identity, and a cohesive look that shows how the product appears alongside the visual style, so product and brand read as one.",
         solution="We replaced startup-style language with direct, confident messaging built around one promise: “One project record. Every team. Full control.” The rebrand gave Brickanta a new logo, an identity with the weight of an enterprise partner, and a product that looks and feels like part of the same company. Every message speaks to the frustrations project teams live with daily, and the promise is proved with a real question and a cited answer.",
-        points=["Repositioned Brickanta from startup to enterprise with a full rebrand: new logo, new visual identity, new voice", "Evolved the product to be more cohesive with the brand, so the UI and the identity look like one company", "Sharpened the message into one direct, confident promise: “One project record. Every team. Full control.”", "Built a system that sales and marketing can reuse, so the enterprise story stays consistent in every conversation"],
+        points=["Repositioned Brickanta from startup to enterprise with a full rebrand of logo, identity and voice", "Evolved the product to match the brand so the UI and identity look like one company", "Sharpened the message into one direct promise: “One project record. Every team. Full control.”", "Built a system that sales and marketing can reuse to keep the enterprise story consistent"],
     ),
     dict(
         slug="thread-conference-landing", name="Thread", kind="SMS marketing conference", color="#ffee6e", fg="#15120a",
@@ -61,7 +61,7 @@ WORK = [
         brand="Thread is the SMS marketing conference from Attentive, the text-message marketing platform. Three days of talks, workshops and good company in New York, with every keynote streamed live to anyone online.",
         challenge="Thread needed a landing page that could sell three days of talks in New York, give everyone online the same front-row seat through livestreamed keynotes, and make registering effortless.",
         solution="We gave the conference an identity of its own, rooted in craft, and designed the page to convert. A live countdown creates urgency, the dates and registration sit in one place, and four tracks (Growth, Lifecycle, Messaging and Compliance) let each audience find the talks made for them. Community and online access keep the experience open to everyone, not just the people in the room.",
-        points=["Built an ownable conference identity from one idea, craft, in a category where everything looks the same", "Designed the page to convert, putting the dates, the urgency and the way to register in a single glance", "Organised the program around who is attending, so every audience finds its way in quickly", "Treated the livestream audience as first-class guests, extending the reach well beyond the room"],
+        points=["Built an ownable conference identity from one idea (craft) in a category where everything looks the same", "Designed the page to convert, with the dates, urgency and registration in a single glance", "Organised the program around who is attending so every audience finds its way in fast", "Treated the livestream audience as first-class guests and extended the reach beyond the room"],
     ),
     dict(
         slug="thread-live-session", name="Thread", kind="Live broadcast", color="#ffee6e", fg="#15120a",
@@ -74,7 +74,7 @@ WORK = [
         brand="Thread is the SMS marketing conference from Attentive, the text-message marketing platform. Its keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand.",
         challenge="Thread’s live sessions needed starting-soon, intro, audience-question and session-title moments as considered as the conference itself, ones a production team could change minutes before going live.",
         solution="Rather than design a set of one-off screens, we built a live-session generator that runs in the browser, so the Thread identity carries into every broadcast without a designer in the loop. Producers set up a session in seconds, a run-of-show mode plays the full session in order, and every screen is ready for the stream.",
-        points=["Carried the conference identity into the live broadcast, so every frame feels like Thread", "Built a tool instead of a template: production teams run sessions themselves, with no designer in the loop", "A repeatable system that keeps every session on brand under live-production pressure", "Made the brand portable, with every screen ready for the stream, social and replay"],
+        points=["Carried the conference identity into the live broadcast so every frame feels like Thread", "Built a tool instead of a template so production teams run sessions without a designer", "A repeatable system that keeps every session on brand under live pressure", "Made the brand portable, with every screen ready for stream, social and replay"],
     ),
     dict(
         slug="reprise", name="Reprise", kind="Demo platform", color="#0f0f42", fg="#fff",
@@ -85,7 +85,7 @@ WORK = [
         brand="Reprise is a product demo platform that helps teams build and share interactive demos, and a brand that needed to show its product and its identity working as one.",
         challenge="Reprise’s agency-led rebrand was already done when we came in. It lived on static slides: brand foundations in theory, with no clear answer for how the brand and the product could coexist.",
         solution="We took those foundations as the starting point and led creative direction across social, presentations, motion and web, turning the rebrand from theory into a working brand. Four pillars, Solve, Align, Scale and Evolve, gave every team a shared story to build from, and the same thinking carried from campaigns and decks through to the product itself.",
-        points=["Took an agency-led rebrand that lived on slides and turned it into a brand that works across channels", "Four pillars give every team a shared story to build from, from sales decks to product", "Aligned product and brand so the product itself becomes proof of the brand", "A system built to travel, so quality holds as the brand scales"],
+        points=["Turned an agency-led rebrand that lived on slides into a brand that works across channels", "Four pillars give every team a shared story to build from", "Aligned product and brand so the product itself becomes proof of the brand", "A system built to travel so quality holds as the brand scales"],
         live_label="See the full case study",
     ),
     dict(
@@ -97,7 +97,7 @@ WORK = [
         brand="The Postmark Awards, presented by Lob, celebrate the campaigns, creators and teams making direct mail sharp enough to stick, and worth keeping.",
         challenge="Lob’s awards needed an identity with the same punch as the work it honors: bold enough to stand out in a feed, flexible enough to travel from a landing page to a glass award, and ready on day one across web, social and video.",
         solution="We anchored the identity in the one thing that proves mail was sent: the postage stamp. A single ownable symbol and a mascot with real personality give a B2B awards program something people want to talk about, and the system was planned for every touchpoint from day one, from the landing page and ebook to social, video and the physical award. Winners get a moment of their own, an unboxing film that aligns the team and the vendor on the glass award.",
-        points=["One simple idea, the postage stamp, gives an awards program a symbol that is unmistakably about mail", "A mascot and a voice that give a B2B awards program personality and a reason to be talked about", "Planned the identity for every touchpoint from day one, from the landing page to social, video and the physical award", "Made the winners part of the campaign, with an unboxing moment designed to be shared"],
+        points=["One simple idea, the postage stamp, gave an awards program a symbol unmistakably about mail", "A mascot and a voice that gave a B2B awards program personality and buzz", "Planned the identity for every touchpoint from day one, web to social to the physical award", "Made winners part of the campaign with an unboxing moment designed to be shared"],
     ),
 ]
 BY = {w["slug"]: w for w in WORK}
