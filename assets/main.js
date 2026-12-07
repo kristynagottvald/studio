@@ -208,9 +208,8 @@
   function syncPick() { pick.hidden = intent.value !== 'schedule a call'; }
   intent.addEventListener('change', syncPick); syncPick();
 
-  function endpoint() { // assembled at runtime
-    return ['https://formsubmit.co/ajax/', ['kgottvald', 'gmail.com'].join('@')].join('');
-  }
+  var W3F_KEY = 'PASTE-WEB3FORMS-ACCESS-KEY'; // public key from web3forms.com; it only lets people send mail to the studio inbox
+  function endpoint() { return 'https://api.web3forms.com/submit'; }
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -230,10 +229,10 @@
       'I want to': intent.value,
       company: form.elements.company.value.trim(),
       message: form.elements.message.value.trim(),
-      _subject: 'New Vald Studio inquiry: ' + intent.value,
-      _replyto: form.elements.email.value.trim(),
-      _template: 'table',
-      _captcha: 'false'
+      access_key: W3F_KEY,
+      subject: 'New Vald Studio inquiry: ' + intent.value,
+      from_name: 'Vald Studio website',
+      replyto: form.elements.email.value.trim()
     };
     if (!pick.hidden && form.elements.preferred_time.value) {
       data['preferred time'] = form.elements.preferred_time.value;
@@ -245,7 +244,7 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
-      if (!r.ok || j.success === 'false' || j.success === false) { if (window.console) console.warn('Form service:', j.message || r.status); throw new Error('fail'); }
+      if (!r.ok || String(j.success) !== 'true') { if (window.console) console.warn('Form service:', j.message || r.status); throw new Error('fail'); }
       thanks.hidden = false; form.reset(); syncPick();
     }); }).catch(function () {
       err.textContent = 'Something went wrong. Please try again in a moment, or email us directly at '; err.hidden = false;
