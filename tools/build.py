@@ -299,6 +299,8 @@ EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
 
 
 def story_art(w, p):
+    if w["slug"] == "brickanta-enterprise":
+        return f'<img src="{p}assets/img/work/story-brickanta.webp" alt="Brickanta brand system visuals" loading="lazy">'
     if w["slug"] == "klir":
         return KLIR_UI
     return f'<iframe class="story-embed" src="{p}assets/embeds/{EMBEDS[w["slug"]]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
@@ -330,7 +332,7 @@ def page_home():
         f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
     )
-    stories = "".join(story_card(BY[s], d) for s in FEATURED)
+    stories = "".join(story_card(BY[s], d) for s in FEATURED + ["brickanta-enterprise"])
     cap_items = "".join(
         f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
