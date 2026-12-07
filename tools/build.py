@@ -44,7 +44,7 @@ WORK = [
     dict(
         slug="brickanta-enterprise", name="Brickanta", kind="Construction tech", color="#1d1c4d", fg="#fff",
         title="One project record. Every team.",
-        blurb="An enterprise page that makes lost project knowledge impossible to ignore.",
+        blurb="Brickanta was moving into enterprise. We gave its identity the weight to match.",
         img="brickanta", services="Brand expression, web design, illustration, creative coding", format="Enterprise landing page",
         live="https://kristynagottvald.github.io/sandbox/brickanta-enterprise/",
         brand="Brickanta is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
