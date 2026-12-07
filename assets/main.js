@@ -152,7 +152,7 @@
   (function () {
     var fr = d.querySelector('iframe.demo'); if (!fr) return;
     var box = fr.parentNode, w = +fr.dataset.w, h = +fr.dataset.h;
-    var sk = +fr.dataset.skip || 0; fr.style.width = w + 'px'; fr.style.height = (h + sk) + 'px'; fr.style.top = (-sk * 1) + 'px';
+    var sk = +fr.dataset.skip || 0; box.style.aspectRatio = w + ' / ' + h; fr.style.width = w + 'px'; fr.style.height = (h + sk) + 'px'; fr.style.top = (-sk * 1) + 'px';
     function fit() { var k = box.clientWidth / w; fr.style.transform = 'scale(' + k + ')'; fr.style.top = (-sk * k) + 'px'; }
     fit(); window.addEventListener('resize', fit);
   })();
