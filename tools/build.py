@@ -195,10 +195,11 @@ def header(depth, active=""):
 def cta(depth, kicker="Ready when you are"):
     p = pre(depth)
     return f"""<section class="cta">
+  <canvas class="cta-dither" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow reveal">{kicker}</p>
     <h2 class="cta-head reveal">{CTA_HEAD}</h2>
-    <a class="btn btn-light btn-lg reveal" href="{p}contact/">Let’s talk {ARROW}</a>
+    <a class="btn btn-dark btn-lg reveal" href="{p}contact/">Let’s talk {ARROW}</a>
   </div>
 </section>
 """

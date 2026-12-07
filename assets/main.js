@@ -37,8 +37,7 @@
   });
 
   // hero: charcoal ordered-dither field
-  var cv = d.querySelector('.hero-dither');
-  if (cv && cv.getContext) (function () {
+  function initDither(cv, dot) {
     var ctx = cv.getContext('2d'), CELL = 4, W = 0, H = 0, img, raf = 0, vis = true;
     var B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
              [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
@@ -60,8 +59,7 @@
           v = v * 0.55 + Math.max(g1, g2) * 0.75 - 0.32;
           var th = (B[y & 7][x & 7] + 0.5) / 64;
           if (v > th) {
-            var hot = false;
-            data[i] = hot ? 226 : 46; data[i + 1] = hot ? 66 : 46; data[i + 2] = hot ? 254 : 50; data[i + 3] = hot ? 255 : 255;
+            data[i] = dot[0]; data[i + 1] = dot[1]; data[i + 2] = dot[2]; data[i + 3] = 255;
           } else { data[i + 3] = 0; }
         }
       }
@@ -77,7 +75,9 @@
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(loop);
     window.addEventListener('resize', function () { size(); draw(last / 1000 || 2); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(cv);
-  })();
+  }
+  var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [46, 46, 50]);
+  var cc = d.querySelector('.cta-dither'); if (cc && cc.getContext) initDither(cc, [190, 38, 212]);
 
   // formats: capability list drives the image card
   var caps = [].slice.call(d.querySelectorAll('.cap')), slides = [].slice.call(d.querySelectorAll('.cap-slide'));
