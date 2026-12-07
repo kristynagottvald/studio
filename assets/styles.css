@@ -41,7 +41,9 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 /* header */
 .site-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);background:rgba(245,240,232,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 .site-header.scrolled{border-bottom-color:var(--line)}
-.brand{display:inline-flex;align-items:center;font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.brand{display:inline-flex;align-items:baseline;gap:10px;line-height:1}
+.wm-v{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.01em;line-height:.9}
+.wm-s{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
 .nav{display:flex;align-items:center;gap:clamp(18px,3vw,40px)}
 .nav a:not(.btn){font-family:var(--mono);font-weight:400;font-size:14px;letter-spacing:.08em;text-transform:uppercase;position:relative;padding:6px 0}
 .nav .btn{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
