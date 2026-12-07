@@ -124,12 +124,12 @@ PILLARS = [
 ]
 
 CAPS = [  # (title, caption, image, link, object-position)
-    ("Branding", "Pattern languages and visual systems built to scale.", "cap-brand", "work/reprise/", "100% 0"),
-    ("Web Design", "Landing pages that show the product doing its job.", "klir", "work/klir/", "30% center"),
-    ("Motion Design", "Motion that carries a brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
-    ("Campaigns", "High-volume ad and social creative that stays on brand.", "cap-social", "work/", "center"),
-    ("Product", "Product stories and demo visuals that make software easy to grasp.", "cap-product", "work/reprise/", "center"),
-    ("Experiential Design", "Live screens and stage graphics that extend the brand into the room.", "thread-live", "work/thread-live-session/", "center"),
+    ("Branding", "See how Reprise built a pattern language that scales.", "cap-brand", "work/reprise/", "100% 0"),
+    ("Web Design", "See how Klir put its product front and center.", "klir", "work/klir/", "30% center"),
+    ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
+    ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "cap-social", "work/reprise/", "center"),
+    ("Product", "See how Reprise made software easy to grasp in a demo.", "cap-product", "work/reprise/", "center"),
+    ("Experiential Design", "See how Thread brought its brand into the room, live.", "thread-live", "work/thread-live-session/", "center"),
 ]
 
 # ---------------------------------------------------------------- templates
@@ -259,7 +259,7 @@ def page_home():
         f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     cap_slides = "".join(
-        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}"><img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}" style="object-position:{pos}"><span class="cap-caption">{e(c)}</span></a>'
+        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}"><img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}"><span class="cap-caption">{e(c)}</span></a>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d, body=' class="home"')
     out += header(d)
@@ -321,7 +321,7 @@ def page_home():
         <a class="btn btn-soft btn-lg" href="work/">See our work</a>
       </div>
     </div>
-    <div class="formats-media">{cap_slides}</div>
+    <div class="formats-media"><canvas class="cap-dither" aria-hidden="true"></canvas>{cap_slides}</div>
   </div>
 </section>
 """
