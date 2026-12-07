@@ -89,35 +89,14 @@
     function size() { var w = hero.clientWidth; return snap(Math.max(112, Math.min(300, Math.round(w * 0.2)))); }
     function snap(v) { return Math.round(v / CELL) * CELL; }
     function place(cx, cy, s) { window.__pop = { x: snap(cx - s / 2) + s / 2, y: snap(cy - s / 2) + s / 2, s: s, S: pop.__S || s }; pop.style.width = pop.style.height = s + 'px'; pop.style.left = snap(cx - s / 2) + 'px'; pop.style.top = snap(cy - s / 2) + 'px'; }
-    var vid = pop.querySelector('.hero-pop-vid'), pc = pop.querySelector('.hero-pop-img'), pctx = pc.getContext('2d'), mk = d.createElement('canvas'), mctx = mk.getContext('2d');
-    var PB = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
-    function ph(x, y) { var h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
-    // the thumbnail keeps one fixed size; its image is revealed (and removed) cell by cell in a dither pattern, never scaled
-    function paint(k, S, tick) {
-      var n = S / CELL; if (pc.width !== S) { pc.width = pc.height = S; mk.width = mk.height = n; }
-      pctx.globalCompositeOperation = 'source-over'; pctx.clearRect(0, 0, S, S);
-      if (k <= 0) return;
-      var src = vid && vid.getAttribute('src') && vid.readyState >= 2 ? vid : img, iw = src === vid ? vid.videoWidth : img.naturalWidth, ih = src === vid ? vid.videoHeight : img.naturalHeight;
-      if (iw && ih && (src === vid || img.complete)) { var c = Math.min(iw, ih); pctx.drawImage(src, (iw - c) / 2, (ih - c) / 2, c, c, 0, 0, S, S); }
-      var m = mctx.createImageData(n, n), e = 0.22, pk = [226, 66, 254];
-      var pm = pctx.getImageData(0, 0, S, S), pd = pm.data;
-      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
-        var th = PB[(y & 7) * 8 + (x & 7)] / 64 * 0.7 + ph(x, y) * 0.3, kk = k * (1 + e) - e * 0;
-        var st = kk > th + e ? 2 : kk > th ? 1 : 0;
-        var bt = (PB[(y & 7) * 8 + (x & 7)] + 0.5) / 64, bp = (PB[((y + 5) & 7) * 8 + ((x + 3) & 7)] + 0.5) / 64, pinkc = false;
-        if (st === 1) pinkc = 0.5 > bp;
-        for (var yy = 0; yy < CELL; yy++) for (var xx = 0; xx < CELL; xx++) {
-          var o = (((y * CELL + yy) * S) + x * CELL + xx) * 4;
-          if (st === 0) pd[o + 3] = 0; else if (st === 1) { pd[o] = pinkc ? pk[0] : 20; pd[o + 1] = pinkc ? pk[1] : 20; pd[o + 2] = pinkc ? pk[2] : 21; pd[o + 3] = 255; }
-        }
-      }
-      pctx.putImageData(pm, 0, 0);
-    }
-    function run(dir, ms, cx, cy, S, done) {
+    // the selector box grows out of its bottom-left corner like a drag-to-size handle; the image scales with it (never cell-filled)
+    function box(L, B, s) { pop.style.width = pop.style.height = s + 'px'; pop.style.left = L + 'px'; pop.style.top = (B - s) + 'px'; window.__pop = { x: L + s / 2, y: B - s / 2, s: s, S: pop.__S || s }; }
+    function run(dir, ms, L, B, S, done) {
       var t0 = performance.now();
       (function f(now) {
-        var u = Math.min(1, (now - t0) / ms), k = dir > 0 ? u : 1 - u;
-        paint(k, S); window.__pop = { x: snap(cx - S / 2) + S / 2, y: snap(cy - S / 2) + S / 2, s: Math.max(CELL, S * k), S: S };
+        var u = Math.min(1, (now - t0) / ms), k = dir > 0 ? 1 - Math.pow(1 - u, 3) : 1 - u * u * u;
+        if (dir < 0) k = 1 - Math.pow(u, 3);
+        box(L, B, Math.max(CELL, S * k));
         if (u < 1) requestAnimationFrame(f); else done();
       })(t0);
     }
@@ -126,21 +105,21 @@
       var p = pool[idx % pool.length], sl = SLOTS[slot % SLOTS.length], S = size();
       var W = hero.clientWidth, H = hero.clientHeight;
       if (W < 700) sl = [[0.74, 0.26], [0.22, 0.72]][slot % 2];
-      var cx = Math.max(S / 2 + 8, Math.min(W - S / 2 - 8, W * sl[0])), cy = Math.max(S / 2 + 80, Math.min(H - S / 2 - 8, H * sl[1]));
+      var cx = Math.max(S / 2 + 8, Math.min(W - S / 2 - 8, W * sl[0])), cy = Math.max(S / 2 + 80, Math.min(H - S / 2 - 40, H * sl[1])), L = snap(cx - S / 2), B = snap(cy + S / 2);
       idx++; slot++; pop.__S = S; pop.classList.remove('full'); lab.textContent = p.l || p.n;
       var bs = (hero.getAttribute('data-base') || '') + 'assets/img/work/'; img.src = bs + p.i + '.webp';
-      if (vid) { if (p.a) { vid.src = bs + p.a + '.mp4'; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } else { vid.pause(); vid.removeAttribute('src'); vid.load(); } } img.alt = p.n + ': ' + p.t;
+      img.alt = p.n + ': ' + p.t;
       pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p.s + '/'); pop.setAttribute('aria-label', p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
-      pop.style.opacity = '1'; place(cx, cy, S); paint(0, S);
-      run(1, 1100, cx, cy, S, function () {
+      pop.style.opacity = '1'; box(L, B, CELL);
+      run(1, 700, L, B, S, function () {
         pop.classList.add('full');
-        var tk = 0; (function hold(t) { paint(1, S, ++tk); if (hover || !vis) return setTimeout(function () { hold(0); }, 100); if (t < 3200) return setTimeout(function () { hold(t + 100); }, 100);
-          pop.classList.remove('full'); run(-1, 800, cx, cy, S, function () { window.__pop = null; pop.style.opacity = '0'; pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; setTimeout(next, 700); }); })(0);
+        (function hold(t) { if (hover || !vis) return setTimeout(function () { hold(0); }, 100); if (t < 3200) return setTimeout(function () { hold(t + 100); }, 100);
+          pop.classList.remove('full'); run(-1, 600, L, B, S, function () { window.__pop = null; pop.style.opacity = '0'; pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; setTimeout(next, 700); }); })(0);
       });
     }
     pop.addEventListener('mouseenter', function () { hover = true; }); pop.addEventListener('mouseleave', function () { hover = false; });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(hero);
-    if (reduce) { pop.classList.add('full'); var p0 = pool[0], S0 = size(); img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p0.i + '.webp'; pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p0.s + '/'); pop.style.opacity = '1'; place(hero.clientWidth * 0.8, hero.clientHeight * 0.32, S0); img.onload = function () { paint(1, S0, 0); }; if (img.complete) paint(1, S0, 0); return; }
+    if (reduce) { pop.classList.add('full'); var p0 = pool[0], S0 = size(); img.src = (hero.getAttribute('data-base') || '') + 'assets/img/work/' + p0.i + '.webp'; pop.setAttribute('href', (hero.getAttribute('data-base') || '') + 'work/' + p0.s + '/'); pop.style.opacity = '1'; place(hero.clientWidth * 0.8, hero.clientHeight * 0.32, S0); return; }
     pop.style.opacity = '0'; setTimeout(next, 900);
   })();
 
