@@ -23,6 +23,7 @@ WORK = [
         title="File your taxes without fear.",
         blurb="Wave found peace in tax season through an origami-inspired campaign.",
         img="wave", services="Web design, 3D, creative coding", format="Landing page",
+        ads=[("ad-wave-linkedin", "LinkedIn · 1200×628", "wide"), ("ad-wave-feed-1", "Feed · 1080×1080", "sq"), ("ad-wave-feed-2", "Feed · 1080×1080", "sq"), ("ad-wave-feed-3", "Feed · 1080×1080", "sq")],
         live="https://kristynagottvald.github.io/sandbox/wave-tax-landing-origami/",
         brand="Wave makes small business software that keeps money organized: accounting, receipt scanning and tax-ready reports for entrepreneurs who would rather be running their business than their spreadsheets.",
         challenge="Tax time sets off panic for small business owners. Wave needed a tax-season page that turned that dread into confidence, and moved visitors to start with Wave or download the tax checklist.",
@@ -67,6 +68,8 @@ WORK = [
         title="Stream starts soon.",
         blurb="Broadcast screens for Thread’s LinkedIn Live sessions, editable in the browser.",
         img="thread-live", services="Motion design, art direction, creative coding", format="Live screens, 1920 × 1080",
+        ads_label="Live screens",
+        ads=[("ad-thread-live-intro", "Intro · 1920×1080", "half"), ("ad-thread-live-session", "Session title · 1920×1080", "half"), ("ad-thread-live-live", "Live with audience question · 1920×1080", "half"), ("ad-thread-live-statement", "Statement · 1920×1080", "half")],
         live="https://kristynagottvald.github.io/sandbox/thread-live-session/",
         brand="Thread is the SMS marketing conference from Attentive, the text-message marketing platform. Its keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand.",
         challenge="Thread’s live sessions needed starting-soon, intro, audience-question and session-title screens as considered as the conference itself, ones a production team could edit minutes before going live.",
@@ -298,6 +301,8 @@ EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
 
 
 def story_art(w, p):
+    if w["slug"] == "brickanta-enterprise":
+        return f'<img src="{p}assets/img/work/story-brickanta.webp" alt="Brickanta brand system visuals" loading="lazy">'
     if w["slug"] == "klir":
         return KLIR_UI
     return f'<iframe class="story-embed" src="{p}assets/embeds/{EMBEDS[w["slug"]]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
@@ -329,7 +334,7 @@ def page_home():
         f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
     )
-    stories = "".join(story_card(BY[s], d) for s in FEATURED)
+    stories = "".join(story_card(BY[s], d) for s in FEATURED + ["brickanta-enterprise"])
     cap_items = "".join(
         f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
@@ -441,6 +446,13 @@ def page_case(w):
             f'<figure class="reveal"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} brand system artwork" loading="lazy"></figure>'
             for g in w["gallery"]
         ) + "</div></section>"
+    ads = ""
+    if w.get("ads"):
+        figs = "".join(
+            f'<figure class="ad ad-{cls} reveal"><img src="../../assets/img/work/{f}.webp" alt="{e(w["name"])} {e(lab)} ad" loading="lazy"><figcaption class="eyebrow">{e(lab)}</figcaption></figure>'
+            for f, lab, cls in w["ads"]
+        )
+        ads = f'<section class="ads"><div class="wrap"><p class="eyebrow">{e(w.get("ads_label", "Ad sizes"))}</p><div class="ads-grid">{figs}</div></div></section>'
     live = ""
     if w["slug"] == "reprise":
         live = f"""<section class="live">
@@ -482,6 +494,7 @@ def page_case(w):
   </div>
 </section>
 {gallery}
+{ads}
 <section class="next">
   <div class="wrap">
     <p class="eyebrow">Next case study</p>

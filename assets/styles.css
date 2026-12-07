@@ -151,6 +151,10 @@ section{position:relative}
 .story-media{position:relative;flex:1;min-height:200px;margin:22px 0 76px;display:flex;align-items:center;justify-content:center;transition:transform .6s var(--ease)}
 .story-media img{position:absolute;display:block;max-width:none;box-shadow:none;border-radius:0}
 .story-klir .story-media{justify-content:flex-end;margin-right:-34px;container-type:size}
+.story-brickanta-enterprise{grid-column:1/-1;min-height:0;background:#0e1f4c}
+.story-brickanta-enterprise .story-top h3{max-width:none}
+.story-brickanta-enterprise .story-media{min-height:0;margin:28px -34px 70px;display:block}
+.story-brickanta-enterprise .story-media img{position:static;width:100%;height:auto}
 .story:hover .story-media{transform:scale(1.04)}
 .story-foot{position:absolute;left:34px;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
 .story-brand{font-weight:700;font-size:26px;letter-spacing:-.035em}
@@ -253,6 +257,14 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .gallery-grid figure{border-radius:0;overflow:hidden;background:var(--bg-2)}
 .gallery-grid figure:nth-child(3n){grid-column:1/-1}
+.ads{padding-top:clamp(56px,8vw,110px)}
+.ads .eyebrow{margin-bottom:18px}
+.ads-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.ad-sq{grid-column:span 2}.ad-half{grid-column:span 3}
+.ad{margin:0}.ad img{display:block;width:100%;height:auto;border:1.5px solid #141415}
+.ad-wide{grid-column:1/-1}.ad-wide img{max-width:none}
+.ad figcaption{margin-top:12px}
+@media(max-width:760px){.ads-grid{grid-template-columns:1fr}.ad-sq,.ad-half{grid-column:auto}}
 .next{padding-top:clamp(56px,8vw,110px)}
 .next .eyebrow{display:table;margin:0;padding:7px 12px 6px;background:#141415;color:#fff;line-height:1}
 .next-link{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);font-size:clamp(24px,4vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.05;transition:padding .4s var(--ease)}
