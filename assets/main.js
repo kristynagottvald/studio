@@ -35,6 +35,49 @@
     host.addEventListener('blur', stop);
   });
 
+  // hero: charcoal ordered-dither field
+  var cv = d.querySelector('.hero-dither');
+  if (cv && cv.getContext) (function () {
+    var ctx = cv.getContext('2d'), CELL = 4, W = 0, H = 0, img, raf = 0, vis = true;
+    var B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
+             [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
+    function size() {
+      var r = cv.getBoundingClientRect();
+      W = Math.max(1, Math.ceil(r.width / CELL)); H = Math.max(1, Math.ceil(r.height / CELL));
+      cv.width = W; cv.height = H; img = ctx.createImageData(W, H);
+    }
+    function draw(t) {
+      var data = img.data, aspect = W / H, i = 0;
+      for (var y = 0; y < H; y++) {
+        var ny = y / H;
+        for (var x = 0; x < W; x++, i += 4) {
+          var nx = x / W * aspect;
+          var v = 0.5 + 0.22 * Math.sin(nx * 5.2 + t * 0.35) + 0.18 * Math.sin(ny * 6.1 - t * 0.28 + nx * 2.2)
+                + 0.14 * Math.sin((nx + ny) * 9 + t * 0.5);
+          var g1 = 1 - Math.min(1, Math.hypot(nx - 0.08 * aspect, ny - 0.95) * 1.5);
+          var g2 = 1 - Math.min(1, Math.hypot(nx - 0.95 * aspect, ny - 0.1) * 1.6);
+          v = v * 0.55 + Math.max(g1, g2) * 0.75 - 0.18;
+          var th = (B[y & 7][x & 7] + 0.5) / 64;
+          if (v > th) {
+            var hot = v > 0.93 && ((x * 7 + y * 13) % 5 === 0);
+            data[i] = hot ? 226 : 72; data[i + 1] = hot ? 66 : 72; data[i + 2] = hot ? 254 : 76; data[i + 3] = hot ? 255 : 255;
+          } else { data[i + 3] = 0; }
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    var last = 0;
+    function loop(ts) {
+      raf = requestAnimationFrame(loop);
+      if (!vis || ts - last < 55) return;
+      last = ts; draw(ts / 1000);
+    }
+    size(); draw(2);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(loop);
+    window.addEventListener('resize', function () { size(); draw(last / 1000 || 2); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(cv);
+  })();
+
   // formats: capability list drives the image card
   var caps = [].slice.call(d.querySelectorAll('.cap')), slides = [].slice.call(d.querySelectorAll('.cap-slide'));
   if (caps.length) {

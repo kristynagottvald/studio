@@ -251,7 +251,7 @@ def page_home():
         return f'<a class="float {cls}" href="work/{slug}/" aria-label="{e(w["name"])} case study" style="--c:{w["color"]}"><img src="assets/img/work/{w["img"]}.webp" alt="{e(w["name"])}: {e(w["title"])}" width="960" height="540"><span>{e(w["name"])}</span></a>'
     floats = fl("wave", "f1") + fl("brickanta-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
     out += f"""<section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
   {floats}
   <div class="hero-inner">
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
