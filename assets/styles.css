@@ -66,8 +66,9 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 .stars svg{width:28px;height:28px;fill:var(--tan)}
 .btn-tan{background:var(--tan);color:#fff}
 .btn-tan:hover{background:#ec6bff;transform:translateY(-2px)}
-.btn-glass{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.btn-glass:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.btn-glass{position:relative;color:#fff;border-color:rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,.14) 100%);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 18px rgba(255,255,255,.08),0 10px 28px -10px rgba(0,0,0,.6);text-shadow:0 1px 1px rgba(0,0,0,.25);overflow:hidden}
+.btn-glass::before{content:"";position:absolute;left:10%;right:10%;top:2px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0));pointer-events:none}
+.btn-glass:hover{background:linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.12) 48%,rgba(255,255,255,.2) 100%);transform:translateY(-2px)}
 
 .hero{position:relative;min-height:max(100svh,720px);margin-top:-72px;padding:120px var(--pad) 90px;display:grid;place-items:center;overflow:hidden;color:#fff;isolation:isolate;background:#141415}
 .hero-bg{position:absolute;inset:0;z-index:-1;background:#141415}
