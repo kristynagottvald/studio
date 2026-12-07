@@ -108,10 +108,13 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 /* sections */
 section{position:relative}
 .showcase{padding:clamp(56px,8vw,110px) 0 clamp(24px,4vw,48px)}
-.wm-row{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.wm{display:flex;align-items:center;justify-content:center;min-height:130px;padding:20px 14px;border-right:1px solid var(--line);transition:background .25s}
+.wm-row{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wm-track{display:flex;width:max-content;animation:wmscroll 60s linear infinite}
+.wm-row:hover .wm-track{animation-play-state:paused}
+@keyframes wmscroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.wm-track{animation:none}.wm-row{overflow-x:auto}}
+.wm{display:flex;align-items:center;justify-content:center;min-height:130px;flex:none;width:clamp(190px,18vw,260px);padding:20px 14px;border-right:1px solid var(--line);transition:background .25s}
 .wm img{width:auto;max-width:82%;opacity:.72;transition:opacity .25s,transform .4s var(--ease)}
-.wm:last-child{border-right:0}
 .wm:hover{background:#efe7db}
 .wm:hover img{opacity:1;transform:scale(1.04)}
 
@@ -204,7 +207,7 @@ section{position:relative}
 .tiles{padding:clamp(24px,4vw,56px) 0 0}
 .tile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(36px,4vw,56px) 18px}
 .tile:nth-child(even){margin-top:clamp(0px,6vw,90px)}
-.tile-media{border-radius:0;overflow:hidden;background:var(--c)}
+.tile-media{border-radius:0;overflow:hidden;background:var(--c);border:1.5px solid #141415}
 .tile-media img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .9s var(--ease)}
 .tile:hover .tile-media img{transform:scale(1.04)}
 .tile-meta{display:flex;justify-content:space-between;align-items:center;padding:16px 4px 0}
@@ -311,10 +314,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
   .formats-grid{grid-template-columns:1fr}
   .formats-card{min-height:0}
   .formats-media{min-height:0;aspect-ratio:4/3}
-  .wm-row{grid-template-columns:repeat(3,1fr)}
-  .wm{border-bottom:1px solid var(--line)}
-  .wm:nth-child(3){border-right:0}
-  .wm:nth-child(n+4){border-bottom:0}
+  .wm{width:170px}
   .contact-grid{grid-template-columns:1fr}
   .case-block{grid-column:1/-1}
 }

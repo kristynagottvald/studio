@@ -83,7 +83,6 @@ WORK = [
         challenge="Reprise’s agency-led rebrand was already done when we came in. It lived on static slides: brand foundations in theory, with no motion, and no clear answer for how the product and the brand could coexist.",
         solution="We took those foundations as the starting point and led art direction across social, presentation, motion and web, so the rebrand moved from theory on slides to direction that works in real, multichannel applications. Four brand pillars, Solve, Align, Scale and Evolve, each pair with a pattern: concentric lines, a modular grid, sweeping arcs and layered stripes. The patterns carry from campaigns and presentations through to product UI.",
         points=["Four pillars, each with its own pattern language", "One system across social, decks, motion and web", "Product UI and brand designed to coexist"],
-        gallery=["reprise-04", "reprise-05", "reprise-06", "reprise-07", "reprise-08", "reprise-11"],
         live_label="See the full case study",
     ),
     dict(
@@ -108,12 +107,22 @@ SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study sl
     ("klir", 30, "klir", "Klir"),
     ("reprise", 34, "reprise", "Reprise"),
     ("postmark", 46, "postmark-awards", "Postmark Awards"),
+    ("canadian-tire", 44, None, "Canadian Tire"),
+    ("tims", 30, None, "Tim Hortons"),
+    ("shopify", 38, None, "Shopify"),
 ]
 
 
 def logo_links(prefix, case_prefix):
+    one = _logo_set(prefix, case_prefix)
+    two = one.replace('<a class="wm" ', '<a class="wm" tabindex="-1" aria-hidden="true" ').replace('<span class="wm" role="img"', '<span class="wm" aria-hidden="true"')
+    return f'<div class="wm-track">{one}{two}</div>'
+
+
+def _logo_set(prefix, case_prefix):
     return "".join(
-        f'<a class="wm" href="{case_prefix}{slug}/" aria-label="{label}"><img src="{prefix}assets/img/logos/{f}.png" alt="" style="height:{h}px" loading="lazy"></a>'
+        (f'<a class="wm" href="{case_prefix}{slug}/" aria-label="{label}">' if slug else f'<span class="wm" role="img" aria-label="{label}">')
+        + f'<img src="{prefix}assets/img/logos/{f}.png" alt="" style="height:{h}px" loading="lazy">' + ("</a>" if slug else "</span>")
         for f, h, slug, label in SHOWCASE
     )
 
@@ -330,10 +339,10 @@ def page_home():
     out += header(d)
     import json as _json
     LBL = {"thread-conference-landing": "Thread Conference", "thread-live-session": "Thread Live Session"}
-    pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], a=("sq-" + k["img"] + "-loop") if os.path.exists(os.path.join(ROOT, "assets/img/work/sq-" + k["img"] + "-loop.mp4")) else "", n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"])) for k in WORK], ensure_ascii=False)
+    pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"])) for k in WORK], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
-  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><video class="hero-pop-vid" muted playsinline loop preload="auto" aria-hidden="true"></video><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-label"></span></a>
+  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-label"></span></a>
   <div class="hero-inner">
     <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
@@ -364,10 +373,10 @@ def page_home():
     <div class="stories-head">
       <div>
         <p class="eyebrow">Success stories</p>
-        <h2 class="h2 reveal">Work that moved<br>the brand.</h2>
+        <h2 class="h2 reveal">Work that<br>creates growth.</h2>
       </div>
       <div class="stories-side reveal">
-        <p>From a stronger foundation to a faster campaign launch. See what we’ve built with the teams moving their categories forward.</p>
+        <p>Stronger brands, faster launches and steady growth. Here’s what we’ve built with the teams behind them.</p>
         <a class="ulink" href="work/">All success stories</a>
       </div>
     </div>
@@ -446,11 +455,11 @@ def page_case(w):
     <iframe src="{w['live']}" title="{e(w['name'])} live build" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
   </div>
 </section>"""
-    DEMO = {"wave": "index.html", "klir": "index.html", "brickanta-enterprise": "index.html", "thread-conference-landing": "index.html",
-            "thread-live-session": "index.html", "postmark-awards": "postmark-brand-visuals-sketch.html"}
+    DEMO = {"wave": "wave/index.html", "klir": "klir/index.html", "brickanta-enterprise": "brickanta-visuals/index.html", "thread-conference-landing": "thread-conference-landing/index.html",
+            "thread-live-session": "thread-live-session/index.html", "postmark-awards": "postmark-awards/postmark-brand-visuals-sketch.html"}
     if w["slug"] in DEMO:
         dw, dh = (1920, 1080) if w["slug"] == "thread-live-session" else (1440, 810)
-        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] == "postmark-awards" else 72}" src="../../assets/demos/{w["slug"]}/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
+        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("postmark-awards", "brickanta-enterprise") else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
     elif w.get("embed"):
         media = f'<iframe src="../../{w["embed"]}" title="{e(w["name"])} hero" loading="eager" scrolling="no"></iframe>'
     else:
@@ -487,9 +496,9 @@ def page_case(w):
 def page_about():
     d = 1
     cards = [
-        ("Senior Taste", "Fifteen years of brand strategy, creative direction, and systems architecture — kept at the front of every brief, not delegated down the chain."),
-        ("Startup Stack", "Coordinated AI agents and MCP-connected toolchains for research, design, code, motion, sound, and ops — small unit, fast metabolism, ship cadence in days."),
-        ("Operator Loop", "Templates, components, and battle-tested workflows that compound. Every brief makes the next one faster — startup mechanics applied to creative work."),
+        ("Senior Taste", "Over a decade of creative direction stays on every project. You work with the person making the calls, not a handoff down the chain."),
+        ("Startup Stack", "Intentional AI workflows and connected tools handle research, design, code, motion and sound. A small team that ships in days."),
+        ("Operator Loop", "Templates, components and tested workflows that compound. Every project makes the next one faster."),
     ]
     values = [
         ("Straightforward by design", "We move with purpose and precision. Our process is streamlined, our communication is clear, and our work delivers exceptional value. Clients trust us to get it right and get it done without wasting time or momentum."),
@@ -505,8 +514,8 @@ def page_about():
     <p class="eyebrow reveal">Our studio</p>
     <h1 class="page-title reveal">Senior taste.<br>Startup pace.</h1>
     <div class="about-intro reveal">
-      <p class="lead">Fifteen years in creative direction. Shipping at startup pace with an AI-native stack.</p>
-      <p>Brand systems, motion films, AI-native production, dashboards and live experiential, across sports, tech, fashion, fintech and entertainment. One accountable line from idea to artifact.</p>
+      <p class="lead">Over a decade of creative direction. Now moving at startup pace with an AI-native stack. Bold ideas shipped fast with the craft intact.</p>
+      <p>We blend brand systems, motion, code and post-production to bring ideas to life across many industries and sectors. Intentional AI workflows speed up production. One accountable team carries the work from first idea to finished artifact.</p>
     </div>
   </div>
 </section>

@@ -19,21 +19,3 @@ for n, (cx, cy, f) in CROPS.items():
     else:
         x0 = max(0, min(w - side, round(cx * w - side / 2))); y0 = max(0, min(h - side, round(cy * h - side / 2))); out = im.crop((x0, y0, x0 + side, y0 + side))
     out.resize((640, 640), Image.LANCZOS).save(f"{ROOT}/assets/img/work/sq-{n}.webp", quality=88)
-
-# animated squares: the existing 16:9 loop clips cropped like the stills, written as small mp4s (drawn into the hero canvas)
-import glob, subprocess, tempfile, shutil
-def mp4(frames, fps, out):
-    tmp = tempfile.mkdtemp()
-    for i, fr in enumerate(frames): fr.save(f"{tmp}/f{i:03d}.png")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", f"{tmp}/f%03d.png", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "28", "-movflags", "+faststart", out], check=True)
-    shutil.rmtree(tmp)
-for n, (cx, cy, f) in CROPS.items():
-    src = f"{ROOT}/assets/img/work/{n}-loop.webp"
-    if not os.path.exists(src): continue
-    im = Image.open(src); w, h = im.size; side = round(h * f)
-    x0 = max(0, min(w - side, round(cx * w - side / 2))); y0 = max(0, min(h - side, round(cy * h - side / 2)))
-    fr = []
-    for i in range(im.n_frames):
-        im.seek(i); fr.append(im.convert("RGB").crop((x0, y0, x0 + side, y0 + side)).resize((360, 360), Image.LANCZOS))
-    dur = im.info.get("duration") or 70
-    mp4(fr, round(1000 / dur), f"{ROOT}/assets/img/work/sq-{n}-loop.mp4")
