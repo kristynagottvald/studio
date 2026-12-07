@@ -28,7 +28,7 @@ WORK = [
         brand="Wave makes small business software that keeps money organized: accounting, receipt scanning and tax-ready reports for entrepreneurs who would rather be running their business than their spreadsheets.",
         challenge="Tax season sets off panic for small business owners, and most of what they see meets it with the same dry checklist tone. Wave needed to own the shift from dread to confidence, and move visitors to start with Wave or download the tax checklist.",
         solution="We built the campaign on one idea: tax season does not have to be scary. “File your taxes without fear” sets the promise, and an origami-inspired concept that turns tax paperwork into something crafted makes the topic approachable and memorable. A clear roadmap (get your books together, keep more of your money, avoid costly mistakes) turns a checklist into a plan and gives every visitor an easy next step.",
-        points=["Reframed tax season from a moment of dread into a moment of confidence, meeting small business owners where the anxiety is", "One bold creative idea, folding tax paperwork into something crafted, made a dry topic memorable", "Turned a checklist into a plan, moving visitors from anxious to ready and toward starting with Wave"],
+        points=["Reframed tax season from a moment of dread into a moment of confidence for small business owners", "One bold idea folded tax paperwork into something crafted and made a dry topic memorable", "Turned a checklist into a plan that moved visitors from anxious to ready to start with Wave"],
     ),
     dict(
         slug="klir", name="Klir", kind="Water compliance", color="#3b32c9", fg="#fff",
