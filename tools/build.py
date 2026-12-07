@@ -128,7 +128,7 @@ CAPS = [  # (title, caption, image, link, object-position)
     ("Web Design", "See how Klir put its product front and center.", "klir", "work/klir/", "30% center"),
     ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
     ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "cap-social", "work/reprise/", "center"),
-    ("Product", "See how Reprise made software easy to grasp in a demo.", "cap-product", "work/reprise/", "center"),
+    ("Product", "See how we make product workflows easy to grasp.", "embed:lob-template", "work/reprise/", "center"),
     ("Experiential Design", "See how Thread brought its brand into the room, live.", "thread-live", "work/thread-live-session/", "center"),
 ]
 
@@ -262,6 +262,12 @@ KLIR_UI = """<div class="kui" role="img" aria-label="Klir compliance dashboard">
 </div>"""
 
 
+def cap_art(im, i):
+    if im.startswith("embed:"):
+        return f'<iframe class="cap-embed" src="assets/embeds/{im[6:]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
+    return f'<img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}">'
+
+
 EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
 
 
@@ -302,7 +308,7 @@ def page_home():
         f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     cap_slides = "".join(
-        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}"><img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}"><span class="cap-caption">{e(c)}</span></a>'
+        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}">{cap_art(im, i)}<span class="cap-caption">{e(c)}</span></a>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d, body=' class="home"')
     out += header(d)
