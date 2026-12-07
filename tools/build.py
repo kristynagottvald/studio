@@ -147,6 +147,7 @@ def head(title, desc, depth, extra="", body=""):
 <meta name="theme-color" content="#f5f0e8">
 <link rel="icon" type="image/png" href="{p}assets/img/favicon.png">
 <link rel="preload" href="{p}assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p}assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}assets/styles.css">
 <script>document.documentElement.classList.add('js')</script>
 {extra}</head>
@@ -255,7 +256,6 @@ def page_home():
   {floats}
   <div class="hero-inner">
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
-    <p class="hero-lead">A full-service creative studio for brand identity, web, motion and campaign creative. Senior taste, startup pace, one accountable team from first idea to final file.</p>
     <div class="hero-actions">
       <a class="btn btn-tan btn-lg" href="contact/">Let\u2019s talk</a>
       <a class="btn btn-glass btn-lg" href="work/">See our work</a>
