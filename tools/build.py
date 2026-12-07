@@ -23,6 +23,7 @@ WORK = [
         title="File your taxes without fear.",
         blurb="Wave found peace in tax season through an origami-inspired campaign.",
         img="wave", services="Web design, 3D, creative coding", format="Landing page",
+        ads=[("ad-wave-linkedin", "LinkedIn · 1200×628", "wide"), ("ad-wave-feed-1", "Feed · 1080×1080", "sq"), ("ad-wave-feed-2", "Feed · 1080×1080", "sq"), ("ad-wave-feed-3", "Feed · 1080×1080", "sq")],
         live="https://kristynagottvald.github.io/sandbox/wave-tax-landing-origami/",
         brand="Wave makes small business software that keeps money organized: accounting, receipt scanning and tax-ready reports for entrepreneurs who would rather be running their business than their spreadsheets.",
         challenge="Tax time sets off panic for small business owners. Wave needed a tax-season page that turned that dread into confidence, and moved visitors to start with Wave or download the tax checklist.",
@@ -441,6 +442,13 @@ def page_case(w):
             f'<figure class="reveal"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} brand system artwork" loading="lazy"></figure>'
             for g in w["gallery"]
         ) + "</div></section>"
+    ads = ""
+    if w.get("ads"):
+        figs = "".join(
+            f'<figure class="ad ad-{cls} reveal"><img src="../../assets/img/work/{f}.webp" alt="{e(w["name"])} {e(lab)} ad" loading="lazy"><figcaption class="eyebrow">{e(lab)}</figcaption></figure>'
+            for f, lab, cls in w["ads"]
+        )
+        ads = f'<section class="ads"><div class="wrap"><p class="eyebrow">Ad sizes</p><div class="ads-grid">{figs}</div></div></section>'
     live = ""
     if w["slug"] == "reprise":
         live = f"""<section class="live">
@@ -482,6 +490,7 @@ def page_case(w):
   </div>
 </section>
 {gallery}
+{ads}
 <section class="next">
   <div class="wrap">
     <p class="eyebrow">Next case study</p>
