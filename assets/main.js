@@ -245,10 +245,11 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
-      if (!r.ok || j.success === 'false' || j.success === false) throw new Error('fail');
+      if (!r.ok || j.success === 'false' || j.success === false) { if (window.console) console.warn('Form service:', j.message || r.status); throw new Error('fail'); }
       thanks.hidden = false; form.reset(); syncPick();
     }); }).catch(function () {
-      err.textContent = 'Something went wrong. Please try again in a moment.'; err.hidden = false;
+      err.textContent = 'Something went wrong. Please try again in a moment, or email us directly at '; err.hidden = false;
+      var a = d.createElement('a'), m = ['kgottvald', 'gmail.com'].join('@'); a.href = 'mailto:' + m; a.textContent = m; err.appendChild(a); err.appendChild(d.createTextNode('.'));
     }).then(function () { send.disabled = false; send.style.opacity = ''; });
   });
   form.addEventListener('input', function (e) { var w = e.target.closest('.field'); if (w) w.classList.remove('invalid'); });
