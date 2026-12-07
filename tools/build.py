@@ -111,10 +111,10 @@ SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study sl
 ]
 
 
-def logo_links(prefix, case_prefix):
+def logo_links(prefix, case_prefix, skip=()):
     return "".join(
         f'<a class="wm" href="{case_prefix}{slug}/" aria-label="{label}"><img src="{prefix}assets/img/logos/{f}.png" alt="" style="height:{h}px" loading="lazy"></a>'
-        for f, h, slug, label in SHOWCASE
+        for f, h, slug, label in SHOWCASE if slug not in skip
     )
 
 PILLARS = [
@@ -250,7 +250,7 @@ def tile(w, depth):
 # ---------------------------------------------------------------- pages
 def page_home():
     d = 0
-    showcase = logo_links("", "work/")
+    showcase = logo_links("", "work/", skip=("brickanta-enterprise",))
     pillars = "".join(
         f'<article class="pillar reveal"><span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
@@ -267,7 +267,7 @@ def page_home():
     def fl(slug, cls):
         w = BY[slug]
         return f'<a class="float {cls}" href="work/{slug}/" aria-label="{e(w["name"])} case study" style="--c:{w["color"]}"><img src="assets/img/work/{w["img"]}.webp" alt="{e(w["name"])}: {e(w["title"])}" width="960" height="540"><span>{e(w["name"])}</span></a>'
-    floats = fl("wave", "f1") + fl("brickanta-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
+    floats = fl("wave", "f1") + fl("klir", "f3") + fl("postmark-awards", "f4")
     out += f"""<section class="hero">
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
   {floats}
