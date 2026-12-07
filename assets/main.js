@@ -76,6 +76,40 @@
     window.addEventListener('resize', function () { size(); draw(last / 1000 || 2); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(cv);
   }
+  // hero: thumbnails swap to random projects
+  (function () {
+    var hero = d.querySelector('.hero[data-pool]');
+    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var pool; try { pool = JSON.parse(hero.getAttribute('data-pool')); } catch (e) { return; }
+    var fl = [].slice.call(hero.querySelectorAll('.float')), base = d.querySelector('.float img').getAttribute('src').replace(/assets\/img\/work\/.*$/, '');
+    var vis = true, busy = false;
+    function shown() { return fl.map(function (f) { return f.getAttribute('data-s'); }); }
+    fl.forEach(function (f) { f.setAttribute('data-s', (f.getAttribute('href').match(/work\/([^\/]+)/) || [])[1]); });
+    function swap() {
+      if (!vis || busy) return;
+      var cur = shown(), opts = pool.filter(function (p) { return cur.indexOf(p.s) < 0; });
+      if (!opts.length) return;
+      var f = fl[Math.floor(Math.random() * fl.length)], p = opts[Math.floor(Math.random() * opts.length)];
+      var old = f.querySelector('img'), im = new Image();
+      im.className = 'sw'; im.alt = p.n + ': ' + p.t; im.src = base + 'assets/img/work/' + p.i + '.webp';
+      busy = true;
+      im.onload = function () {
+        f.appendChild(im);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { im.classList.add('in'); }); });
+        setTimeout(function () {
+          old.src = im.src; old.alt = im.alt; im.remove();
+          f.setAttribute('data-s', p.s); f.setAttribute('href', base + 'work/' + p.s + '/');
+          f.setAttribute('aria-label', p.n + ' case study'); f.style.setProperty('--c', p.c);
+          var sp = f.querySelector('span'); if (sp) sp.textContent = p.n;
+          busy = false;
+        }, 950);
+      };
+      im.onerror = function () { busy = false; };
+    }
+    setInterval(swap, 2600);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(hero);
+  })();
+
   var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [46, 46, 50]);
   var cc = d.querySelector('.cta-dither'); if (cc && cc.getContext) initDither(cc, [190, 38, 212]);
 

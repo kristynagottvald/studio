@@ -268,16 +268,18 @@ def page_home():
         w = BY[slug]
         return f'<a class="float {cls}" href="work/{slug}/" aria-label="{e(w["name"])} case study" style="--c:{w["color"]}"><img src="assets/img/work/{w["img"]}.webp" alt="{e(w["name"])}: {e(w["title"])}" width="960" height="540"><span>{e(w["name"])}</span></a>'
     floats = fl("wave", "f1") + fl("brickanta-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
-    out += f"""<section class="hero">
+    import json as _json
+    pool = _json.dumps([dict(s=k["slug"], i=k["img"], n=k["name"], c=k["color"], t=k["title"]) for k in WORK], ensure_ascii=False)
+    out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
   {floats}
   <div class="hero-inner">
+    <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
     <div class="hero-actions">
       <a class="btn btn-tan btn-lg btn-mono" href="contact/">Let\u2019s talk</a>
       <a class="btn btn-glass btn-lg btn-mono" href="work/">See our work</a>
     </div>
-    <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
   </div>
 </section>
 
