@@ -165,7 +165,7 @@
     }).observe(el);
   })();
 
-  var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [226, 66, 254]);
+  var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [190, 38, 212]);
   var cc = d.querySelector('.cta-dither'); if (cc && cc.getContext) initDither(cc, [190, 38, 212]);
 
   // formats: capability list drives the image card
