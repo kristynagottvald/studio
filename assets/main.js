@@ -110,6 +110,22 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(hero);
   })();
 
+  // CTA headline: the last word backspaces and types the next one
+  (function () {
+    var el = d.querySelector('.cta-word'); if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var words = el.getAttribute('data-words').split('|'), wi = 0, txt = words[0], going = false, vis = false;
+    function step() {
+      if (!vis) { going = false; return; }
+      var target = words[(wi + 1) % words.length];
+      if (txt.length > 0 && !target.startsWith(txt)) { txt = txt.slice(0, -1); el.textContent = txt || '\u200b'; return setTimeout(step, 55); }
+      if (txt.length < target.length) { txt = target.slice(0, txt.length + 1); el.textContent = txt; return setTimeout(step, 95); }
+      wi = (wi + 1) % words.length; setTimeout(step, 1900);
+    }
+    new IntersectionObserver(function (en) {
+      vis = en[0].isIntersecting; if (vis && !going) { going = true; setTimeout(step, 1400); }
+    }).observe(el);
+  })();
+
   var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [46, 46, 50]);
   var cc = d.querySelector('.cta-dither'); if (cc && cc.getContext) initDither(cc, [190, 38, 212]);
 
