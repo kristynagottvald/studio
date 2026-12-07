@@ -81,7 +81,7 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 .hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 46%,rgba(20,20,21,.78),rgba(20,20,21,0) 75%),linear-gradient(180deg,rgba(20,20,21,.5),rgba(20,20,21,0) 22%)}
 .hero-inner{position:relative;z-index:2;text-align:center;max-width:980px;display:flex;flex-direction:column;align-items:center}
 .hero-title{font-weight:600;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.055em;text-wrap:balance;max-width:11.5em}
-.hero-title em{color:var(--tan)}
+.hero-title em{color:inherit;font-style:normal}
 .hero-lead{margin-top:clamp(22px,3vw,36px);max-width:34em;font-size:clamp(17px,1.7vw,21px);line-height:1.45;color:rgba(255,255,255,.88);letter-spacing:-.01em}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:clamp(30px,4vw,52px)}
 .hero-proof{display:flex;align-items:center;gap:14px;margin-bottom:clamp(20px,2.4vw,32px);color:rgba(255,255,255,.85);font-weight:500;font-size:16px}
