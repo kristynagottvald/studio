@@ -525,7 +525,7 @@ def page_about():
 </section>
 <section class="agency">
   <div class="wrap">
-    <p class="eyebrow">Agency</p>
+    <p class="eyebrow">How we work</p>
     <h2 class="h2 reveal">The values and team that ensure our partners shine.</h2>
     <div class="value-grid">{values_h}</div>
   </div>
