@@ -350,7 +350,6 @@ def page_home():
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
   <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="hero-pop-label"></span></a>
   <div class="hero-inner">
-    <div class="hero-proof">{stars()}<p>We’ve helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
     <div class="hero-actions">
       <a class="btn btn-tan btn-lg btn-mono" href="contact/">Let\u2019s talk</a>
@@ -551,7 +550,7 @@ def page_about():
   </div>
 </section>
 <section class="band">
-  <div class="wrap band-row reveal">{stars()}<p>We’ve helped over 100+ businesses</p><a class="ulink" href="../work/">See the work</a></div>
+  <div class="wrap band-row reveal"><a class="ulink" href="../work/">See the work</a></div>
 </section>
 """
     out += cta(d)
