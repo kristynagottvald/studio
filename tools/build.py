@@ -174,7 +174,7 @@ def header(depth, active=""):
         cur = ' aria-current="page"' if active == key else ""
         return f'<a href="{p}{href}"{cur}>{label}</a>'
     return f"""<header class="site-header">
-  <a class="brand" href="{p or './'}" aria-label="{SITE} home"><span class="wm-v">Vald</span><span class="wm-s">Studio</span></a>
+  <a class="brand" href="{p or './'}" aria-label="{SITE} home"><span class="wm-v" aria-hidden="true"></span><span class="wm-s">Studio</span></a>
   <nav class="nav" id="nav" aria-label="Primary">
     <div class="nav-links">
       {a('work/', 'Work', 'work')}
@@ -209,7 +209,7 @@ def footer(depth):
     return f"""</main>
 <footer class="site-footer">
   <div class="wrap foot">
-    <a class="brand" href="{p or './'}"><span class="wm-v">Vald</span><span class="wm-s">Studio</span></a>
+    <a class="brand" href="{p or './'}"><span class="wm-v" aria-hidden="true"></span><span class="wm-s">Studio</span></a>
     <p class="foot-tag">{TAGLINE}</p>
     <nav aria-label="Footer"><a href="{p}work/">Work</a><a href="{p}about/">About</a><a href="{p}contact/">Contact</a></nav>
     <p class="foot-copy">© {SITE}</p>
