@@ -347,7 +347,7 @@ def page_home():
     LBL = {"thread-conference-landing": "Thread Conference", "thread-live-session": "Thread Live Session"}
     pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"])) for k in WORK], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
-  <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
+  <div class="hero-bg" aria-hidden="true"></div>
   <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="hero-pop-label"></span></a>
   <div class="hero-inner">
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
