@@ -28,7 +28,7 @@ WORK = [
         brand="Wave makes small business software that keeps money organized: accounting, receipt scanning and tax-ready reports for entrepreneurs who would rather be running their business than their spreadsheets.",
         challenge="Tax time sets off panic for small business owners. Wave needed a tax-season page that turned that dread into confidence, and moved visitors to start with Wave or download the tax checklist.",
         solution="“File your taxes without fear” leads a vivid blue page where a 3D origami spider, folded from tax paperwork, turns the thing people dread into something crafted and approachable. A serif headline with an italic, lilac “fear” keeps the tone human, and a clear roadmap (get your books together, keep more of your money, avoid costly mistakes) turns a checklist into a plan.",
-        points=["Hero concept: a paper spider made of real-looking tax forms", "Serif and italic headline pairing to soften a stressful topic", "Feature storytelling built around receipts, reports and bank sync"],
+        points=["A 3D origami spider folded from real-looking tax forms turns the thing people dread into something crafted and memorable", "“Fear” set in a lilac italic on a vivid blue page, so a stressful topic reads human instead of clinical", "A three-step roadmap that turns a tax checklist into a plan, with clear paths to start with Wave or download the checklist"],
     ),
     dict(
         slug="klir", name="Klir", kind="Water compliance", color="#3b32c9", fg="#fff",
@@ -39,13 +39,13 @@ WORK = [
         brand="Klir is a compliance and operations platform for water. It digitally transforms compliance programs and operational data, giving municipal drinking water and wastewater teams proactive insight into water quality and system performance.",
         challenge="Water compliance is high stakes and unglamorous: permits, limits, reports and field data spread across teams. The landing page had to make Klir feel calm, credible and clearly built for water, and show the product at work instead of describing it.",
         solution="A side-reveal layout lets the hero and a live product dashboard share the screen. The headline, “One Operational Hub. All Teams. Built for Water.”, sets the promise, while a wastewater dashboard shows permit compliance, alerts and tasks in context, with ammonia trending toward its limit so visitors see the early warning Klir exists to give.",
-        points=["Product UI as the hero, not a screenshot afterthought", "Role-based storytelling for the teams that run compliance", "A calm indigo palette that reads as trustworthy, not clinical"],
+        points=["The product dashboard is the hero: permit compliance, alerts and tasks shown in context, not a screenshot afterthought", "Ammonia trending toward its limit, so visitors see Klir’s early warning at work within seconds", "A side-reveal layout that puts the promise and the product on screen together", "A calm indigo palette and water imagery that read as trustworthy, not clinical"],
     ),
     dict(
         slug="brickanta-enterprise", name="Brickanta", kind="Construction tech", color="#1d1c4d", fg="#fff",
         title="One project record. Every team.",
         blurb="Brickanta was moving into enterprise. We gave its identity the weight to match.",
-        img="brickanta", services="Brand expression, web design, illustration, creative coding", format="Enterprise landing page",
+        img="brickanta", services="Brand identity, logo design, visual identity, product UI design, web design, illustration, creative coding", format="Enterprise landing page",
         live="https://kristynagottvald.github.io/sandbox/brickanta-enterprise/",
         brand="Brickanta is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
         challenge="Brickanta needed to scale its identity to an enterprise look. We came in and did a full rebrand: a new logo, a new visual identity, and a cohesive look that shows how the product appears alongside the visual style, so product and brand read as one.",
@@ -61,7 +61,7 @@ WORK = [
         brand="Thread is the SMS marketing conference from Attentive, the text-message marketing platform. Three days of talks, workshops and good company in New York, with every keynote streamed live to anyone online.",
         challenge="Thread needed a landing page that could sell three days of talks in New York, give everyone online the same front-row seat through livestreamed keynotes, and make registering effortless.",
         solution="A bright, editorial page built around a calligraphic T on a hairline grid. A live countdown creates urgency, a black headline panel puts the dates and the register button in one glance, and four tracks (Growth, Lifecycle, Messaging and Compliance) help visitors find the talks made for them. Community and online access keep the page open to everyone, not just the people in the room.",
-        points=["Calligraphy and hairline grid as an ownable conference identity", "Countdown, dates and register button above the fold", "Tracks that let each audience find its own way in"],
+        points=["A calligraphic T on a hairline grid, an ownable identity no other conference page could borrow", "Live countdown, dates and register button in one black panel above the fold", "Four tracks, Growth, Lifecycle, Messaging and Compliance, so each visitor finds their talks fast", "Livestreamed keynotes give online visitors the same front-row seat as the room in New York"],
     ),
     dict(
         slug="thread-live-session", name="Thread", kind="Live broadcast", color="#ffee6e", fg="#15120a",
@@ -74,7 +74,7 @@ WORK = [
         brand="Thread is the SMS marketing conference from Attentive, the text-message marketing platform. Its keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand.",
         challenge="Thread’s live sessions needed starting-soon, intro, audience-question and session-title screens as considered as the conference itself, ones a production team could edit minutes before going live.",
         solution="We built a live-session screen generator that runs in the browser. A hairline grid, calligraphic loops and side tickers carry the identity onto every screen, while editable fields for hosts, speakers, questions and statements let a team set up a session in seconds. A run-of-show mode plays every screen in turn, and each one exports as a PNG or a 12 second WebM loop.",
-        points=["Five screen types, one consistent system", "Run-of-show mode for the whole session", "PNG and WebM loop export, ready for the stream"],
+        points=["A browser-based screen generator that lets a production team set up a session in seconds, even minutes before going live", "Five screen types, from starting soon to audience questions, all carrying one calligraphic grid identity", "Run-of-show mode plays every screen in turn for the whole session", "Every screen exports as a PNG or a 12 second WebM loop, ready for the stream"],
     ),
     dict(
         slug="reprise", name="Reprise", kind="Demo platform", color="#0f0f42", fg="#fff",
@@ -85,7 +85,7 @@ WORK = [
         brand="Reprise is a product demo platform that helps teams build and share interactive demos, and a brand that needed to show its product and its identity working as one.",
         challenge="Reprise’s agency-led rebrand was already done when we came in. It lived on static slides: brand foundations in theory, with no motion, and no clear answer for how the product and the brand could coexist.",
         solution="We took those foundations as the starting point and led art direction across social, presentation, motion and web, so the rebrand moved from theory on slides to direction that works in real, multichannel applications. Four brand pillars, Solve, Align, Scale and Evolve, each pair with a pattern: concentric lines, a modular grid, sweeping arcs and layered stripes. The patterns carry from campaigns and presentations through to product UI.",
-        points=["Four pillars, each with its own pattern language", "One system across social, decks, motion and web", "Product UI and brand designed to coexist"],
+        points=["Four brand pillars, Solve, Align, Scale and Evolve, each with its own pattern: concentric lines, a modular grid, sweeping arcs and layered stripes", "A static, agency-led rebrand set in motion across social, presentations and web", "The same patterns carry into the product UI, so brand and product finally coexist"],
         live_label="See the full case study",
     ),
     dict(
@@ -97,7 +97,7 @@ WORK = [
         brand="The Postmark Awards, presented by Lob, celebrate the campaigns, creators and teams making direct mail sharp enough to stick, and worth keeping.",
         challenge="Lob’s awards needed an identity with the same punch as the work it honors: bold enough to stand out in a feed, flexible enough to travel from a landing page to a glass award, and ready on day one across web, social and video.",
         solution="The identity starts with the thing that proves mail was sent: a thick, perforated postage stamp. It is the O in the logotype, the zero in 2026 and the flag on every quill of a flat black porcupine mascot, built once in code so it can lift, stamp down and morph between formats. Winners get an unboxing film that aligns the team and the vendor on the glass award, and category titles ripple outward in their own brand colour pairs.",
-        points=["One stamp shape, built once in code, used everywhere", "Mascot, logotype, landing page, ebook lander and social", "Unboxing film that briefs the team and the vendor"],
+        points=["A perforated postage stamp, built once in code, is the O in the logotype and the zero in 2026", "A flat black porcupine mascot with a stamp on every quill", "An unboxing film that aligns the team and the vendor on the glass award", "Category titles ripple out in their own colour pairs, ready on day one across web, social and video"],
     ),
 ]
 BY = {w["slug"]: w for w in WORK}
@@ -440,6 +440,7 @@ def page_case(w):
     i = WORK.index(w)
     nxt = WORK[(i + 1) % len(WORK)]
     points = "".join(f"<li>{e(x)}</li>" for x in w["points"])
+    svc = "".join(f"<li>{e(x.strip()[:1].upper() + x.strip()[1:])}</li>" for x in w["services"].split(","))
     gallery = ""
     if w.get("gallery"):
         gallery = '<section class="gallery"><div class="wrap gallery-grid">' + "".join(
@@ -488,6 +489,7 @@ def page_case(w):
 </section>
 <section class="case-body">
   <div class="wrap case-grid">
+    <div class="case-block reveal"><p class="eyebrow">What we were hired for</p><ul class="svc">{svc}</ul></div>
     <div class="case-block reveal"><p class="eyebrow">The brand</p><p class="case-brand">{e(w['brand'])}</p></div>
     <div class="case-block reveal"><p class="eyebrow">The challenge</p><p>{e(w['challenge'])}</p></div>
     <div class="case-block reveal"><p class="eyebrow">Our solution</p><p>{e(w['solution'])}</p><ul class="points">{points}</ul></div>
