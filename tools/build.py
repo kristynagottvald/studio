@@ -68,6 +68,8 @@ WORK = [
         title="Stream starts soon.",
         blurb="Broadcast screens for Thread’s LinkedIn Live sessions, editable in the browser.",
         img="thread-live", services="Motion design, art direction, creative coding", format="Live screens, 1920 × 1080",
+        ads_label="Live screens",
+        ads=[("ad-thread-live-intro", "Intro · 1920×1080", "half"), ("ad-thread-live-session", "Session title · 1920×1080", "half"), ("ad-thread-live-live", "Live with audience question · 1920×1080", "half"), ("ad-thread-live-statement", "Statement · 1920×1080", "half")],
         live="https://kristynagottvald.github.io/sandbox/thread-live-session/",
         brand="Thread is the SMS marketing conference from Attentive, the text-message marketing platform. Its keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand.",
         challenge="Thread’s live sessions needed starting-soon, intro, audience-question and session-title screens as considered as the conference itself, ones a production team could edit minutes before going live.",
@@ -450,7 +452,7 @@ def page_case(w):
             f'<figure class="ad ad-{cls} reveal"><img src="../../assets/img/work/{f}.webp" alt="{e(w["name"])} {e(lab)} ad" loading="lazy"><figcaption class="eyebrow">{e(lab)}</figcaption></figure>'
             for f, lab, cls in w["ads"]
         )
-        ads = f'<section class="ads"><div class="wrap"><p class="eyebrow">Ad sizes</p><div class="ads-grid">{figs}</div></div></section>'
+        ads = f'<section class="ads"><div class="wrap"><p class="eyebrow">{e(w.get("ads_label", "Ad sizes"))}</p><div class="ads-grid">{figs}</div></div></section>'
     live = ""
     if w["slug"] == "reprise":
         live = f"""<section class="live">
