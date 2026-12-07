@@ -5,7 +5,7 @@
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
 :root{
-  --bg:#f5f0e8; --bg-2:#ece5da; --ink:#1c140e; --muted:#6f655a; --tan:#e23dff;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#f5f0e8; --bg-2:#ece5da; --ink:#1c140e; --muted:#6f655a; --tan:#e242fe;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --line:rgba(28,20,14,.14); --dark:#100c09;
   --sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
@@ -166,7 +166,7 @@ section{position:relative}
 .cta{margin-top:clamp(72px,10vw,150px);background:var(--dark);color:var(--bg);padding:clamp(80px,12vw,180px) 0;text-align:center;overflow:hidden}
 .cta .eyebrow{color:#a79a8b}
 .cta-head{font-weight:500;font-size:clamp(48px,10vw,164px);line-height:.94;letter-spacing:-.055em;margin-bottom:clamp(32px,4vw,56px)}
-.cta::before{content:"";position:absolute;inset:auto -10% -45% -10%;height:80%;background:radial-gradient(closest-side,rgba(226,61,255,.3),transparent);pointer-events:none}
+.cta::before{content:"";position:absolute;inset:auto -10% -45% -10%;height:80%;background:radial-gradient(closest-side,rgba(226,66,254,.3),transparent);pointer-events:none}
 
 /* footer */
 .site-footer{background:var(--dark);color:var(--bg);border-top:1px solid rgba(255,255,255,.12)}
