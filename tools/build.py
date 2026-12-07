@@ -509,6 +509,13 @@ def page_contact():
 
 def write(path, content):
     full = os.path.join(ROOT, path)
+    if path.endswith("index.html"):
+        url = "https://kristynagottvald.github.io/studio/" + path[: -len("index.html")]
+        content = content.replace(
+            '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="canonical" href="%s">' % url,
+            1,
+        )
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(content)
