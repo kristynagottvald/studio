@@ -339,10 +339,8 @@ def page_work():
     out += header(d, "work")
     out += f"""<section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow reveal">Our work</p>
-    <h1 class="page-title reveal">Powerfully expressive. <span class="dim">Incredibly precise.</span></h1>
+    <h1 class="page-title reveal">Our Work</h1>
     <div class="hero-row reveal">
-      <p class="lead">Seven case studies across tax software, water tech, construction, conferences, demos and direct mail. Open any of them for the brand, the challenge and our solution.</p>
       {proof()}
     </div>
   </div>
