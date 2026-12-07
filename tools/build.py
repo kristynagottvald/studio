@@ -293,7 +293,7 @@ def page_home():
 <section class="pillars">
   <div class="wrap">
     <p class="eyebrow">What we do</p>
-    <h2 class="h2 reveal">Full service, built around the way brands actually grow.</h2>
+    <h2 class="h2 reveal">Built around the way brands actually grow.</h2>
     <div class="pillar-grid">{pillars}</div>
   </div>
 </section>
