@@ -392,7 +392,7 @@ def page_home():
 <section class="formats" id="formats">
   <div class="wrap formats-grid">
     <div class="formats-card">
-      <h2 class="formats-title reveal">Every format your brand needs.</h2>
+      <h2 class="formats-title reveal">Every format your brand needs</h2>
       <ul class="cap-list" role="tablist" aria-label="Services">{cap_items}</ul>
       <div class="formats-actions">
         <a class="btn btn-dark btn-lg" href="contact/">Let\u2019s connect</a>
