@@ -90,7 +90,7 @@ WORK = [
         slug="postmark-awards", name="Postmark Awards", kind="Awards identity for Lob", color="#0b0b0b", fg="#fff",
         title="Mail that sticks.",
         blurb="A complete identity for the Postmark Awards, stamped everywhere.",
-        img="postmark", services="Art direction, motion design, brand identity, mascot illustration, web design, 3D design, social creative, creative coding", format="Brand identity",
+        img="postmark", embed="assets/embeds/postmark-medal.html", services="Art direction, motion design, brand identity, mascot illustration, web design, 3D design, social creative, creative coding", format="Brand identity",
         live="https://kristynagottvald.github.io/sandbox/postmark-awards-case-study/",
         brand="The Postmark Awards, presented by Lob, celebrate the campaigns, creators and teams making direct mail sharp enough to stick, and worth keeping.",
         challenge="Lob’s awards needed an identity with the same punch as the work it honors: bold enough to stand out in a feed, flexible enough to travel from a landing page to a glass award, and ready on day one across web, social and video.",
@@ -101,14 +101,21 @@ WORK = [
 BY = {w["slug"]: w for w in WORK}
 FEATURED = ["wave", "klir", "postmark-awards"]
 
-SHOWCASE = [  # (display, css class, case study slug)
-    ("Wave", "wm-wave", "wave"),
-    ("Thread", "wm-thread", "thread-conference-landing"),
-    ("brickanta", "wm-brickanta", "brickanta-enterprise"),
-    ("Klir", "wm-klir", "klir"),
-    ("Reprise", "wm-reprise", "reprise"),
-    ("POSTMARK AWARDS", "wm-postmark", "postmark-awards"),
+SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study slug, aria-label)
+    ("wave", 30, "wave", "Wave"),
+    ("thread", 42, "thread-conference-landing", "Thread"),
+    ("brickanta", 28, "brickanta-enterprise", "Brickanta"),
+    ("klir", 30, "klir", "Klir"),
+    ("reprise", 34, "reprise", "Reprise"),
+    ("postmark", 46, "postmark-awards", "Postmark Awards"),
 ]
+
+
+def logo_links(prefix, case_prefix):
+    return "".join(
+        f'<a class="wm" href="{case_prefix}{slug}/" aria-label="{label}"><img src="{prefix}assets/img/logos/{f}.png" alt="" style="height:{h}px" loading="lazy"></a>'
+        for f, h, slug, label in SHOWCASE
+    )
 
 PILLARS = [
     ("Design at scale.", "We deploy high-volume digital assets for rapid campaigns without sacrificing brand integrity."),
@@ -126,6 +133,12 @@ CAPS = [  # (title, caption, image, link, object-position)
 ]
 
 # ---------------------------------------------------------------- templates
+def loop(p, w):
+    """data-loop attribute for the animated preview, only when that clip exists."""
+    f = os.path.join(ROOT, "assets/img/work", w["img"] + "-loop.webp")
+    return f' data-loop="{p}assets/img/work/{w["img"]}-loop.webp"' if os.path.exists(f) else ""
+
+
 def pre(depth):
     return "../" * depth
 
@@ -215,7 +228,7 @@ def story_card(w, depth, big=False):
     href = f"{p}work/{w['slug']}/"
     return f"""<a class="story reveal" href="{href}" style="--c:{w['color']};--fg:{w['fg']}">
   <div class="story-top"><h3>{e(w['title'])}</h3><p>{e(w['blurb'])}</p></div>
-  <div class="story-media"><img src="{p}assets/img/work/{w['img']}.webp" data-loop="{p}assets/img/work/{w['img']}-loop.webp" alt="{e(w['name'])} {e(w['kind'].lower())} preview" loading="lazy" width="960" height="540"></div>
+  <div class="story-media"><img src="{p}assets/img/work/{w['img']}.webp"{loop(p, w)} alt="{e(w['name'])} {e(w['kind'].lower())} preview" loading="lazy" width="960" height="540"></div>
   <div class="story-foot"><span class="story-brand">{e(w['name'])}</span><span class="story-go">{ARROW}</span></div>
 </a>"""
 
@@ -223,7 +236,7 @@ def story_card(w, depth, big=False):
 def tile(w, depth):
     p = pre(depth)
     return f"""<a class="tile reveal" href="{p}work/{w['slug']}/" style="--c:{w['color']}">
-  <div class="tile-media"><img src="{p}assets/img/work/{w['img']}.webp" data-loop="{p}assets/img/work/{w['img']}-loop.webp" alt="{e(w['name'])}: {e(w['title'])}" loading="lazy" width="960" height="540"></div>
+  <div class="tile-media"><img src="{p}assets/img/work/{w['img']}.webp"{loop(p, w)} alt="{e(w['name'])}: {e(w['title'])}" loading="lazy" width="960" height="540"></div>
   <div class="tile-meta"><div><h3>{e(w['name'])}</h3><p>{e(w['kind'])}</p></div><span class="tile-go">{ARROW_UR}</span></div>
 </a>"""
 
@@ -231,9 +244,7 @@ def tile(w, depth):
 # ---------------------------------------------------------------- pages
 def page_home():
     d = 0
-    showcase = "".join(
-        f'<a class="wm {cls}" href="work/{slug}/">{e(name)}</a>' for name, cls, slug in SHOWCASE
-    )
+    showcase = logo_links("", "work/")
     pillars = "".join(
         f'<article class="pillar reveal"><span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
@@ -317,9 +328,7 @@ def page_home():
 def page_work():
     d = 1
     tiles = "".join(tile(w, d) for w in WORK)
-    showcase = "".join(
-        f'<a class="wm {cls}" href="{slug}/">{e(name)}</a>' for name, cls, slug in SHOWCASE
-    )
+    showcase = logo_links("../", "")
     out = head("Work", "Selected work from Vald Studio: brand systems, landing pages, live broadcast screens and identities for Wave, Thread, Brickanta, Klir, Reprise and the Postmark Awards.", d)
     out += header(d, "work")
     out += f"""<section class="page-hero">
@@ -327,7 +336,7 @@ def page_work():
     <p class="eyebrow reveal">Our work</p>
     <h1 class="page-title reveal">Powerfully expressive. <span class="dim">Incredibly precise.</span></h1>
     <div class="hero-row reveal">
-      <p class="lead">Seven case studies across tax software, water tech, construction, conferences, demos and direct mail. Open any of them for the challenge, the strategy and the live build.</p>
+      <p class="lead">Seven case studies across tax software, water tech, construction, conferences, demos and direct mail. Open any of them for the brand, the challenge and our solution.</p>
       {proof()}
     </div>
   </div>
@@ -373,20 +382,18 @@ def page_case(w):
     <iframe src="{w['live']}" title="{e(w['name'])} live build" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
   </div>
 </section>"""
+    if w.get("embed"):
+        media = f'<iframe src="../../{w["embed"]}" title="{e(w["name"])} hero" loading="eager" scrolling="no"></iframe>'
+    else:
+        media = f'<img src="../../assets/img/work/{w["img"]}.webp"{loop("../../", w)} alt="{e(w["name"])} preview" width="960" height="540">'
     out = head(f"{w['name']} case study", f"{w['title']} {w['blurb']}", d)
     out += header(d, "work")
     out += f"""<section class="case-hero" style="--c:{w['color']};--fg:{w['fg']}">
   <div class="wrap">
-    <a class="back" href="../">← All work</a>
-    <p class="eyebrow reveal">Case study — {e(w['kind'])}</p>
+    <p class="eyebrow reveal">Case study</p>
     <h1 class="page-title reveal">{e(w['title'])}</h1>
-    <dl class="meta reveal">
-      <div><dt>Brand</dt><dd>{e(w['name'])}</dd></div>
-      <div><dt>Format</dt><dd>{e(w['format'])}</dd></div>
-      <div><dt>Services</dt><dd>{e(w['services'])}</dd></div>
-    </dl>
   </div>
-  <div class="wrap"><div class="case-media reveal"><img src="../../assets/img/work/{w['img']}.webp" data-loop="../../assets/img/work/{w['img']}-loop.webp" alt="{e(w['name'])} preview" width="960" height="540"></div></div>
+  <div class="wrap"><div class="case-media reveal">{media}</div></div>
 </section>
 <section class="case-body">
   <div class="wrap case-grid">
@@ -396,7 +403,6 @@ def page_case(w):
   </div>
 </section>
 {gallery}
-{live}
 <section class="next">
   <div class="wrap">
     <p class="eyebrow">Next case study</p>
