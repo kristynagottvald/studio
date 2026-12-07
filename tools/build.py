@@ -395,7 +395,7 @@ def page_case(w):
     out += f"""<section class="case-hero" style="--c:{w['color']};--fg:{w['fg']}">
   <div class="wrap">
     <p class="eyebrow reveal">Case study</p>
-    <h1 class="page-title reveal">{e(w['title'])}</h1>
+    <h1 class="page-title case-title reveal">{e(w['title'])}</h1>
   </div>
   <div class="wrap"><div class="case-media reveal">{media}</div></div>
 </section>
