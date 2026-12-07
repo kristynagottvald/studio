@@ -114,6 +114,12 @@ SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study sl
 
 
 def logo_links(prefix, case_prefix):
+    one = _logo_set(prefix, case_prefix)
+    two = one.replace('<a class="wm" ', '<a class="wm" tabindex="-1" aria-hidden="true" ').replace('<span class="wm" role="img"', '<span class="wm" aria-hidden="true"')
+    return f'<div class="wm-track">{one}{two}</div>'
+
+
+def _logo_set(prefix, case_prefix):
     return "".join(
         (f'<a class="wm" href="{case_prefix}{slug}/" aria-label="{label}">' if slug else f'<span class="wm" role="img" aria-label="{label}">')
         + f'<img src="{prefix}assets/img/logos/{f}.png" alt="" style="height:{h}px" loading="lazy">' + ("</a>" if slug else "</span>")
