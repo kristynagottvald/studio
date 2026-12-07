@@ -338,7 +338,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 .kui .mono{font-family:var(--mono);font-weight:500}
 .kui-side{width:10.5em;background:#fff;padding:1.6em .9em;display:flex;flex-direction:column;gap:.35em;font-size:1.05em;color:#6a6990;border-right:1px solid #e8e8f3}
 .kui-logo{display:flex;align-items:center;gap:.4em;font-size:1.25em;color:#1a1850;margin-bottom:1.1em}
-.kui-logo i{width:.8em;height:1.05em;background:#3b32e0;border-radius:50% 50% 50% 50%/65% 65% 35% 35%}
+.kui-logo i{width:.85em;height:1.1em;background:#3b32e0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Cpath d='M10 1.2c.7 0 1.2.4 1.7 1.1C15.6 7.7 19 12 19 16.2 19 21.1 15 25 10 25S1 21.1 1 16.2c0-4.2 3.4-8.5 7.3-13.9.5-.7 1-1.1 1.7-1.1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Cpath d='M10 1.2c.7 0 1.2.4 1.7 1.1C15.6 7.7 19 12 19 16.2 19 21.1 15 25 10 25S1 21.1 1 16.2c0-4.2 3.4-8.5 7.3-13.9.5-.7 1-1.1 1.7-1.1z'/%3E%3C/svg%3E") center/contain no-repeat}
 .kui-side span{padding:.6em .7em;display:flex;justify-content:space-between;align-items:center}
 .kui-side span.on{background:#ebe9ff;color:#2a24a8}
 .kui-side em{font-style:normal;background:#fde4e8;color:#d23a54;font-size:.85em;padding:.1em .5em}
