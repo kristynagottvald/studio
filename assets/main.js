@@ -105,11 +105,7 @@
         var th = PB[(y & 7) * 8 + (x & 7)] / 64 * 0.7 + ph(x, y) * 0.3, kk = k * (1 + e) - e * 0;
         var st = kk > th + e ? 2 : kk > th ? 1 : 0;
         var bt = (PB[(y & 7) * 8 + (x & 7)] + 0.5) / 64, bp = (PB[((y + 5) & 7) * 8 + ((x + 3) & 7)] + 0.5) / 64, pinkc = false;
-        if (st === 2 && tick != null) { // fully revealed: the top-right and bottom-left corners keep morphing into the same ordered pink-on-black cells as the page behind
-          var u = x / (n - 1), v = y / (n - 1), dd = Math.min(Math.hypot(1 - u, v), Math.hypot(u, 1 - v)) / 0.55;
-          var dens = Math.max(0, 1 - dd) * (0.9 + 0.1 * Math.sin(tick * 0.18 + (x - y) * 0.06));
-          if (dens * 1.15 > bt) { st = 1; pinkc = (0.3 + dens * 0.5) > bp; }
-        } else if (st === 1) pinkc = 0.5 > bp;
+        if (st === 1) pinkc = 0.5 > bp;
         for (var yy = 0; yy < CELL; yy++) for (var xx = 0; xx < CELL; xx++) {
           var o = (((y * CELL + yy) * S) + x * CELL + xx) * 4;
           if (st === 0) pd[o + 3] = 0; else if (st === 1) { pd[o] = pinkc ? pk[0] : 20; pd[o + 1] = pinkc ? pk[1] : 20; pd[o + 2] = pinkc ? pk[2] : 21; pd[o + 3] = 255; }
@@ -152,7 +148,7 @@
   (function () {
     var fr = d.querySelector('iframe.demo'); if (!fr) return;
     var box = fr.parentNode, w = +fr.dataset.w, h = +fr.dataset.h;
-    var sk = +fr.dataset.skip || 0; fr.style.width = w + 'px'; fr.style.height = (h + sk) + 'px'; fr.style.top = (-sk * 1) + 'px';
+    var sk = +fr.dataset.skip || 0; box.style.aspectRatio = w + ' / ' + h; fr.style.width = w + 'px'; fr.style.height = (h + sk) + 'px'; fr.style.top = (-sk * 1) + 'px';
     function fit() { var k = box.clientWidth / w; fr.style.transform = 'scale(' + k + ')'; fr.style.top = (-sk * k) + 'px'; }
     fit(); window.addEventListener('resize', fit);
   })();

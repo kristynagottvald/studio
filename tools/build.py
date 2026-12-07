@@ -53,7 +53,7 @@ WORK = [
     ),
     dict(
         slug="thread-conference-landing", name="Thread", kind="SMS marketing conference", color="#ffee6e", fg="#15120a",
-        title="Let’s talk. It’s Thread.",
+        title="The SMS conference.",
         blurb="A calligraphic, grid-bound conference site for Attentive’s Thread, built to register.",
         img="thread-landing", services="Web design, art direction, creative coding", format="Conference landing page",
         live="https://kristynagottvald.github.io/sandbox/thread-conference-landing/",
@@ -207,7 +207,7 @@ def cta(depth, kicker="Ready when you are"):
   <canvas class="cta-dither" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow reveal">{kicker}</p>
-    <h2 class="cta-head reveal" aria-label="{CTA_HEAD}">Design for what’s <span class="cta-word" data-words="next|bold|possible|ahead" aria-hidden="true">next</span></h2>
+    <h2 class="cta-head reveal" aria-label="{CTA_HEAD}">Design for what’s <span class="cta-word" data-words="next|possible|ahead" aria-hidden="true">next</span></h2>
     <a class="btn btn-dark btn-lg reveal" href="{p}contact/">Let’s talk {ARROW}</a>
   </div>
 </section>
@@ -342,7 +342,7 @@ def page_home():
     pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"])) for k in WORK], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
-  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-label"></span></a>
+  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="hero-pop-label"></span></a>
   <div class="hero-inner">
     <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
@@ -456,10 +456,10 @@ def page_case(w):
   </div>
 </section>"""
     DEMO = {"wave": "wave/index.html", "klir": "klir/index.html", "brickanta-enterprise": "brickanta-visuals/index.html", "thread-conference-landing": "thread-conference-landing/index.html",
-            "thread-live-session": "thread-live-session/index.html", "postmark-awards": "postmark-awards/postmark-brand-visuals-sketch.html"}
+            "thread-live-session": "thread-live-session/index.html", "postmark-awards": "postmark-red/index.html"}
     if w["slug"] in DEMO:
-        dw, dh = (1920, 1080) if w["slug"] == "thread-live-session" else (1440, 810)
-        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("postmark-awards", "brickanta-enterprise") else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
+        dw, dh = (1920, 1080) if w["slug"] == "thread-live-session" else (1440, 714) if w["slug"] == "brickanta-enterprise" else (1440, 1060) if w["slug"] == "postmark-awards" else (1440, 810)
+        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("brickanta-enterprise", "thread-live-session") else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
     elif w.get("embed"):
         media = f'<iframe src="../../{w["embed"]}" title="{e(w["name"])} hero" loading="eager" scrolling="no"></iframe>'
     else:
