@@ -321,7 +321,7 @@ def story_card(w, depth, big=False):
 def tile(w, depth):
     p = pre(depth)
     return f"""<a class="tile reveal" href="{p}work/{w['slug']}/" style="--c:{w['color']}">
-  <div class="tile-media"><img src="{p}assets/img/work/{w['img']}.webp"{loop(p, w)} alt="{e(w['name'])}: {e(w['title'])}" loading="lazy" width="960" height="540"></div>
+  <div class="tile-media"><img src="{p}assets/img/work/{w['img']}.webp" alt="{e(w['name'])}: {e(w['title'])}" loading="lazy" width="960" height="540"></div>
   <div class="tile-meta"><p class="tile-name">{e(w['name'])}</p><h3>{e(w['title'].rstrip('.'))}</h3></div>
 </a>"""
 
