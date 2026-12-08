@@ -59,7 +59,7 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 .btn-mono{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .nav-toggle{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
 .nav-toggle span{position:absolute;left:11px;right:11px;height:1.8px;background:var(--ink);transition:transform .3s var(--ease),top .3s var(--ease)}
-.nav-toggle span:nth-child(1){top:18px}.nav-toggle span:nth-child(2){top:.8px}
+.nav-toggle span:nth-child(1){top:17px}.nav-toggle span:nth-child(2){top:25px}
 .nav-open .nav-toggle span:nth-child(1){top:21px;transform:rotate(45deg)}
 .nav-open .nav-toggle span:nth-child(2){top:21px;transform:rotate(-45deg)}
 
@@ -342,7 +342,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 @media (max-width:760px){
   body{font-size:16px}
   .hero{padding:110px var(--pad) 40px;min-height:0;display:block}
-  .hero-inner{padding:clamp(190px,56vw,250px) 0 clamp(170px,50vw,260px)}
+  .hero-inner{padding:clamp(216px,62vw,276px) 0 clamp(170px,50vw,260px)}
   .f1{top:84px;width:44vw}
   .f2{top:118px;bottom:auto;left:6%;width:104px}
   .f3{width:50vw}
