@@ -448,3 +448,5 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 .cap-caption{text-wrap:balance}
 .hero-pop-clip{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hero-pop-live{position:absolute;border:0;transform-origin:0 0;opacity:0;transition:opacity .5s;pointer-events:none;background:#fff}
 .hero-pop-sel,.hero-pop-label{z-index:3}
+.page-hero-c .page-sub{max-width:none}
+@media (min-width:900px){.page-hero-c .page-sub{white-space:nowrap}}
