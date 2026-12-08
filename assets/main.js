@@ -157,9 +157,22 @@
       img.src = base + 'assets/img/work/' + t.p.i + '.webp'; img.alt = t.p.n + ': ' + t.p.t; lab.textContent = t.p.l || t.p.n;
       pop.style.width = pop.style.height = S + 'px'; pop.style.left = snap(x - S / 2) + 'px'; pop.style.top = snap(y - S / 2) + 'px';
       pop.setAttribute('href', base + 'work/' + t.p.s + '/'); pop.setAttribute('aria-label', t.p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
+      live(t, S);
       pop.style.opacity = '1'; pop.classList.add('full'); window.__pop = { x: x, y: y, s: S, S: S };
     }
-    function hidePop() { pop.style.opacity = '0'; pop.classList.remove('full'); pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; window.__pop = null; }
+    // the spotlight runs the project's real build (HTML/CSS/canvas) in a frame scaled to cover the square; the still sits underneath until it loads
+    var fr = null, clip = d.createElement('span'); clip.className = 'hero-pop-clip'; pop.insertBefore(clip, pop.querySelector('.hero-pop-sel'));
+    function unlive() { if (fr) { fr.remove(); fr = null; } }
+    function live(t, S) {
+      unlive(); if (!t.p.f) return;
+      var w = t.p.w || S, h = t.p.h || S, k = Math.max(S / w, S / h);
+      fr = d.createElement('iframe'); fr.className = 'hero-pop-live'; fr.setAttribute('tabindex', '-1'); fr.setAttribute('aria-hidden', 'true'); fr.setAttribute('scrolling', 'no'); fr.title = '';
+      fr.style.width = w + 'px'; fr.style.height = h + 'px';
+      fr.style.transform = 'scale(' + k + ')'; fr.style.left = -((w * k - S) * (t.p.x || 50) / 100) + 'px'; fr.style.top = -((h * k - S) * (t.p.y || 50) / 100) + 'px';
+      fr.onload = function () { fr && (fr.style.opacity = '1'); };
+      fr.src = base + t.p.f; clip.appendChild(fr);
+    }
+    function hidePop() { unlive(); pop.style.opacity = '0'; pop.classList.remove('full'); pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; window.__pop = null; }
     layout(); draw();
     window.addEventListener('resize', function () { layout(); draw(); if (resting) showPop(tiles[Math.round(prog) % N]); });
     var vis = true, hover = false;
