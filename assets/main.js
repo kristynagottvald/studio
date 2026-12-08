@@ -191,7 +191,7 @@
     }
     function showPop(t) {
       var S = L.S, x = L.cx, y = L.cy;
-      img.src = base + 'assets/img/work/' + t.p.i + '.webp'; img.alt = t.p.n + ': ' + t.p.t; lab.textContent = t.p.l || t.p.n;
+      img.src = base + 'assets/img/work/' + t.p.i + '.webp' + (t.p.d ? '?r=' + Date.now() : ''); img.alt = t.p.n + ': ' + t.p.t; lab.textContent = t.p.l || t.p.n;
       pop.style.width = pop.style.height = S + 'px'; pop.style.left = snap(x - S / 2) + 'px'; pop.style.top = snap(y - S / 2) + 'px';
       pop.setAttribute('href', base + 'work/' + t.p.s + '/'); pop.setAttribute('aria-label', t.p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
       live(t, S);
@@ -227,7 +227,7 @@
       if (state === 'hold') {
         if (now - (frame.h || 0) > 50) { frame.h = now; draw(); }
         if (hover) { t0 += dt; return; }
-        if (now - t0 >= HOLD) { state = 'move'; t0 = now; from = Math.round(prog); resting = false; hidePop(); }
+        if (now - t0 >= Math.max(HOLD, tiles[Math.round(prog) % N].p.d || 0)) { state = 'move'; t0 = now; from = Math.round(prog); resting = false; hidePop(); }
         return;
       }
       
