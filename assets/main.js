@@ -181,9 +181,10 @@
         var k = i - prog; k -= N * Math.round(k / N);                    // wrap into [-N/2, N/2]
         var a = Math.abs(k), lead = sm(a);                                // 0 at the spotlight, 1 one step away
         var s = snap(L.S * (1 - 0.58 * lead));
-        var x = L.cx + k * L.vx * L.S, y = L.cy + k * L.vy * L.S;
+        var kk = a > 1 ? (k < 0 ? -1 : 1) * (1 + (a - 1) * 0.78) : k;          // the outer tiles tuck in closer so they overlap each other
+        var x = L.cx + kk * L.vx * L.S, y = L.cy + kk * L.vy * L.S;
         var mix = 1 - sm(a / 0.6);                                        // full colour only at the centre
-        var op = a < 1 ? 1 - 0.45 * lead : 0.55 * (1 - sm((a - 1.2) / (k < 0 ? 1.1 : 1.9)));
+        var op = a < 1 ? 1 - 0.45 * lead : 0.55 * (1 - 0.8 * sm((a - 1.3) / 1.9));
         var hidden = resting && a < 0.01;                                 // the crisp spotlight layer takes over while at rest
         paint(tiles[i], x, y, s, mix, hidden ? 0 : op, 10 - Math.round(a * 2), a);
       }
