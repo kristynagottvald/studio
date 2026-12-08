@@ -135,9 +135,10 @@
     function sdf(kind, x, y) {
       if (kind === 0) return sdBox(x, y, 0.64, 0.64, 0.32);                                   // rounded square
       if (kind === 3) return sdBox(x, y, 0.64, 0.64, 0);                                      // square
-      var px = x, py = y;
-      if (kind === 1) { px = (x - y) * SQ; py = (x + y) * SQ; }                               // X is the plus turned 45 degrees
-      return Math.min(sdBox(px, py, 0.82, 0.2, 0.06), sdBox(px, py, 0.2, 0.82, 0.06));        // plus
+      var rx = (x - y) * SQ, ry = (x + y) * SQ;                                               // X is the plus turned 45 degrees
+      var dx = Math.min(sdBox(rx, ry, 0.82, 0.2, 0.06), sdBox(rx, ry, 0.2, 0.82, 0.06));
+      if (kind === 1) return dx;
+      return Math.min(dx, sdBox(x, y, 0.74, 0.16, 0.05), sdBox(x, y, 0.16, 0.74, 0.05));      // plus with the X built in (eight arms)
     }
     function shapes(t, n, w) {
       if (sc.width !== n) { sc.width = sc.height = n; t.sd = null; }
