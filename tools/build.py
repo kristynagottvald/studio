@@ -32,7 +32,7 @@ WORK = [
     ),
     dict(
         slug="klir", name="Klir", kind="Water compliance", color="#3b32c9", fg="#fff",
-        title="One operational hub. Built for water.",
+        title="One operational hub for water",
         blurb="Klir needed a sleek, modern identity and web presence. We built both around one clear product story.",
         img="klir", services="Brand strategy, messaging, copywriting, brand identity, web design, product storytelling, creative coding", format="Landing page",
         live="https://kristynagottvald.github.io/sandbox/klir-landing-page-side-reveal/",
