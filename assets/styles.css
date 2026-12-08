@@ -153,7 +153,7 @@ section{position:relative}
 .story-media{position:relative;flex:1;min-height:200px;margin:22px 0 76px;display:flex;align-items:center;justify-content:center;transition:transform .6s var(--ease)}
 .story-media img{position:absolute;display:block;max-width:none;box-shadow:none;border-radius:0}
 .story-klir .story-media{justify-content:flex-end;margin-right:-34px;container-type:size}
-.story-brickanta-enterprise{grid-column:1/-1;min-height:0;background:#0e1f4c}
+.story-brickanta-enterprise{grid-column:1/-1;min-height:0;background:#141415}
 .story-brickanta-enterprise .story-top h3{max-width:none}
 .story-brickanta-enterprise .story-media{min-height:0;margin:28px -34px 70px;display:block}
 .story-brickanta-enterprise .story-media{aspect-ratio:1440/714;overflow:hidden}
