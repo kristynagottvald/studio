@@ -267,8 +267,13 @@
   // home Brickanta story: animated visuals in a fixed-size frame scaled to the card
   (function () {
     var fr = d.querySelector('iframe.story-bk'); if (!fr) return;
-    var box = fr.parentNode, w = +fr.dataset.w;
-    function fit() { fr.style.transform = 'scale(' + (box.clientWidth / w) + ')'; }
+    var box = fr.parentNode, mq = window.matchMedia('(max-width:720px)');
+    // phones: a 600x600 frame so the visuals show as a 2x2 grid
+    function fit() {
+      var w = mq.matches ? 600 : +fr.dataset.w, h = mq.matches ? 600 : +fr.dataset.h;
+      box.style.aspectRatio = w + ' / ' + h; fr.style.width = w + 'px'; fr.style.height = h + 'px';
+      fr.style.transform = 'scale(' + (box.clientWidth / w) + ')';
+    }
     fit(); window.addEventListener('resize', fit);
   })();
 
