@@ -232,7 +232,7 @@ section{position:relative}
 .band{margin-top:clamp(56px,8vw,110px);padding:clamp(40px,6vw,72px) 0;background:var(--dark);color:#fff}
 .band+.cta{margin-top:0}
 .band .ulink{color:#fff}
-.band-row{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap;justify-content:flex-start;padding:0;background:transparent;border-radius:0}
+.band-row{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap;justify-content:flex-start;padding:0 var(--pad);background:transparent;border-radius:0}
 .band-row p{font-size:22px;font-weight:500;letter-spacing:-.02em}
 
 /* case study */
