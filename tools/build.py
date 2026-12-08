@@ -142,7 +142,7 @@ CAPS = [  # (title, caption, image, link, object-position)
     ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-reprise.svg", "work/reprise/", "center"),
     ("Campaigns", "See how Postmark Awards got a campaign identity of its own.", "cap-postmark.svg", "work/postmark-awards/", "center"),
     ("Product", "See how we make product workflows easy to grasp.", "embed:lob-template", "work/reprise/", "center"),
-    ("Experiential Design", "See how Thread brought its brand into the room, live.", "cap-thread.svg", "work/thread-live-session/", "center"),
+    ("Experiential Design", "See how Attentive’s Thread conference brought its brand into live streaming.", "cap-thread.svg", "work/thread-live-session/", "center"),
 ]
 
 # ---------------------------------------------------------------- templates
