@@ -29,7 +29,7 @@
     var host = img.closest('a') || img;
     function play() { if (img.getAttribute('src') !== loop) img.setAttribute('src', loop); }
     function stop() { img.setAttribute('src', still); }
-    if (img.closest('.case-hero')) { play(); return; }
+    if (img.closest('.case-hero, .case-media, .gallery, .ad')) { play(); return; }
     host.addEventListener('mouseenter', play);
     host.addEventListener('mouseleave', stop);
     host.addEventListener('focus', play);
