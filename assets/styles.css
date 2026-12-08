@@ -437,7 +437,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 .hero-pop-sel i:nth-child(6){left:0;top:100%}.hero-pop-sel i:nth-child(7){left:50%;top:100%}.hero-pop-sel i:nth-child(8){left:100%;top:100%}
 .hero-pop-img{display:none}
 .hero-pop.full{pointer-events:auto}
-.hero-pop.full .hero-pop-label{position:absolute;left:-2px;top:calc(100% + 4px);z-index:2;display:block;white-space:nowrap;padding:7px 12px 6px;background:var(--tan);color:#141415;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1;opacity:0;transition:opacity .25s}
+.hero-pop.full .hero-pop-label{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 4px);z-index:2;display:block;white-space:nowrap;padding:7px 12px 6px;background:var(--tan);color:#141415;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1;opacity:0;transition:opacity .25s}
 .hero-pop.full .hero-pop-label{opacity:1;transition:opacity .9s ease .45s}
 
 /* hero tiles: dithered project images behind the single spotlight */
