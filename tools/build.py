@@ -388,7 +388,7 @@ def page_home():
         <h2 class="h2 reveal">Work that<br>creates growth.</h2>
       </div>
       <div class="stories-side reveal">
-        <p>Stronger brands, faster launches and steady growth. Here’s what we’ve built with the teams behind them.</p>
+        <p>Stronger brands, faster launches and steady growth. Here’s some of the work behind them.</p>
         <a class="ulink" href="work/">All success stories</a>
       </div>
     </div>
