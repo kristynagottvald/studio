@@ -536,12 +536,12 @@ def page_about():
     ]
     cards_h = "".join(f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for i, (h, t) in enumerate(cards))
     values_h = "".join(f'<article class="value reveal"><h3>{e(h)}</h3><p>{e(t)}</p></article>' for h, t in values)
-    out = head("About", "Senior taste. Startup pace. Vald Studio is a full-service independent creative studio pairing over a decade of senior creative direction with an AI-native stack.", d)
+    out = head("About", "Senior taste with startup pace. Vald Studio is a full-service independent creative studio pairing over a decade of senior creative direction with an AI-native stack.", d)
     out += header(d, "about")
     out += f"""<section class="page-hero">
   <div class="wrap">
     <p class="eyebrow reveal">Our studio</p>
-    <h1 class="page-title reveal">Senior taste.<br>Startup pace.</h1>
+    <h1 class="page-title reveal">Senior taste<br>with startup pace.</h1>
     <div class="about-intro reveal">
       <p class="lead">We’re an independent studio with over a decade of creative direction behind us. We pair that experience with an AI-native stack, so bold ideas ship fast and the craft stays intact.</p>
       <p>We bring brand systems, motion, code and post-production together to make ideas real across many industries and sectors. We use AI where it speeds things up, never where it dulls the work. One accountable team carries it from first idea to finished artifact.</p>
