@@ -140,6 +140,13 @@
       if (kind === 1) return dx;
       return Math.min(dx, sdBox(x, y, 0.74, 0.16, 0.05), sdBox(x, y, 0.16, 0.74, 0.05));      // plus with the X built in (eight arms)
     }
+    // dither density variants: top-heavy, left-to-right, radial, flat
+    function pat(k, x, y) {
+      if (k === 0) return 0.22 + 0.72 * (0.5 - y * 0.5);
+      if (k === 1) return 0.22 + 0.72 * (0.5 + x * 0.5);
+      if (k === 2) return 0.18 + 0.72 * (1 - Math.min(1, Math.hypot(x, y) / 0.9));
+      return 0.5;
+    }
     function shapes(t, n, w) {
       if (sc.width !== n) { sc.width = sc.height = n; t.sd = null; }
       if (!t.sd) t.sd = sctx.createImageData(n, n);
@@ -153,8 +160,9 @@
       var dd = t.sd.data, i = 0;
       for (var yy = 0; yy < n; yy++) for (var xx = 0; xx < n; xx++, i += 4) {
         var nx = (xx + 0.5) / n * 2 - 1, ny = (yy + 0.5) / n * 2 - 1;
-        var dist = sdf(A, nx, ny) * (1 - e) + sdf(Bk, nx, ny) * e;
-        var lum = Math.min(1, Math.max(0, -dist / 0.26)) * (0.5 + 0.45 * (0.5 - ny * 0.5));
+        var dist = sdBox(nx, ny, 0.64, 0.64, 0.04);                                              // always a square
+        var pa = pat(A, nx, ny), pb = pat(Bk, nx, ny);
+        var lum = Math.min(1, Math.max(0, -dist / 0.16)) * (pa * (1 - e) + pb * e);                // only the dither density changes
         if (w > 0 && t.lum && ((B[(yy + 3) & 7][(xx + 5) & 7] + 0.5) / 64) < w) lum = t.lum[yy * n + xx];
         if (lum > (B[yy & 7][xx & 7] + 0.5) / 64) { dd[i] = DOT[0]; dd[i + 1] = DOT[1]; dd[i + 2] = DOT[2]; } else { dd[i] = BG[0]; dd[i + 1] = BG[1]; dd[i + 2] = BG[2]; }
         dd[i + 3] = 255;
