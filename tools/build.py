@@ -513,7 +513,7 @@ def page_case(w):
 <section class="next">
   <div class="wrap">
     <p class="eyebrow">Next case study</p>
-    <a class="next-link" href="../{nxt['slug']}/"><span>{e(nxt['name'])}: {e(nxt['title'])}</span>{ARROW}</a>
+    <a class="next-link" href="../{nxt['slug']}/"><span>{e(nxt['title'] if nxt['title'].startswith(nxt['name']) else nxt['name'] + ': ' + nxt['title'])}</span>{ARROW}</a>
   </div>
 </section>
 """
