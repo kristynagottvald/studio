@@ -109,11 +109,11 @@ SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study sl
     ("brickanta", 28, "brickanta-enterprise", "Brickanta"),
     ("klir", 30, "klir", "Klir"),
     ("reprise", 34, "reprise", "Reprise"),
-    ("postmark", 46, "postmark-awards", "Postmark Awards"),
-    ("canadian-tire", 44, None, "Canadian Tire"),
-    ("tims", 30, None, "Tim Hortons"),
-    ("shopify", 38, None, "Shopify"),
-    ("clearco", 26, None, "Clearco"),
+    ("postmark", 36, "postmark-awards", "Postmark Awards"),
+    ("canadian-tire", 34, None, "Canadian Tire"),
+    ("tims", 24, None, "Tim Hortons"),
+    ("shopify", 30, None, "Shopify"),
+    ("clearco", 21, None, "Clearco"),
 ]
 
 
