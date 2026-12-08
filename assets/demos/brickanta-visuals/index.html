@@ -139,6 +139,7 @@ html body nav.back>div{margin-left:auto}
 </style>
 <style id="embed-only">
 html,body{margin:0;overflow:hidden;background:#0e1f4c!important}
+html.bk,html.bk body{background:#141415!important}
 nav.back{display:none!important}
 main{padding:0!important;display:flex!important;align-items:center;justify-content:center;height:100vh}
 .grid{gap:20px!important;width:1280px!important;max-width:none!important;flex:none}
@@ -253,7 +254,7 @@ main{padding:0!important;display:flex!important;align-items:center;justify-conte
   var CLIP=/clip/.test(location.hash);
   var FROM=(/from=([\d.]+)/.exec(location.hash)||[0,0])[1]*1;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(CLIP)document.documentElement.classList.add('clip');
+  if(CLIP)document.documentElement.classList.add('clip');if(/bg=black/.test(location.hash))document.documentElement.classList.add('bk');
 
   /* ---------- 1. hero: the tile opens along the logo's 45 degree line, question, answer, then closes ---------- */
   var H={P:9,a:$('#fHero .in-a'),b:$('#fHero .in-b'),mA:$('#fHero .mA'),mB:$('#fHero .mB')};
