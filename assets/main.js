@@ -95,7 +95,7 @@
     var tiles = pool.map(function (p) {
       var cv = d.createElement('canvas'); cv.className = 'hero-tile'; stage.appendChild(cv);
       var im = new Image(); im.crossOrigin = 'anonymous';
-      var t = { p: p, cv: cv, ctx: cv.getContext('2d'), im: im, ready: false };
+      var t = { p: p, cv: cv, ctx: cv.getContext('2d'), im: im, ready: false, phase: pool.indexOf(p) * 1.1 };
       im.onload = function () { t.ready = true; draw(); };
       im.src = base + 'assets/img/work/' + p.i + '.webp';
       return t;
@@ -129,13 +129,45 @@
       }
       cx.putImageData(dst, 0, 0); return c;
     }
-    // each tile is dithered once per mix level at the spotlight size and cached; motion is a GPU transform only
-    function paint(t, x, y, s, mix, op, z) {
-      if (!t.ready) return;
+    // background tiles are not photos: they are morphing shapes (rounded square, X, plus, square) drawn only with the dither
+    var NOW = 0, sc = d.createElement('canvas'), sctx = sc.getContext('2d'), SQ = Math.SQRT1_2;
+    function sdBox(x, y, hx, hy, r) { var qx = Math.abs(x) - hx + r, qy = Math.abs(y) - hy + r; return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; }
+    function sdf(kind, x, y) {
+      if (kind === 0) return sdBox(x, y, 0.64, 0.64, 0.32);                                   // rounded square
+      if (kind === 3) return sdBox(x, y, 0.64, 0.64, 0);                                      // square
+      var px = x, py = y;
+      if (kind === 1) { px = (x - y) * SQ; py = (x + y) * SQ; }                               // X is the plus turned 45 degrees
+      return Math.min(sdBox(px, py, 0.82, 0.2, 0.06), sdBox(px, py, 0.2, 0.82, 0.06));        // plus
+    }
+    function shapes(t, n, w) {
+      if (sc.width !== n) { sc.width = sc.height = n; t.sd = null; }
+      if (!t.sd) t.sd = sctx.createImageData(n, n);
+      if (w > 0 && (!t.lum || t.lum.length !== n * n)) {
+        off.width = off.height = n; var iw = t.im.naturalWidth, ih = t.im.naturalHeight, m = Math.min(iw, ih);
+        octx.drawImage(t.im, (iw - m) / 2, (ih - m) / 2, m, m, 0, 0, n, n);
+        var sd0 = octx.getImageData(0, 0, n, n).data; t.lum = new Float32Array(n * n);
+        for (var q = 0; q < n * n; q++) t.lum[q] = (0.299 * sd0[q * 4] + 0.587 * sd0[q * 4 + 1] + 0.114 * sd0[q * 4 + 2]) / 255;
+      }
+      var u = (NOW / 1000 + t.phase) / 2.2, idx = Math.floor(u), f = u - idx, e = sm((f - 0.3) / 0.7), A = ((idx % 4) + 4) % 4, Bk = (A + 1) % 4;
+      var dd = t.sd.data, i = 0;
+      for (var yy = 0; yy < n; yy++) for (var xx = 0; xx < n; xx++, i += 4) {
+        var nx = (xx + 0.5) / n * 2 - 1, ny = (yy + 0.5) / n * 2 - 1;
+        var dist = sdf(A, nx, ny) * (1 - e) + sdf(Bk, nx, ny) * e;
+        var lum = Math.min(1, Math.max(0, -dist / 0.26)) * (0.5 + 0.45 * (0.5 - ny * 0.5));
+        if (w > 0 && t.lum && ((B[(yy + 3) & 7][(xx + 5) & 7] + 0.5) / 64) < w) lum = t.lum[yy * n + xx];
+        if (lum > (B[yy & 7][xx & 7] + 0.5) / 64) { dd[i] = DOT[0]; dd[i + 1] = DOT[1]; dd[i + 2] = DOT[2]; } else { dd[i] = BG[0]; dd[i + 1] = BG[1]; dd[i + 2] = BG[2]; }
+        dd[i + 3] = 255;
+      }
+      sctx.putImageData(t.sd, 0, 0);
+      t.ctx.imageSmoothingEnabled = false; t.ctx.drawImage(sc, 0, 0, n * 4, n * 4);
+    }
+    // the tile nearest the spotlight is the photo dithered once per mix level and cached; motion is a GPU transform only
+    function paint(t, x, y, s, mix, op, z, a) {
       var n = Math.max(8, Math.round(L.S / CELL)), cv = t.cv, st = cv.style;
       if (t.n !== n) { t.n = n; t.cache = {}; t.lvl = -1; cv.width = cv.height = n * 4; st.width = st.height = (n * CELL) + 'px'; st.left = st.top = '0px'; st.transformOrigin = '0 0'; }
-      var lvl = Math.round(mix * 8);
-      if (t.lvl !== lvl) { t.lvl = lvl; t.ctx.drawImage(t.cache[lvl] || (t.cache[lvl] = build(t, n, lvl)), 0, 0); }
+      var w = t.ready ? 1 - sm((a - 0.6) / 0.6) : 0, lvl = Math.round(mix * 8);
+      if (t.ready && (mix > 0 || w >= 0.999)) { if (t.lvl !== lvl) { t.lvl = lvl; t.ctx.drawImage(t.cache[lvl] || (t.cache[lvl] = build(t, n, lvl)), 0, 0); } }
+      else if (op > 0.01) { t.lvl = -2; shapes(t, n, w); }
       var k = s / L.S;
       var tx = x - s / 2, ty = y - s / 2;
       if (Math.abs(x - L.cx) < 0.5 && Math.abs(y - L.cy) < 0.5) { tx = snap(tx); ty = snap(ty); }   // at rest sit on the exact pixel grid the crisp layer uses, so nothing shifts when it takes over
@@ -152,7 +184,7 @@
         var mix = 1 - sm(a / 0.6);                                        // full colour only at the centre
         var op = a < 1 ? 1 - 0.45 * lead : 0.55 * (1 - sm((a - 1.2) / (k < 0 ? 1.1 : 1.9)));
         var hidden = resting && a < 0.01;                                 // the crisp spotlight layer takes over while at rest
-        paint(tiles[i], x, y, s, mix, hidden ? 0 : op, 10 - Math.round(a * 2));
+        paint(tiles[i], x, y, s, mix, hidden ? 0 : op, 10 - Math.round(a * 2), a);
       }
     }
     function showPop(t) {
@@ -189,7 +221,9 @@
       if (!vis || !ready()) return;
       if (state === 'wait') { state = 'hold'; t0 = now; draw(); showPop(tiles[0]); return; }
       var dt = now - last; last = now;
+      NOW = now;
       if (state === 'hold') {
+        if (now - (frame.h || 0) > 50) { frame.h = now; draw(); }
         if (hover) { t0 += dt; return; }
         if (now - t0 >= HOLD) { state = 'move'; t0 = now; from = Math.round(prog); resting = false; hidePop(); }
         return;
