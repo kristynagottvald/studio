@@ -105,19 +105,23 @@
     function layout() {
       var W = hero.clientWidth, H = hero.clientHeight; L.W = W; L.H = H;
       if (W < 760) { L.S = snap(Math.min(W * 0.5, 230)); L.cx = W * 0.5; L.cy = 92 + L.S / 2; L.vx = 0.5; L.vy = -0.33; }
-      else { L.S = snap(Math.max(220, Math.min(W * 0.3, H * 0.58, 440))); L.cx = W * 0.72; L.cy = H * 0.5; L.vx = 0.5; L.vy = -0.33; }
+      else { L.S = snap(Math.max(220, Math.min(W * 0.3, H * 0.58, 440))); L.cx = W * 0.76; L.cy = H * 0.5; L.vx = 0.5; L.vy = -0.33; }
     }
     function sm(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
     // draw tile at centre (x, y), size s px; mix 0 = pure dither, 1 = full colour (dissolves in Bayer order)
+    var off2 = d.createElement('canvas'), octx2 = off2.getContext('2d', { willReadFrequently: true });
+    // dither cells stay CELL px; colour pixels are four times as fine, so the reveal reads as photo showing through the dither
     function build(t, n, lvl) {
-      var mix = lvl / 6, c = d.createElement('canvas'); c.width = c.height = n;
-      if (off.width !== n) { off.width = off.height = n; }
-      var iw = t.im.naturalWidth, ih = t.im.naturalHeight, m = Math.min(iw, ih);
-      octx.drawImage(t.im, (iw - m) / 2, (ih - m) / 2, m, m, 0, 0, n, n);
-      var src = octx.getImageData(0, 0, n, n), cx = c.getContext('2d'), dst = cx.createImageData(n, n), sd = src.data, dd = dst.data, i = 0;
-      for (var yy = 0; yy < n; yy++) for (var xx = 0; xx < n; xx++, i += 4) {
-        var th = (B[yy & 7][xx & 7] + 0.5) / 64, lum = (0.299 * sd[i] + 0.587 * sd[i + 1] + 0.114 * sd[i + 2]) / 255;
-        if (mix > 0 && ((B[(yy + 3) & 7][(xx + 5) & 7] + 0.5) / 64) < mix) { dd[i] = sd[i]; dd[i + 1] = sd[i + 1]; dd[i + 2] = sd[i + 2]; }
+      var mix = lvl / 8, n2 = n * 4, c = d.createElement('canvas'); c.width = c.height = n2;
+      off.width = off.height = n; off2.width = off2.height = n2;
+      var iw = t.im.naturalWidth, ih = t.im.naturalHeight, m = Math.min(iw, ih), sx = (iw - m) / 2, sy = (ih - m) / 2;
+      octx.imageSmoothingQuality = 'high'; octx.drawImage(t.im, sx, sy, m, m, 0, 0, n, n);
+      octx2.imageSmoothingQuality = 'high'; octx2.drawImage(t.im, sx, sy, m, m, 0, 0, n2, n2);
+      var lo = octx.getImageData(0, 0, n, n).data, hi = octx2.getImageData(0, 0, n2, n2).data, cx = c.getContext('2d'), dst = cx.createImageData(n2, n2), dd = dst.data, i = 0;
+      for (var y2 = 0; y2 < n2; y2++) for (var x2 = 0; x2 < n2; x2++, i += 4) {
+        var xx = x2 >> 2, yy = y2 >> 2, j = (yy * n + xx) * 4;
+        var th = (B[yy & 7][xx & 7] + 0.5) / 64, lum = (0.299 * lo[j] + 0.587 * lo[j + 1] + 0.114 * lo[j + 2]) / 255;
+        if (mix > 0 && ((B[(yy + 3) & 7][(xx + 5) & 7] + 0.5) / 64) < mix) { dd[i] = hi[i]; dd[i + 1] = hi[i + 1]; dd[i + 2] = hi[i + 2]; }
         else if (lum > th) { dd[i] = DOT[0]; dd[i + 1] = DOT[1]; dd[i + 2] = DOT[2]; }
         else { dd[i] = BG[0]; dd[i + 1] = BG[1]; dd[i + 2] = BG[2]; }
         dd[i + 3] = 255;
@@ -128,8 +132,8 @@
     function paint(t, x, y, s, mix, op, z) {
       if (!t.ready) return;
       var n = Math.max(8, Math.round(L.S / CELL)), cv = t.cv, st = cv.style;
-      if (t.n !== n) { t.n = n; t.cache = {}; t.lvl = -1; cv.width = cv.height = n; st.width = st.height = (n * CELL) + 'px'; st.left = st.top = '0px'; st.transformOrigin = '0 0'; }
-      var lvl = Math.round(mix * 6);
+      if (t.n !== n) { t.n = n; t.cache = {}; t.lvl = -1; cv.width = cv.height = n * 4; st.width = st.height = (n * CELL) + 'px'; st.left = st.top = '0px'; st.transformOrigin = '0 0'; }
+      var lvl = Math.round(mix * 8);
       if (t.lvl !== lvl) { t.lvl = lvl; t.ctx.drawImage(t.cache[lvl] || (t.cache[lvl] = build(t, n, lvl)), 0, 0); }
       var k = s / L.S;
       st.transform = 'translate3d(' + (x - s / 2) + 'px,' + (y - s / 2) + 'px,0) scale(' + k + ')';
@@ -142,7 +146,7 @@
         var a = Math.abs(k), lead = sm(a);                                // 0 at the spotlight, 1 one step away
         var s = snap(L.S * (1 - 0.58 * lead));
         var x = L.cx + k * L.vx * L.S, y = L.cy + k * L.vy * L.S;
-        var mix = 1 - sm(a / 0.5);                                        // full colour only at the centre
+        var mix = 1 - sm(a / 0.6);                                        // full colour only at the centre
         var op = a < 1 ? 1 - 0.45 * lead : 0.55 * (1 - sm((a - 1.2) / (k < 0 ? 1.1 : 1.9)));
         var hidden = resting && a < 0.01;                                 // the crisp spotlight layer takes over while at rest
         paint(tiles[i], x, y, s, mix, hidden ? 0 : op, 10 - Math.round(a * 2));
