@@ -23,7 +23,7 @@ WORK = [
         title="File your taxes without fear.",
         blurb="Wave found peace in tax season through an origami-inspired campaign.",
         img="wave", services="Creative strategy, campaign concept, copywriting, art direction, web design, 3D, creative coding, ad creative", format="Landing page",
-        ads=[("ad-wave-linkedin", "LinkedIn · 1200×628", "half"), ("ad-wave-linkedin-2", "LinkedIn · 1200×628", "half"), ("ad-wave-feed-1", "Feed · 1080×1080", "sq"), ("ad-wave-feed-2", "Feed · 1080×1080", "sq"), ("ad-wave-feed-3", "Feed · 1080×1080", "sq")],
+        ads=[("ad-wave-linkedin", "LinkedIn · 1200×628", "sq"), ("ad-wave-linkedin-2", "LinkedIn · 1200×628", "sq"), ("ad-wave-linkedin-3", "LinkedIn · 1200×628", "sq"), ("ad-wave-feed-1", "Feed · 1080×1080", "sq"), ("ad-wave-feed-2", "Feed · 1080×1080", "sq"), ("ad-wave-feed-3", "Feed · 1080×1080", "sq")],
         live="https://kristynagottvald.github.io/sandbox/wave-tax-landing-origami/",
         brand="Wave makes small business software that keeps money organized: accounting, receipt scanning and tax-ready reports for entrepreneurs who would rather be running their business than their spreadsheets.",
         challenge="Tax season sets off panic for small business owners, and most of what they see meets it with the same dry checklist tone. Wave needed to own the shift from dread to confidence, and move visitors to start with Wave or download the tax checklist.",
