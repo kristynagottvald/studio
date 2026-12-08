@@ -106,6 +106,7 @@
       var W = hero.clientWidth, H = hero.clientHeight; L.W = W; L.H = H;
       if (W < 760) { L.S = snap(Math.min(W * 0.5, 230)); L.cx = W * 0.5; L.cy = 92 + L.S / 2; L.vx = 0.5; L.vy = -0.33; }
       else { L.S = snap(Math.max(220, Math.min(W * 0.3, H * 0.58, 440))); L.cx = W * 0.76; L.cy = H * 0.5; L.vx = 0.5; L.vy = -0.33; }
+      L.cx = snap(L.cx); L.cy = snap(L.cy);
     }
     function sm(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
     // draw tile at centre (x, y), size s px; mix 0 = pure dither, 1 = full colour (dissolves in Bayer order)
@@ -136,7 +137,9 @@
       var lvl = Math.round(mix * 8);
       if (t.lvl !== lvl) { t.lvl = lvl; t.ctx.drawImage(t.cache[lvl] || (t.cache[lvl] = build(t, n, lvl)), 0, 0); }
       var k = s / L.S;
-      st.transform = 'translate3d(' + (x - s / 2) + 'px,' + (y - s / 2) + 'px,0) scale(' + k + ')';
+      var tx = x - s / 2, ty = y - s / 2;
+      if (Math.abs(x - L.cx) < 0.5 && Math.abs(y - L.cy) < 0.5) { tx = snap(tx); ty = snap(ty); }   // at rest sit on the exact pixel grid the crisp layer uses, so nothing shifts when it takes over
+      st.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + k + ')';
       st.opacity = op; st.zIndex = z; st.display = op > 0.01 ? 'block' : 'none';
     }
     var prog = 0, resting = true;      // prog: which tile is in the spotlight (fractional while gliding)
@@ -153,7 +156,7 @@
       }
     }
     function showPop(t) {
-      var S = L.S, x = snap(L.cx), y = snap(L.cy);
+      var S = L.S, x = L.cx, y = L.cy;
       img.src = base + 'assets/img/work/' + t.p.i + '.webp'; img.alt = t.p.n + ': ' + t.p.t; lab.textContent = t.p.l || t.p.n;
       pop.style.width = pop.style.height = S + 'px'; pop.style.left = snap(x - S / 2) + 'px'; pop.style.top = snap(y - S / 2) + 'px';
       pop.setAttribute('href', base + 'work/' + t.p.s + '/'); pop.setAttribute('aria-label', t.p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
