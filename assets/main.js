@@ -98,6 +98,7 @@
       var t = { p: p, cv: cv, ctx: cv.getContext('2d'), im: im, ready: false, phase: pool.indexOf(p) * 1.1 };
       im.onload = function () { t.ready = true; draw(); };
       im.src = base + 'assets/img/work/' + p.i + '.webp';
+      if (p.sp) { t.spi = new Image(); t.spi.crossOrigin = 'anonymous'; t.spi.onload = function () { t.spOk = true; }; t.spi.src = base + 'assets/img/work/' + p.sp + '.webp'; }
       return t;
     });
     var L = { W: 0, H: 0, cx: 0, cy: 0, S: 0, vx: 0, vy: 0 };
@@ -112,12 +113,17 @@
     // draw tile at centre (x, y), size s px; mix 0 = pure dither, 1 = full colour (dissolves in Bayer order)
     var off2 = d.createElement('canvas'), octx2 = off2.getContext('2d', { willReadFrequently: true });
     // dither cells stay CELL px; colour pixels are four times as fine, so the reveal reads as photo showing through the dither
+    // an animated tile plays a strip of frames inside the dither (t.fi = current frame) instead of its still
+    function drawSrc(ctx, t, n) {
+      if (t.spOk && t.fi != null) { var F = t.spi.naturalHeight; ctx.drawImage(t.spi, t.fi * F, 0, F, F, 0, 0, n, n); return; }
+      var iw = t.im.naturalWidth, ih = t.im.naturalHeight, m = Math.min(iw, ih);
+      ctx.drawImage(t.im, (iw - m) / 2, (ih - m) / 2, m, m, 0, 0, n, n);
+    }
     function build(t, n, lvl) {
       var mix = lvl / 8, n2 = n * 4, c = d.createElement('canvas'); c.width = c.height = n2;
       off.width = off.height = n; off2.width = off2.height = n2;
-      var iw = t.im.naturalWidth, ih = t.im.naturalHeight, m = Math.min(iw, ih), sx = (iw - m) / 2, sy = (ih - m) / 2;
-      octx.imageSmoothingQuality = 'high'; octx.drawImage(t.im, sx, sy, m, m, 0, 0, n, n);
-      octx2.imageSmoothingQuality = 'high'; octx2.drawImage(t.im, sx, sy, m, m, 0, 0, n2, n2);
+      octx.imageSmoothingQuality = 'high'; drawSrc(octx, t, n);
+      octx2.imageSmoothingQuality = 'high'; drawSrc(octx2, t, n2);
       var lo = octx.getImageData(0, 0, n, n).data, hi = octx2.getImageData(0, 0, n2, n2).data, cx = c.getContext('2d'), dst = cx.createImageData(n2, n2), dd = dst.data, i = 0;
       for (var y2 = 0; y2 < n2; y2++) for (var x2 = 0; x2 < n2; x2++, i += 4) {
         var xx = x2 >> 2, yy = y2 >> 2, j = (yy * n + xx) * 4;
@@ -150,9 +156,9 @@
     function shapes(t, n, w) {
       if (sc.width !== n) { sc.width = sc.height = n; t.sd = null; }
       if (!t.sd) t.sd = sctx.createImageData(n, n);
-      if (w > 0 && (!t.lum || t.lum.length !== n * n)) {
-        off.width = off.height = n; var iw = t.im.naturalWidth, ih = t.im.naturalHeight, m = Math.min(iw, ih);
-        octx.drawImage(t.im, (iw - m) / 2, (ih - m) / 2, m, m, 0, 0, n, n);
+      if (w > 0 && (!t.lum || t.lum.length !== n * n || t.lumFi !== t.fi)) {
+        t.lumFi = t.fi;
+        off.width = off.height = n; drawSrc(octx, t, n);
         var sd0 = octx.getImageData(0, 0, n, n).data; t.lum = new Float32Array(n * n);
         for (var q = 0; q < n * n; q++) t.lum[q] = (0.299 * sd0[q * 4] + 0.587 * sd0[q * 4 + 1] + 0.114 * sd0[q * 4 + 2]) / 255;
       }
@@ -171,11 +177,13 @@
       t.ctx.imageSmoothingEnabled = false; t.ctx.drawImage(sc, 0, 0, n * 4, n * 4);
     }
     // the tile nearest the spotlight is the photo dithered once per mix level and cached; motion is a GPU transform only
-    function paint(t, x, y, s, mix, op, z, a) {
+    function paint(t, x, y, s, mix, op, z, a, k0) {
       var n = Math.max(8, Math.round(L.S / CELL)), cv = t.cv, st = cv.style;
       if (t.n !== n) { t.n = n; t.cache = {}; t.lvl = -1; cv.width = cv.height = n * 4; st.width = st.height = (n * CELL) + 'px'; st.left = st.top = '0px'; st.transformOrigin = '0 0'; }
       var w = t.ready ? 1 - sm((a - 0.6) / 0.6) : 0, lvl = Math.round(mix * 8);
-      if (t.ready && (mix > 0 || w >= 0.999)) { if (t.lvl !== lvl) { t.lvl = lvl; t.ctx.drawImage(t.cache[lvl] || (t.cache[lvl] = build(t, n, lvl)), 0, 0); } }
+      if (t.spOk) t.fi = k0 > 0 ? Math.min(9, Math.floor((1 - Math.min(1, a / 1.2)) * 10)) : 10;   // arriving: play the first frames as it resolves; leaving: rest on the last shot
+      var ck = lvl + '_' + t.fi;
+      if (t.ready && (mix > 0 || w >= 0.999)) { if (t.lvl !== ck) { t.lvl = ck; t.ctx.drawImage(t.cache[ck] || (t.cache[ck] = build(t, n, lvl)), 0, 0); } }
       else if (op > 0.01) { t.lvl = -2; shapes(t, n, w); }
       var k = s / L.S;
       var tx = x - s / 2, ty = y - s / 2;
@@ -194,7 +202,7 @@
         var mix = 1 - sm(a / 0.6);                                        // full colour only at the centre
         var op = a < 1 ? 1 - 0.45 * lead : 0.55 * (1 - 0.8 * sm((a - 1.3) / 1.9));
         var hidden = resting && a < 0.01;                                 // the crisp spotlight layer takes over while at rest
-        paint(tiles[i], x, y, s, mix, hidden ? 0 : op, 10 - Math.round(a * 2), a);
+        paint(tiles[i], x, y, s, mix, hidden ? 0 : op, 10 - Math.round(a * 2), a, k);
       }
     }
     function showPop(t) {
