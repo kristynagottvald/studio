@@ -65,7 +65,7 @@ WORK = [
     ),
     dict(
         slug="thread-live-session", name="Thread", kind="Live broadcast", color="#ffee6e", fg="#15120a",
-        title="Stream starts soon.",
+        title="Live sessions.",
         blurb="Broadcast screens for Thread’s LinkedIn Live sessions, editable in the browser.",
         img="thread-live", services="Creative strategy, copywriting, art direction, motion design, broadcast graphics, creative coding", format="Live screens, 1920 × 1080",
         ads_label="Live screens",
