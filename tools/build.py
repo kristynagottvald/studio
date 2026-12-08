@@ -205,13 +205,13 @@ def header(depth, active=""):
 """
 
 
-def cta(depth, kicker="Ready when you are"):
+def cta(depth, kicker="Ready when you are", dot="."):
     p = pre(depth)
     return f"""<section class="cta">
   <canvas class="cta-dither" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow reveal">{kicker}</p>
-    <h2 class="cta-head reveal" aria-label="{CTA_HEAD}">Design for what’s <span class="cta-word" data-words="next|possible|ahead" aria-hidden="true">next</span>.</h2>
+    <h2 class="cta-head reveal" aria-label="{CTA_HEAD.rstrip(".") + dot}">Design for what’s <span class="cta-word" data-words="next|possible|ahead" aria-hidden="true">next</span>{dot}</h2>
     <a class="btn btn-dark btn-lg reveal" href="{p}contact/">Let’s talk {ARROW}</a>
   </div>
 </section>
@@ -322,7 +322,7 @@ def tile(w, depth):
     p = pre(depth)
     return f"""<a class="tile reveal" href="{p}work/{w['slug']}/" style="--c:{w['color']}">
   <div class="tile-media"><img src="{p}assets/img/work/{w['img']}.webp"{loop(p, w)} alt="{e(w['name'])}: {e(w['title'])}" loading="lazy" width="960" height="540"></div>
-  <div class="tile-meta"><p class="tile-name">{e(w['name'])}</p><h3>{e(w['title'])}</h3></div>
+  <div class="tile-meta"><p class="tile-name">{e(w['name'])}</p><h3>{e(w['title'].rstrip('.'))}</h3></div>
 </a>"""
 
 
@@ -438,7 +438,7 @@ def page_work():
   </div>
 </section>
 """
-    out += cta(d)
+    out += cta(d, dot="")
     out += footer(d)
     return out
 
