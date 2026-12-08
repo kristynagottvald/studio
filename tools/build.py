@@ -311,7 +311,7 @@ def story_art(w, p):
 def story_card(w, depth, big=False):
     p = pre(depth)
     href = f"{p}work/{w['slug']}/"
-    return f"""<a class="story story-{w['slug']} reveal" href="{href}" style="--c:{w['color']};--fg:{w['fg']}">
+    return f"""<a class="story story-{w['slug']} reveal" href="{href}">
   <div class="story-top"><h3>{e(w['title'])}</h3><p>{e(w['blurb'])}</p></div>
   <div class="story-media">{story_art(w, p)}</div>
   <div class="story-foot"><span class="story-brand">{e(w['name'])}</span><span class="story-go">{ARROW}</span></div>
