@@ -317,3 +317,6 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
   .proof{padding:22px 26px}
   .stars svg{width:24px;height:24px}
 }
+
+/* desktop: slightly larger Vald mark in the nav (aspect 223:115) */
+@media (min-width:1001px){.wm-v{width:46.6px;height:24px}}
