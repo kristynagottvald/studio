@@ -662,7 +662,8 @@ function domeT(c, r, o) {
     keep: true, nu: o.lats || 6, nv: o.longs || 10, name: o.name, d0: o.d0 || 0, d1: o.d1 == null ? (o.d0 || 0) : o.d1,
     f(s, t) {
       const th = Math.PI * s, dp = TAU * t - phc, e = V.sub(V.mul(ec, Math.cos(dp)), V.mul(U, Math.sin(dp))), d = V.add(V.mul(A, Math.cos(th)), V.mul(e, Math.sin(th)));
-      return [c[0] + r[0] * d[0], c[1] + r[1] * d[1], c[2] + r[2] * d[2]];
+      let y = r[1] * d[1]; if (o.flatTop != null) { const cap = o.flatTop * r[1]; if (y > cap) y = cap + (y - cap) * 0.08; } // flat-topped, with just a hint of dome left
+      return [c[0] + r[0] * d[0], c[1] + y, c[2] + r[2] * d[2]];
     },
   };
 }
@@ -787,7 +788,7 @@ const SPIDER_TITLE_DIR = [-0.35, 0.72, 0.6];
 MODELS.spider = () => {
   // after the Figma reference: big faceted abdomen with the form title across its top, short thick legs bent high at the knee
   const P = [];
-  P.push(domeT([0.3, 0.58, 0], [0.5, 0.43, 0.45], { lats: 7, longs: 12, sc: 0.25, tc: 0.13, C: SPIDER_TITLE_DIR, d0: 0, d1: 0.1 }));
+  P.push(domeT([0.3, 0.58, 0], [0.5, 0.43, 0.45], { lats: 7, longs: 12, sc: 0.25, tc: 0.13, C: SPIDER_TITLE_DIR, flatTop: 0.66, d0: 0, d1: 0.1 }));
   P.push(domeP([-0.18, 0.5, 0], [0.28, 0.21, 0.27], { lats: 5, longs: 9, d0: 0, d1: 0.1 }));
   P.push(domeP([-0.44, 0.45, 0], [0.13, 0.11, 0.15], { lats: 4, longs: 7, d0: 0.1, d1: 0.15 }));
   for (const sd of [1, -1]) P.push(frustum([-0.52, 0.4, 0.05 * sd], [-0.6, 0.24, 0.045 * sd], 0.04, 0.008, { sides: 3, d0: 0.15, d1: 0.2 }));
@@ -1408,7 +1409,7 @@ const SEQ = [
 const HOLD = 1.5, DUR = 4.4, FLAT = 1.4, REFOLD = 4.4, SEG = HOLD + DUR + FLAT + REFOLD, TOTAL = SEG * SEQ.length;
 const stage = document.getElementById('stage');
 const mobile = () => innerWidth <= 820;
-const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.6, fov: 1.25, flatDist: 1.45, centerX: 0.5, centerY: 0.62 } : { centerX: innerWidth < 1400 ? 0.74 : 0.72, centerY: 0.55, cx: innerWidth < 1400 ? 0.755 : 0.74, cy: 0.53, fov: innerWidth < 1400 ? 1.2 : 1.24, zoom: 1, flatDist: 1.62 };
+const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.53, fov: 1.25, flatDist: 1.45, centerX: 0.5, centerY: 0.55 } : { centerX: innerWidth < 1400 ? 0.74 : 0.72, centerY: 0.55, cx: innerWidth < 1400 ? 0.755 : 0.74, cy: 0.53, fov: innerWidth < 1400 ? 1.2 : 1.24, zoom: 1, flatDist: 1.62 };
 const scene = new Origami.Scene(stage, Object.assign({ creature: 'spider', form: 'T2', shadow: 'rgba(0,0,0,.5)', bounce: [0.8, 0.8, 0.8], yaw: -0.42, flatYaw: 0.5, flatPitch: 0.8, origami: true }, heroOpt()));
 let cur = -1, T = 0, playing = false, lastF = -1, prev = 0, loop = true, speed = 1;
 function show(t) {
