@@ -22,6 +22,8 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     items.forEach(function (el, i) { el.style.setProperty('--d', (i % 3) * 0.08 + 's'); io.observe(el); });
   } else items.forEach(function (el) { el.classList.add('in'); });
+  // safety net: never leave content hidden if the observer is slow or unsupported
+  setTimeout(function () { items.forEach(function (el) { el.classList.add('in'); }); }, 2500);
 
   // animated previews: swap still for the looping clip on hover / focus
   [].slice.call(d.querySelectorAll('img[data-loop]')).forEach(function (img) {
