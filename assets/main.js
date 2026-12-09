@@ -261,11 +261,11 @@
   (function () {
     var fr = d.querySelector('iframe.demo'); if (!fr) return;
     var box = fr.parentNode, w = +fr.dataset.w, h = +fr.dataset.h;
-    // a deferred demo (data-src) only loads on larger screens: the live WebGL build is too heavy for phones, which get its still instead
+    // a deferred demo (data-src) only loads on larger screens: the live WebGL build is too heavy for phones, which get a pre-rendered loop of it instead
     if (fr.dataset.src) {
       if (window.matchMedia('(max-width:820px)').matches && fr.dataset.poster) {
-        var im = d.createElement('img'); im.src = fr.dataset.poster; im.alt = fr.title || ''; im.width = 960; im.height = 540;
-        box.classList.add('case-media-crop'); box.replaceChild(im, fr); return;
+        var im = d.createElement('img'); im.src = fr.dataset.loop || fr.dataset.poster; im.alt = fr.title || ''; im.width = 960; im.height = 540;
+        box.replaceChild(im, fr); return;
       }
       fr.src = fr.dataset.src;
     }
