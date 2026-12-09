@@ -454,3 +454,4 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 .hero-pop-sel,.hero-pop-label{z-index:3}
 .page-hero-c .page-sub{max-width:none}
 @media (min-width:900px){.page-hero-c .page-sub{white-space:nowrap}}
+.hero-pop-sel{display:none}
