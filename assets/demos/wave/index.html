@@ -665,8 +665,8 @@ function domeT(c, r, o) {
     keep: true, nu: o.lats || 6, nv: o.longs || 10, name: o.name, d0: o.d0 || 0, d1: o.d1 == null ? (o.d0 || 0) : o.d1,
     f(s, t) {
       const th = Math.PI * s, dp = TAU * t - phc, e = V.sub(V.mul(ec, Math.cos(dp)), V.mul(U, Math.sin(dp))), d = V.add(V.mul(A, Math.cos(th)), V.mul(e, Math.sin(th)));
-      let y = r[1] * d[1]; if (o.flatTop != null) { const cap = o.flatTop * r[1]; if (y > cap) y = cap + (y - cap) * 0.08; }
-      if (o.flatBot != null) { const cap = -o.flatBot * r[1]; if (y < cap) y = cap + (y - cap) * 0.08; } // flat-topped, with just a hint of dome left
+      let y = r[1] * d[1]; if (o.flatTop != null) { const cap = o.flatTop * r[1]; if (y > cap) y = cap + (y - cap) * 0.05; }
+      if (o.flatBot != null) { const cap = -o.flatBot * r[1]; if (y < cap) y = cap + (y - cap) * 0.05; } // flat-topped, with just a hint of dome left
       let x = r[0] * d[0]; if (o.tilt) { const ct = Math.cos(o.tilt), st = Math.sin(o.tilt); [x, y] = [x * ct - y * st, x * st + y * ct]; } // tilt about the centre: positive lifts the +x (rear) end
       return [c[0] + x, c[1] + y, c[2] + r[2] * d[2]];
     },
@@ -793,7 +793,7 @@ const SPIDER_TITLE_DIR = [-0.35, 0.72, 0.6];
 MODELS.spider = () => {
   // after the Figma reference: big faceted abdomen with the form title across its top, short thick legs bent high at the knee
   const P = [];
-  P.push(domeT([0.3, 0.58, 0], [0.5, 0.43, 0.45], { lats: 7, longs: 12, sc: 0.25, tc: 0.13, C: SPIDER_TITLE_DIR, flatTop: 0.66, flatBot: 0.62, tilt: 0.38, d0: 0, d1: 0.1 }));
+  P.push(domeT([0.3, 0.58, 0], [0.5, 0.43, 0.45], { lats: 7, longs: 12, sc: 0.25, tc: 0.13, C: SPIDER_TITLE_DIR, flatTop: 0.5, flatBot: 0.5, tilt: 0.38, d0: 0, d1: 0.1 }));
   P.push(domeP([-0.18, 0.5, 0], [0.28, 0.21, 0.27], { lats: 5, longs: 9, d0: 0, d1: 0.1 }));
   P.push(domeP([-0.44, 0.45, 0], [0.13, 0.11, 0.15], { lats: 4, longs: 7, d0: 0.1, d1: 0.15 }));
   for (const sd of [1, -1]) P.push(frustum([-0.52, 0.4, 0.05 * sd], [-0.6, 0.24, 0.045 * sd], 0.04, 0.008, { sides: 3, d0: 0.15, d1: 0.2 }));
