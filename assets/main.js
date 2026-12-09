@@ -183,7 +183,7 @@
       var n = Math.max(8, Math.round(L.S / CELL)), cv = t.cv, st = cv.style;
       if (t.n !== n) { t.n = n; t.cache = {}; t.lvl = -1; cv.width = cv.height = n * 4; st.width = st.height = (n * CELL) + 'px'; st.left = st.top = '0px'; st.transformOrigin = '0 0'; }
       var w = t.ready ? 1 - sm((a - 0.6) / 0.6) : 0, lvl = Math.round(mix * 8);
-      if (t.spOk) t.fi = k0 > 0 ? Math.min(9, Math.floor((1 - Math.min(1, a / 1.2)) * 10)) : 10;   // arriving: play the first frames as it resolves; leaving: rest on the last shot
+      if (t.spOk) t.fi = t.p.fs != null ? t.p.fs : k0 > 0 ? Math.min(9, Math.floor((1 - Math.min(1, a / 1.2)) * 10)) : 10;   // arriving: play the first frames as it resolves; leaving: rest on the last shot
       var ck = lvl + '_' + t.fi;
       if (t.ready && (mix > 0 || w >= 0.999)) { if (t.lvl !== ck) { t.lvl = ck; t.ctx.drawImage(t.cache[ck] || (t.cache[ck] = build(t, n, lvl)), 0, 0); } }
       else if (op > 0.01) { t.lvl = -2; shapes(t, n, w); }
