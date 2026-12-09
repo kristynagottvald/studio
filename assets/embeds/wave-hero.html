@@ -1406,6 +1406,7 @@ Scene.prototype.drawOnce = function (k, frame = 0) {
   const g2 = this.g; g2.clearRect(0, 0, W, H); g2.drawImage(G.cv, 0, G.cv.height - H, W, H, 0, 0, W, H);
 };
 // the creature's packet and the form's packet swap at k = 0.4; across a short window both are drawn and cross-faded so the swap never shows
+const WASH = 0.7; // how far each print is washed toward plain paper at the swap: <1 keeps a faint print so the sheet never reads as blank
 Scene.prototype.draw = function (k, frame = 0) {
   const o = this.o, XW = XFW, a = o.origami ? (k - (0.4 - XW)) / (2 * XW) : -1;
   if (a <= 0 || a >= 1) { o.forceSheet = null; return this.drawOnce(k, frame); }
@@ -1413,11 +1414,11 @@ Scene.prototype.draw = function (k, frame = 0) {
   // the two packets carry different prints, so each is washed out to plain paper before they blend: at the midpoint both are identical blank paper
   const blank = this._blank || (this._blank = (() => { const b = document.createElement('canvas'); b.width = b.height = 64; const bg = b.getContext('2d'); bg.fillStyle = '#f7f4ee'; bg.fillRect(0, 0, 64, 64); return b; })());
   const saved = this.layers.map((l) => l.tex2), tm = o.texMix; this.layers.forEach((l) => { l.tex2 = blank; });
-  o.texMix = sm(0, 0.5, t); o.sheetMix = 0; o.washB = o.texMix;
+  o.texMix = WASH * sm(0, 0.5, t); o.sheetMix = 0; o.washB = o.texMix;
   o.forceSheet = false; this.drawOnce(k, frame);
   const c = this.c, tmp = this._xf || (this._xf = document.createElement('canvas')); if (tmp.width !== c.width || tmp.height !== c.height) { tmp.width = c.width; tmp.height = c.height; }
   const tg = tmp.getContext('2d'); tg.clearRect(0, 0, tmp.width, tmp.height); tg.drawImage(c, 0, 0);
-  o.sheetMix = 1 - sm(0.5, 1, t); o.washB = o.sheetMix;
+  o.sheetMix = WASH * (1 - sm(0.5, 1, t)); o.washB = o.sheetMix;
   o.forceSheet = true; this.drawOnce(k, frame); o.forceSheet = null; o.sheetMix = 0; o.washB = 0; o.texMix = tm; this.layers.forEach((l, i) => { l.tex2 = saved[i]; });
   const keep = g.getTransform ? g.getTransform() : null; g.setTransform(1, 0, 0, 1, 0, 0);
   const sheet = this._xs || (this._xs = document.createElement('canvas')); if (sheet.width !== c.width || sheet.height !== c.height) { sheet.width = c.width; sheet.height = c.height; }
