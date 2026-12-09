@@ -667,7 +667,8 @@ function domeT(c, r, o) {
       const th = Math.PI * s, dp = TAU * t - phc, e = V.sub(V.mul(ec, Math.cos(dp)), V.mul(U, Math.sin(dp))), d = V.add(V.mul(A, Math.cos(th)), V.mul(e, Math.sin(th)));
       let y = r[1] * d[1]; if (o.flatTop != null) { const cap = o.flatTop * r[1]; if (y > cap) y = cap + (y - cap) * 0.08; }
       if (o.flatBot != null) { const cap = -o.flatBot * r[1]; if (y < cap) y = cap + (y - cap) * 0.08; } // flat-topped, with just a hint of dome left
-      return [c[0] + r[0] * d[0], c[1] + y, c[2] + r[2] * d[2]];
+      let x = r[0] * d[0]; if (o.tilt) { const ct = Math.cos(o.tilt), st = Math.sin(o.tilt); [x, y] = [x * ct - y * st, x * st + y * ct]; } // tilt about the centre: positive lifts the +x (rear) end
+      return [c[0] + x, c[1] + y, c[2] + r[2] * d[2]];
     },
   };
 }
@@ -792,7 +793,7 @@ const SPIDER_TITLE_DIR = [-0.35, 0.72, 0.6];
 MODELS.spider = () => {
   // after the Figma reference: big faceted abdomen with the form title across its top, short thick legs bent high at the knee
   const P = [];
-  P.push(domeT([0.3, 0.58, 0], [0.5, 0.43, 0.45], { lats: 7, longs: 12, sc: 0.25, tc: 0.13, C: SPIDER_TITLE_DIR, flatTop: 0.66, flatBot: 0.62, d0: 0, d1: 0.1 }));
+  P.push(domeT([0.3, 0.58, 0], [0.5, 0.43, 0.45], { lats: 7, longs: 12, sc: 0.25, tc: 0.13, C: SPIDER_TITLE_DIR, flatTop: 0.66, flatBot: 0.62, tilt: 0.2, d0: 0, d1: 0.1 }));
   P.push(domeP([-0.18, 0.5, 0], [0.28, 0.21, 0.27], { lats: 5, longs: 9, d0: 0, d1: 0.1 }));
   P.push(domeP([-0.44, 0.45, 0], [0.13, 0.11, 0.15], { lats: 4, longs: 7, d0: 0.1, d1: 0.15 }));
   for (const sd of [1, -1]) P.push(frustum([-0.52, 0.4, 0.05 * sd], [-0.6, 0.24, 0.045 * sd], 0.04, 0.008, { sides: 3, d0: 0.15, d1: 0.2 }));
@@ -1317,7 +1318,15 @@ Scene.prototype.draw = function (k, frame = 0) {
     }
     if (o.center) for (let i = 0; i < m.nVtx; i++) { const d0 = [P[i * 3] - E[0], P[i * 3 + 1] - E[1], P[i * 3 + 2] - E[2]], z = V.dot(d0, f), px = W * o.cx + foc * V.dot(d0, r) / z, py = H * o.cy - foc * V.dot(d0, up) / z; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; }
   }
-  if (o.center) { const ca = o.centerAmt == null ? 1 : o.centerAmt; ox += (W * (o.centerX || 0.5) - (x0 + x1) / 2) * ca; oy += (H * (o.centerY || 0.5) - (y0 + y1) / 2) * ca; }
+  if (o.center) {
+    const ca = o.centerAmt == null ? 1 : o.centerAmt; let dx = W * (o.centerX || 0.5) - (x0 + x1) / 2, dy = H * (o.centerY || 0.5) - (y0 + y1) / 2;
+    this._raw = [dx, dy];
+    // once the creature is standing, the swaying legs must not nudge the framing every frame: low-pass the centring there
+    const sd = this._cs, near = sd && frame - sd.f > 0 && frame - sd.f <= 3, al = k < 0.05 && near ? 0.04 : 1;
+    if (near) { dx = sd.x + (dx - sd.x) * al; dy = sd.y + (dy - sd.y) * al; }
+    this._cs = { f: frame, x: dx, y: dy };
+    ox += dx * ca; oy += dy * ca;
+  }
   // face normals, then per-corner normals smoothed only across shallow angles so folds stay crisp
   for (const ly of LY) {
     const A = ly.act, m = A.m, P = A.pos, tri = m.tri, B = A.buf, fnr = A.fnr;
@@ -1425,7 +1434,7 @@ function show(t) {
   if (key !== cur) { cur = key; const c = refold ? SEQ[n] : SEQ[i]; scene.set(c.c, refold ? SEQ[i].f : c.f); scene.o.zoom = c.z || 1; scene.o.yaw = c.yaw || -0.42; scene.next(refold ? SEQ[n].f : null); stage.setAttribute('aria-label', `Paper animation: ${c.name}, folded from a CRA ${c.form}, unfolds into a flat sheet and refolds into the spider`); }
   const k = lt < T1 ? 0 : lt < T2 ? (lt - T1) / DUR : lt < T3 ? 1 : 1 - (lt - T3) / REFOLD;
   scene.o.texMix = refold && k <= 0.4 ? 1 : 0; // the form changes only inside the closed packet, never as a fade on the flat sheet
-  const fr = Math.floor(t * 30);
+  const fr = t * 30; // continuous time: the sway is drawn every display frame, so uneven 30fps steps can't judder it
   scene.o.center = true; scene.o.centerAmt = 1 - Math.min(1, Math.max(0, k) * 1.6); scene.draw(Math.max(0, Math.min(1, k)), fr);
   lastF = fr;
 }
@@ -1433,7 +1442,7 @@ function tick(now) {
   if (!playing) return;
   T += (now - prev) / 1000 * speed; prev = now;
   if (!loop && T >= rb.end) { T = rb.end; playing = false; }
-  if (Math.floor(T * 30) !== lastF) show(T);
+  show(T);
   requestAnimationFrame(tick);
 }
 const rb = window.__rb = {
