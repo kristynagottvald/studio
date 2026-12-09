@@ -274,6 +274,16 @@
     fit(); window.addEventListener('resize', fit);
   })();
 
+  // home Wave story: the live WebGL embed only loads on larger screens; phones get a pre-rendered loop of the same frame
+  (function () {
+    var fr = d.querySelector('iframe.story-embed[data-src]'); if (!fr) return;
+    if (window.matchMedia('(max-width:820px)').matches && fr.dataset.loop) {
+      var im = d.createElement('img'); im.className = fr.className; im.src = fr.dataset.loop; im.alt = ''; im.decoding = 'async';
+      fr.parentNode.replaceChild(im, fr); return;
+    }
+    fr.src = fr.dataset.src;
+  })();
+
   // home Brickanta story: animated visuals in a fixed-size frame scaled to the card
   (function () {
     var fr = d.querySelector('iframe.story-bk'); if (!fr) return;
