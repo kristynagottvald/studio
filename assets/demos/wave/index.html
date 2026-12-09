@@ -793,7 +793,7 @@ const SPIDER_TITLE_DIR = [-0.02, 0.95, 0.3];
 MODELS.spider = () => {
   // after the Figma reference: big faceted abdomen with the form title across its top, short thick legs bent high at the knee
   const P = [];
-  P.push(domeT([0.3, 0.58, 0], [0.5, 0.43, 0.45], { lats: 7, longs: 12, sc: 0.5, tc: 0.23, uvOff: [0.19, -0.035, 1.5], C: SPIDER_TITLE_DIR, flatTop: 0.42, flatBot: 0.42, tilt: 0.5, d0: 0, d1: 0.1 }));
+  P.push(domeT([0.3, 0.58, 0], [0.5, 0.43, 0.45], { lats: 7, longs: 12, sc: 0.5, tc: 0.23, uvOff: [0.262, -0.092, 1.15, 2.3], C: SPIDER_TITLE_DIR, flatTop: 0.42, flatBot: 0.42, tilt: 0.5, d0: 0, d1: 0.1 }));
   P.push(domeP([-0.18, 0.5, 0], [0.28, 0.21, 0.27], { lats: 5, longs: 9, d0: 0, d1: 0.1 }));
   P.push(domeP([-0.44, 0.45, 0], [0.13, 0.11, 0.15], { lats: 4, longs: 7, d0: 0.1, d1: 0.15 }));
   for (const sd of [1, -1]) P.push(frustum([-0.52, 0.4, 0.05 * sd], [-0.6, 0.24, 0.045 * sd], 0.04, 0.008, { sides: 3, d0: 0.15, d1: 0.2 }));
@@ -947,7 +947,7 @@ function buildMesh(patches) {
     for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
       const s = i / nu, t = j / nv, f = p.f(s, t);
       let a, b; if (swap) { a = x + w * t; b = y + h * s; } else { a = x + w * s; b = y + h * t; }
-      if (p.uvOff) { const k = p.uvOff[2] || 1; a = a * k + p.uvOff[0]; b = b * k + p.uvOff[1]; } // sample a different part of the form (the title block)
+      if (p.uvOff) { const ku = p.uvOff[2] || 1, kv = p.uvOff[3] || ku; a = a * ku + p.uvOff[0]; b = b * kv + p.uvOff[1]; } // sample a different part of the form (the title block)
       if (p.uvFlip) { a = 1 - a; b = 1 - b; }
       if (p.portrait) { const a2 = 1 - t, b2 = 1 - s; a = a2; b = b2; }
       V0.push(f); UV.push([a, b]); FLAT.push([(a - 0.5) * SHEET_W, 0, (b - 0.5) * SHEET]); DL.push(p.d0 + (p.d1 - p.d0) * s);
