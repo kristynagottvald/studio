@@ -874,7 +874,7 @@ function foldsFor(W, H, ox = 0, oz = 0, c = 0.3) {
   }
   return [[{ p: [ox, oz - pz], n: [0, -1] }], [{ p: [ox, oz + pz], n: [0, 1] }], [{ p: [ox - px, oz], n: [-1, 0] }, { p: [ox + px, oz], n: [1, 0] }], c1, c2];
 }
-const sheetFolds = () => foldsFor(SHEET_W / 2, SHEET / 2);
+const sheetFolds = () => [...foldsFor(SHEET_W / 2, SHEET / 2), [{ p: [0, 0], n: [1, 0] }]]; // ... then one last fold in half: it lands the plain back of the paper on top, which hides the swap between the creature's print and the form's
 let SF = null;
 // fold the point (x, y, z) through the flap sequence sf at progress f (0 = flat, 1 = closed packet)
 function sheetFoldPoint(x, z, f, out, sf, y0 = 0) {
@@ -1249,7 +1249,7 @@ function unfoldOf(m) {
   const pkx = Math.min(SHEET_W / 2 * PK_X * PKS, 0.62 * hx), pkz = Math.min(SHEET / 2 * PK_Z * PKS, 0.62 * hz);
   const base = foldsFor(pkx / PK_X, pkz / PK_Z, ox, oz, 0), ex = (ax, pk, h) => { const o2 = []; for (let c = pk * (1 + 2 * Math.ceil(Math.max(0, h - pk) / (2 * pk) - 1)); c > pk * 1.5; c -= 2 * pk) for (const sg of [-1, 1]) o2.push({ p: ax ? [ox, oz + sg * c] : [ox + sg * c, oz], n: ax ? [0, sg] : [sg, 0] }); return o2; };
   const ez = ex(1, pkz, hz), exx = ex(0, pkx, hx);
-  const fc = [...(ez.length ? [ez] : []), ...(exx.length ? [exx] : []), [base[0][0], base[1][0]], base[2], base[3], base[4]];
+  const fc = [...(ez.length ? [ez] : []), ...(exx.length ? [exx] : []), [base[0][0], base[1][0]], base[2], base[3], base[4], [{ p: [ox, oz], n: [1, 0] }]]; // the creature's packet gets the same last fold in half
   return (m.uf = { cx, cz, rect, fc, ox, oz, rx: SHEET_W / 2 * PK_X * PKS / pkx, rz: SHEET / 2 * PK_Z * PKS / pkz });
 }
 function Scene(canvas, opt = {}) {
