@@ -1447,7 +1447,7 @@ const HOLD = 1.5, DUR = 5.4, FLAT = 1.4, REFOLD = 5.4, SEG = HOLD + DUR + FLAT +
 const stage = document.getElementById('stage');
 const mobile = () => innerWidth <= 820;
 const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.6, fov: 1.25, flatDist: 1.6, centerX: 0.5, centerY: 0.62 } : { centerX: innerWidth < 1400 ? 0.74 : 0.72, centerY: 0.55, cx: innerWidth < 1400 ? 0.755 : 0.74, cy: 0.53, fov: innerWidth < 1400 ? 1.2 : 1.24, zoom: 1, flatDist: 1.86 };
-const scene = new Origami.Scene(stage, Object.assign({ creature: 'spider', form: 'T2', shadow: 'rgba(0,14,104,.55)', bounce: [0.66, 0.76, 1], yaw: -0.42, flatYaw: 0.5, flatPitch: 0.8, origami: true }, heroOpt()));
+const scene = new Origami.Scene(stage, Object.assign({ creature: 'spider', form: 'T2', shadow: null, bounce: [0.66, 0.76, 1], yaw: -0.42, flatYaw: 0.5, flatPitch: 0.8, origami: true }, heroOpt()));
 let cur = -1, T = 0, playing = false, lastF = -1, prev = 0, loop = true, speed = 1;
 function show(t) {
   t = ((t % TOTAL) + TOTAL) % TOTAL;
