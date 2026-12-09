@@ -1131,12 +1131,12 @@ void main(){ vPos=aPos; vN=aN; vUV=aUV; vBary=aBary; vCrease=aCrease; gl_Positio
 precision highp float; precision highp sampler2DShadow;
 in vec3 vPos,vN,vBary,vCrease; in vec2 vUV; out vec4 oC;
 uniform sampler2D uT0,uT1,uT2; uniform sampler2DShadow uSM;
-uniform float uMix,uK,uCalm,uBright,uAO,uLR,uSM_px,uSheen,uPlanar,uAmb,uKey; uniform vec2 uSheet; uniform vec3 uTint,uL,uE,uBounce,uSky,uLC,uLX,uLY;
+uniform float uMix,uWashB,uK,uCalm,uBright,uAO,uLR,uSM_px,uSheen,uPlanar,uAmb,uKey; uniform vec2 uSheet; uniform vec3 uTint,uL,uE,uBounce,uSky,uLC,uLX,uLY;
 float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
 void main(){
   vec3 N=normalize(vN); bool fr=gl_FrontFacing; if(!fr) N=-N;
-  vec3 alb; if(fr){ alb=texture(uT0,vUV).rgb; if(uMix>0.) alb=mix(alb,texture(uT2,vUV).rgb,uMix); } else alb=texture(uT1,vUV).rgb;
+  vec3 alb; if(fr){ alb=texture(uT0,vUV).rgb; if(uMix>0.) alb=mix(alb,texture(uT2,vUV).rgb,uMix); } else { alb=texture(uT1,vUV).rgb; if(uWashB>0.) alb=mix(alb,texture(uT2,vUV).rgb,uWashB); }
   if(uPlanar>0.){ vec2 pu=vPos.xz/uSheet+.5; vec3 pa=texture(uT0,pu).rgb; if(uMix>0.) pa=mix(pa,texture(uT2,pu).rgb,uMix); alb=mix(alb,pa,uPlanar); }
   alb*=uTint;
   float g=vn(vUV*700.)*.55+vn(vUV*1900.)*.45; alb*=.965+.075*g;               // paper tooth
@@ -1397,7 +1397,7 @@ Scene.prototype.drawOnce = function (k, frame = 0) {
   for (const ly of LY) {
     const u = G.main.u; gl.uniform3fv(u.uTint, ly.tint ? parseCol(ly.tint).slice(0, 3) : [1, 1, 1]);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texFor(G, ly.tex)); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texFor(G, ly.texB));
-    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texFor(G, ly.tex2 || ly.tex)); gl.uniform1f(u.uMix, ly.tex2 && ly.act !== this.sg ? texMix : 0);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texFor(G, ly.tex2 || ly.tex)); gl.uniform1f(u.uMix, ly.tex2 ? (ly.act === this.sg ? (o.sheetMix || 0) : texMix) : 0); gl.uniform1f(u.uWashB, o.washB || 0);
     attr(ly, true); gl.drawArrays(gl.TRIANGLES, 0, ly.act.n);
   }
   // copy into this scene's canvas
@@ -1407,11 +1407,16 @@ Scene.prototype.drawOnce = function (k, frame = 0) {
 Scene.prototype.draw = function (k, frame = 0) {
   const o = this.o, XW = 0.055, a = o.origami ? (k - (0.4 - XW)) / (2 * XW) : -1;
   if (a <= 0 || a >= 1) { o.forceSheet = null; return this.drawOnce(k, frame); }
-  const t = a * a * (3 - 2 * a), g = this.g;
+  const t = a * a * (3 - 2 * a), g = this.g, sm = (x, y, v) => { const q = Math.max(0, Math.min(1, (v - x) / (y - x))); return q * q * (3 - 2 * q); };
+  // the two packets carry different prints, so each is washed out to plain paper before they blend: at the midpoint both are identical blank paper
+  const blank = this._blank || (this._blank = (() => { const b = document.createElement('canvas'); b.width = b.height = 64; const bg = b.getContext('2d'); bg.fillStyle = '#f7f4ee'; bg.fillRect(0, 0, 64, 64); return b; })());
+  const saved = this.layers.map((l) => l.tex2), tm = o.texMix; this.layers.forEach((l) => { l.tex2 = blank; });
+  o.texMix = sm(0, 0.5, t); o.sheetMix = 0; o.washB = o.texMix;
   o.forceSheet = false; this.drawOnce(k, frame);
   const c = this.c, tmp = this._xf || (this._xf = document.createElement('canvas')); if (tmp.width !== c.width || tmp.height !== c.height) { tmp.width = c.width; tmp.height = c.height; }
   const tg = tmp.getContext('2d'); tg.clearRect(0, 0, tmp.width, tmp.height); tg.drawImage(c, 0, 0);
-  o.forceSheet = true; this.drawOnce(k, frame); o.forceSheet = null;
+  o.sheetMix = 1 - sm(0.5, 1, t); o.washB = o.sheetMix;
+  o.forceSheet = true; this.drawOnce(k, frame); o.forceSheet = null; o.sheetMix = 0; o.washB = 0; o.texMix = tm; this.layers.forEach((l, i) => { l.tex2 = saved[i]; });
   const keep = g.getTransform ? g.getTransform() : null; g.setTransform(1, 0, 0, 1, 0, 0);
   const sheet = this._xs || (this._xs = document.createElement('canvas')); if (sheet.width !== c.width || sheet.height !== c.height) { sheet.width = c.width; sheet.height = c.height; }
   const sg = sheet.getContext('2d'); sg.clearRect(0, 0, sheet.width, sheet.height); sg.drawImage(c, 0, 0);
