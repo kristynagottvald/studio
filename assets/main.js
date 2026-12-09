@@ -261,6 +261,14 @@
   (function () {
     var fr = d.querySelector('iframe.demo'); if (!fr) return;
     var box = fr.parentNode, w = +fr.dataset.w, h = +fr.dataset.h;
+    // a deferred demo (data-src) only loads on larger screens: the live WebGL build is too heavy for phones, which get its still instead
+    if (fr.dataset.src) {
+      if (window.matchMedia('(max-width:820px)').matches && fr.dataset.poster) {
+        var im = d.createElement('img'); im.src = fr.dataset.poster; im.alt = fr.title || ''; im.width = 960; im.height = 540;
+        box.classList.add('case-media-crop'); box.replaceChild(im, fr); return;
+      }
+      fr.src = fr.dataset.src;
+    }
     var sk = +fr.dataset.skip || 0; box.style.aspectRatio = w + ' / ' + h; fr.style.width = w + 'px'; fr.style.height = (h + sk) + 'px'; fr.style.top = (-sk * 1) + 'px';
     function fit() { var k = box.clientWidth / w; fr.style.transform = 'scale(' + k + ')'; fr.style.top = (-sk * k) + 'px'; }
     fit(); window.addEventListener('resize', fit);
