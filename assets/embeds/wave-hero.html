@@ -862,7 +862,13 @@ const PK_X = 0.45, PK_Z = 0.5, PKS = 0.62; // PKS: the creature's closed packet 
 function foldsFor(W, H, ox = 0, oz = 0, c = 0.3) {
   const px = W * PK_X, pz = H * PK_Z;
   // three folds only: the top band, the bottom band, then both side bands together
-  return [[{ p: [ox, oz - pz], n: [0, -1] }], [{ p: [ox, oz + pz], n: [0, 1] }], [{ p: [ox - px, oz], n: [-1, 0] }, { p: [ox + px, oz], n: [1, 0] }]];
+  // then the four corners fold in diagonally, and the corners that leaves fold in once more, so the packet's outline turns round like the abdomen it becomes
+  const a = 0.5 * px, b = 0.5 * pz, e = 0.2 * Math.min(px, pz), un = (x, z) => { const l = Math.hypot(x, z); return [x / l, z / l]; }, c1 = [], c2 = [];
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const nc = un(sx / a, sz / b), A = [ox + sx * (px - a), oz + sz * pz], B = [ox + sx * px, oz + sz * (pz - b)], nA = un(nc[0], nc[1] + sz), nB = un(nc[0] + sx, nc[1]);
+    c1.push({ p: A, n: nc }); c2.push({ p: [A[0] - nA[0] * e, A[1] - nA[1] * e], n: nA }, { p: [B[0] - nB[0] * e, B[1] - nB[1] * e], n: nB });
+  }
+  return [[{ p: [ox, oz - pz], n: [0, -1] }], [{ p: [ox, oz + pz], n: [0, 1] }], [{ p: [ox - px, oz], n: [-1, 0] }, { p: [ox + px, oz], n: [1, 0] }], c1, c2];
 }
 const sheetFolds = () => foldsFor(SHEET_W / 2, SHEET / 2);
 let SF = null;
@@ -998,9 +1004,9 @@ function formTexture(kind, S = 2048, page = 1, asp = 1) {
   for (let n = 0; n < 5000 * asp; n++) { g.fillStyle = `rgba(${r() < 0.5 ? '120,110,90' : '255,255,255'},${0.03 + r() * 0.05})`; g.fillRect(r() * S, r() * c.height, 1 + r() * 1.6 * k, 1 + r() * 1.6 * k); }
   const ink = '#1f2124', mid = '#5f6368', rule = '#34363a', tint = '#e2e4df', red = '#d52b1e', sans = '"Helvetica Neue",Arial,sans-serif';
   g.save(); g.scale(k, k);
-  const flag = (x, y, h, col = red) => {
+  const flag = (x, y, h, col = red, mid = '#fff') => {
     const w = h * 2; g.fillStyle = col; g.fillRect(x, y, w / 4, h); g.fillRect(x + w * 0.75, y, w / 4, h);
-    g.fillStyle = '#fff'; g.fillRect(x + w / 4, y, w / 2, h);
+    g.fillStyle = mid; g.fillRect(x + w / 4, y, w / 2, h);
     const cx = x + w / 2, cy = y + h * 0.52, s = h / 2.1;
     const L = [[0, -1], [0.14, -0.72], [0.3, -0.8], [0.25, -0.42], [0.58, -0.62], [0.5, -0.44], [0.86, -0.4], [0.74, -0.26], [0.84, -0.06], [0.46, 0.1], [0.52, 0.3], [0.06, 0.24], [0.06, 0.62], [-0.06, 0.62], [-0.06, 0.24], [-0.52, 0.3], [-0.46, 0.1], [-0.84, -0.06], [-0.74, -0.26], [-0.86, -0.4], [-0.5, -0.44], [-0.58, -0.62], [-0.25, -0.42], [-0.3, -0.8], [-0.14, -0.72]];
     g.fillStyle = col; g.beginPath(); L.forEach(([a, b], i) => (i ? g.lineTo : g.moveTo).call(g, cx + a * s, cy + b * s)); g.closePath(); g.fill();
@@ -1063,7 +1069,8 @@ function formTexture(kind, S = 2048, page = 1, asp = 1) {
     ['1  Exempt under paragraph 149(1)(e) or (l)', '2  Exempt under paragraph 149(1)(j)', '4  Exempt under other paragraphs of section 149'].forEach((t, i) => { rc(420, 886 + i * 15, 12, 12); tx(t, 440, 896 + i * 15, 8); });
     ln(FX, 938, FR - FX); ln(FX, 940, FR - FX, 0.6);
     tx('Do not use this area', 385, 950, 8, 700, 'center'); code('095', 28, 958); code('096', 262, 958); code('898', 496, 958);
-    tx('T2 E (23)', 28, 990, 7.5); tx('(Ce formulaire est disponible en français.)', 385, 990, 7.5, 400, 'center'); tx('Page 1 of 9', 585, 990, 7.5); tx('Canada', 654, 995, 20, 700);
+    tx('T2 E (23)', 28, 990, 7.5); tx('(Ce formulaire est disponible en français.)', 385, 990, 7.5, 400, 'center'); tx('Page 1 of 9', 585, 990, 7.5); // the Canada wordmark in solid black: bold serif letters, flag over the last 'a'
+    { g.fillStyle = ink; let fs = 30; g.font = `700 ${fs}px "Liberation Serif","Times New Roman",Georgia,serif`; const mw = g.measureText('Canada').width; fs = fs * 96 / mw; g.font = `700 ${fs}px "Liberation Serif","Times New Roman",Georgia,serif`; g.fillText('Canada', 654, 994); flag(654 + 96 * 0.842, 966, 7, ink, '#f7f4ee'); }
     g.restore(); return (texCache[key] = c);
   }
   flag(30, 24, 15);
@@ -1237,7 +1244,7 @@ function unfoldOf(m) {
   const pkx = Math.min(SHEET_W / 2 * PK_X * PKS, 0.62 * hx), pkz = Math.min(SHEET / 2 * PK_Z * PKS, 0.62 * hz);
   const base = foldsFor(pkx / PK_X, pkz / PK_Z, ox, oz, 0), ex = (ax, pk, h) => { const o2 = []; for (let c = pk * (1 + 2 * Math.ceil(Math.max(0, h - pk) / (2 * pk) - 1)); c > pk * 1.5; c -= 2 * pk) for (const sg of [-1, 1]) o2.push({ p: ax ? [ox, oz + sg * c] : [ox + sg * c, oz], n: ax ? [0, sg] : [sg, 0] }); return o2; };
   const ez = ex(1, pkz, hz), exx = ex(0, pkx, hx);
-  const fc = [...(ez.length ? [ez] : []), ...(exx.length ? [exx] : []), [base[0][0], base[1][0]], base[2]];
+  const fc = [...(ez.length ? [ez] : []), ...(exx.length ? [exx] : []), [base[0][0], base[1][0]], base[2], base[3], base[4]];
   return (m.uf = { cx, cz, rect, fc });
 }
 function Scene(canvas, opt = {}) {
