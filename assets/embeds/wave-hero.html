@@ -861,7 +861,7 @@ MODELS.sheet = () => [{ fixed: true, nu: 80, nv: 104, d0: 0, d1: 0, f: (u, v) =>
 /* the flattened creature is a folded packet of the form; it opens flap by flap.
    Folding order (unfolding runs it backwards): top band, bottom band, then both side bands together.
    Each flap turns over its crease line on top of the stack. f: 1 = packet, 0 = flat. */
-const XFW = 0.025; // half-width of the cross-fade window in k: both packets are fully closed, and identical in size, throughout it
+const XFW = 0.08; // half-width of the cross-fade window in k: both packets are fully closed, and identical in size, throughout it
 const PK_X = 0.45, PK_Z = 0.5, PKS = 0.62; // PKS: the creature's closed packet is this fraction of the form's, which the form's packet grows from while it opens
 function foldsFor(W, H, ox = 0, oz = 0, c = 0.3) {
   const px = W * PK_X, pz = H * PK_Z;
@@ -874,7 +874,7 @@ function foldsFor(W, H, ox = 0, oz = 0, c = 0.3) {
   }
   return [[{ p: [ox, oz - pz], n: [0, -1] }], [{ p: [ox, oz + pz], n: [0, 1] }], [{ p: [ox - px, oz], n: [-1, 0] }, { p: [ox + px, oz], n: [1, 0] }], c1, c2];
 }
-const sheetFolds = () => foldsFor(SHEET_W / 2, SHEET / 2);
+const sheetFolds = () => [...foldsFor(SHEET_W / 2, SHEET / 2), [{ p: [0, 0], n: [1, 0] }]]; // ... then one last fold in half: it lands the plain back of the paper on top, which hides the swap between the creature's print and the form's
 let SF = null;
 // fold the point (x, y, z) through the flap sequence sf at progress f (0 = flat, 1 = closed packet)
 function sheetFoldPoint(x, z, f, out, sf, y0 = 0) {
@@ -1249,7 +1249,7 @@ function unfoldOf(m) {
   const pkx = Math.min(SHEET_W / 2 * PK_X * PKS, 0.62 * hx), pkz = Math.min(SHEET / 2 * PK_Z * PKS, 0.62 * hz);
   const base = foldsFor(pkx / PK_X, pkz / PK_Z, ox, oz, 0), ex = (ax, pk, h) => { const o2 = []; for (let c = pk * (1 + 2 * Math.ceil(Math.max(0, h - pk) / (2 * pk) - 1)); c > pk * 1.5; c -= 2 * pk) for (const sg of [-1, 1]) o2.push({ p: ax ? [ox, oz + sg * c] : [ox + sg * c, oz], n: ax ? [0, sg] : [sg, 0] }); return o2; };
   const ez = ex(1, pkz, hz), exx = ex(0, pkx, hx);
-  const fc = [...(ez.length ? [ez] : []), ...(exx.length ? [exx] : []), [base[0][0], base[1][0]], base[2], base[3], base[4]];
+  const fc = [...(ez.length ? [ez] : []), ...(exx.length ? [exx] : []), [base[0][0], base[1][0]], base[2], base[3], base[4], [{ p: [ox, oz], n: [1, 0] }]]; // the creature's packet gets the same last fold in half
   return (m.uf = { cx, cz, rect, fc, ox, oz, rx: SHEET_W / 2 * PK_X * PKS / pkx, rz: SHEET / 2 * PK_Z * PKS / pkz });
 }
 function Scene(canvas, opt = {}) {
@@ -1293,18 +1293,37 @@ Scene.prototype.drawOnce = function (k, frame = 0) {
       const q = [0, 0, 0];
       for (let i = 0; i < m.nVtx; i++) { sheetFoldPoint(flat[i * 3], flat[i * 3 + 2], ffAt, q); P[i * 3] = q[0] * gS; P[i * 3 + 1] = q[1]; P[i * 3 + 2] = q[2] * gS; }
     } else if (o.origami) { // unfold: tip everything outward onto the ground, fold that outline up flap by flap, and let those flaps open into the sheet
-      const U = unfoldOf(m), q = [0, 0, 0];
-      const sa2 = Math.sin(st * 1.35) * 0.075 * swB, sc2 = Math.cos(sa2), ss2 = Math.sin(sa2), lean2 = lean * (1 - kA), br2 = 1 + (breath - 1) * (1 - kA);
-      for (let i = 0; i < m.nVtx; i++) {
-        const d = m.dly[i], e = clamp(kA * 1.35 - d * 0.35), ee = e * e * (3 - 2 * e), i3 = i * 3; // gentle ease, less stagger: the legs don't whip out
+      const U = unfoldOf(m), q = [0, 0, 0], q3 = [0, 0, 0];
+      // where vertex i sits for unfold progress kAv, fold progress fcv: tip outward, fold the outline up flap by flap, grow to the form's packet footprint
+      const place = (i, kAv, fcv, swBv, out) => {
+        const sa2 = Math.sin(st * 1.35) * 0.075 * swBv, sc2 = Math.cos(sa2), ss2 = Math.sin(sa2), lean2 = lean * (1 - kAv), br2 = 1 + (breath - 1) * (1 - kAv);
+        const d = m.dly[i], e = clamp(kAv * 1.35 - d * 0.35), ee = e * e * (3 - 2 * e), i3 = i * 3; // gentle ease, less stagger: the legs don't whip out
         let fx = fold[i3], fy = fold[i3 + 1], fz = fold[i3 + 2];
         if (o.lift) fy *= 1 + o.lift;
-        if (swB) { const nx = fx * sc2 - fz * ss2 + lean2 * fy, nz = fx * ss2 + fz * sc2; fy *= br2; fx = nx; fz = nz; }
+        if (swBv) { const nx = fx * sc2 - fz * ss2 + lean2 * fy, nz = fx * ss2 + fz * sc2; fy *= br2; fx = nx; fz = nz; }
         const x = fx - U.cx, z = fz - U.cz, r = Math.hypot(x, z), ph = ee * Math.PI / 2, h = Math.max(0, fy), rr = r + 0.45 * h * Math.sin(ph), sc3 = r > 1e-6 ? rr / r : 0;
         let px = U.cx + x * sc3, py = fy - h + h * Math.cos(ph), pz = U.cz + z * sc3;
         if (r <= 1e-6) { const a = i * 2.39996; px = U.cx + Math.cos(a) * 0.6 * h * Math.sin(ph); pz = U.cz + Math.sin(a) * 0.6 * h * Math.sin(ph); }
-        sheetFoldPoint(px, pz, fc, q, U.fc, py);
-        { const fs = sstep(0.6, 1, fc); q[0] = U.ox + (q[0] - U.ox) * (1 + (U.rx - 1) * fs); q[2] = U.oz + (q[2] - U.oz) * (1 + (U.rz - 1) * fs); } // the closed creature packet grows to exactly the form's packet footprint
+        sheetFoldPoint(px, pz, fcv, out, U.fc, py);
+        { const fs = sstep(0.6, 1, fcv); out[0] = U.ox + (out[0] - U.ox) * (1 + (U.rx - 1) * fs); out[2] = U.oz + (out[2] - U.oz) * (1 + (U.rz - 1) * fs); } // the closed creature packet grows to exactly the form's packet footprint
+        return out;
+      };
+      /* silhouette match: tables of the closed creature packet's outline and of the form's packet outline, built from the very same placement code, so the creature packet can be warped
+         onto the form's outline (angle by angle) before the swap and the two overlap cleanly */
+      if (!U.sil) {
+        const NB = 72, cp = new Float32Array(m.nVtx * 3), SM = sgm.m, sp = new Float32Array(SM.nVtx * 3);
+        for (let i = 0; i < m.nVtx; i++) { place(i, 1, 1, 0, q3); cp[i * 3] = q3[0]; cp[i * 3 + 2] = q3[2]; }
+        for (let i = 0; i < SM.nVtx; i++) { sheetFoldPoint(SM.flat[i * 3], SM.flat[i * 3 + 2], 1, q3); sp[i * 3] = q3[0] * PKS; sp[i * 3 + 2] = q3[2] * PKS; }
+        const box = (A, n) => { let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (let i = 0; i < n; i++) { a0 = Math.min(a0, A[i * 3]); a1 = Math.max(a1, A[i * 3]); b0 = Math.min(b0, A[i * 3 + 2]); b1 = Math.max(b1, A[i * 3 + 2]); } return [(a0 + a1) / 2, (b0 + b1) / 2]; };
+        const rad = (A, n, c) => { const R = new Float32Array(NB); for (let i = 0; i < n; i++) { const dx = A[i * 3] - c[0], dz = A[i * 3 + 2] - c[1], b = Math.floor((Math.atan2(dz, dx) + Math.PI) / (2 * Math.PI) * NB) % NB; R[b] = Math.max(R[b], Math.hypot(dx, dz)); } return R; };
+        const cc = box(cp, m.nVtx), cs = box(sp, SM.nVtx), rc = rad(cp, m.nVtx, cc), rs = rad(sp, SM.nVtx, cs), ratio = new Float32Array(NB);
+        for (let b = 0; b < NB; b++) ratio[b] = rc[b] > 1e-4 && rs[b] > 1e-4 ? clamp(0.96 * rs[b] / rc[b], 0.6, 1.6) : 1;
+        for (let pass = 0; pass < 3; pass++) { const c2 = ratio.slice(); for (let b = 0; b < NB; b++) ratio[b] = (c2[(b + NB - 1) % NB] + c2[b] * 2 + c2[(b + 1) % NB]) / 4; }
+        U.sil = { cc, cs, ratio, NB };
+      }
+      for (let i = 0; i < m.nVtx; i++) {
+        const i3 = i * 3; place(i, kA, fc, swB, q);
+        { const w = sstep(0.5, 1, fc); if (w > 0) { const S2 = U.sil, dx = q[0] - S2.cc[0], dz = q[2] - S2.cc[1], bf = (Math.atan2(dz, dx) + Math.PI) / (2 * Math.PI) * S2.NB, b0 = Math.floor(bf) % S2.NB, rt = mix(S2.ratio[b0], S2.ratio[(b0 + 1) % S2.NB], bf - Math.floor(bf)); q[0] += (S2.cs[0] + dx * rt - q[0]) * w; q[2] += (S2.cs[1] + dz * rt - q[2]) * w; } }
         P[i3] = q[0]; P[i3 + 1] = q[1]; P[i3 + 2] = q[2];
       }
     } else for (let i = 0; i < m.nVtx; i++) {
