@@ -352,6 +352,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
   .f4{bottom:5%;right:5%;width:38vw}
   .hero-proof{flex-direction:column;gap:8px}
   .nav-toggle{display:block}
+  .site-header .wm-v{width:54.4px;height:28px}
   .nav{position:fixed;inset:67px 0 auto 0;flex-direction:column;align-items:flex-start;gap:6px;padding:16px var(--pad) 28px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
   .nav-open .nav{transform:none;opacity:1;visibility:visible}
   .nav{flex-direction:column;align-items:flex-start;margin-left:0}
