@@ -117,7 +117,7 @@
     // dither cells stay CELL px; colour pixels are four times as fine, so the reveal reads as photo showing through the dither
     // an animated tile plays a strip of frames inside the dither (t.fi = current frame) instead of its still
     function drawSrc(ctx, t, n) {
-      if (t.spOk && t.fi != null) { var F = t.spi.naturalHeight; ctx.drawImage(t.spi, t.fi * F, 0, F, F, 0, 0, n, n); return; }
+      if (t.spOk && t.fi != null) { var F = t.spi.naturalHeight, fr = Math.max(0, Math.min(t.fi, Math.floor(t.spi.naturalWidth / F) - 1)); ctx.drawImage(t.spi, fr * F, 0, F, F, 0, 0, n, n); return; }  // clamp: a strip with fewer frames than asked for must never be sampled off its edge (that drew transparent black)
       var iw = t.im.naturalWidth, ih = t.im.naturalHeight, m = Math.min(iw, ih);
       ctx.drawImage(t.im, (iw - m) / 2, (ih - m) / 2, m, m, 0, 0, n, n);
     }
