@@ -998,12 +998,12 @@ function formTexture(kind, S = 2048, page = 1, asp = 1) {
   for (let n = 0; n < 5000 * asp; n++) { g.fillStyle = `rgba(${r() < 0.5 ? '120,110,90' : '255,255,255'},${0.03 + r() * 0.05})`; g.fillRect(r() * S, r() * c.height, 1 + r() * 1.6 * k, 1 + r() * 1.6 * k); }
   const ink = '#1f2124', mid = '#5f6368', rule = '#34363a', tint = '#e2e4df', red = '#d52b1e', sans = '"Helvetica Neue",Arial,sans-serif';
   g.save(); g.scale(k, k);
-  const flag = (x, y, h) => {
-    const w = h * 2; g.fillStyle = red; g.fillRect(x, y, w / 4, h); g.fillRect(x + w * 0.75, y, w / 4, h);
+  const flag = (x, y, h, col = red) => {
+    const w = h * 2; g.fillStyle = col; g.fillRect(x, y, w / 4, h); g.fillRect(x + w * 0.75, y, w / 4, h);
     g.fillStyle = '#fff'; g.fillRect(x + w / 4, y, w / 2, h);
     const cx = x + w / 2, cy = y + h * 0.52, s = h / 2.1;
     const L = [[0, -1], [0.14, -0.72], [0.3, -0.8], [0.25, -0.42], [0.58, -0.62], [0.5, -0.44], [0.86, -0.4], [0.74, -0.26], [0.84, -0.06], [0.46, 0.1], [0.52, 0.3], [0.06, 0.24], [0.06, 0.62], [-0.06, 0.62], [-0.06, 0.24], [-0.52, 0.3], [-0.46, 0.1], [-0.84, -0.06], [-0.74, -0.26], [-0.86, -0.4], [-0.5, -0.44], [-0.58, -0.62], [-0.25, -0.42], [-0.3, -0.8], [-0.14, -0.72]];
-    g.fillStyle = red; g.beginPath(); L.forEach(([a, b], i) => (i ? g.lineTo : g.moveTo).call(g, cx + a * s, cy + b * s)); g.closePath(); g.fill();
+    g.fillStyle = col; g.beginPath(); L.forEach(([a, b], i) => (i ? g.lineTo : g.moveTo).call(g, cx + a * s, cy + b * s)); g.closePath(); g.fill();
   };
   if (kind === 'T2') { // page 1 of the real T2 return, drawn on a 774 x 1000 grid
     g.scale(1024 / 774, 1024 / 774);
@@ -1014,7 +1014,7 @@ function formTexture(kind, S = 2048, page = 1, asp = 1) {
     const code = (c, x, y) => { g.fillStyle = ink; g.fillRect(x, y, 22, 13); g.fillStyle = '#fff'; g.font = `700 9px ${sans}`; g.textAlign = 'center'; g.fillText(c, x + 11, y + 10); g.textAlign = 'left'; };
     const yn = (x, y) => { tx('Yes', x, y, 8); rc(x + 25, y - 10, 13, 13); tx('No', x + 62, y, 8); rc(x + 80, y - 10, 13, 13); };
     const dots = (x, y, w) => { g.fillStyle = '#555'; for (let d = x; d < x + w; d += 4.6) g.fillRect(d, y - 1.5, 1.2, 1.2); };
-    flag(28, 22, 16); tx('Canada Revenue', 66, 31, 7.6, 600); tx('Agency', 66, 41, 7.6, 600); tx('Agence du revenu', 148, 31, 7.6); tx('du Canada', 148, 41, 7.6);
+    flag(28, 22, 16, ink); tx('Canada Revenue', 66, 31, 7.6, 600); tx('Agency', 66, 41, 7.6, 600); tx('Agence du revenu', 148, 31, 7.6); tx('du Canada', 148, 41, 7.6);
     g.fillStyle = ink; g.fillRect(734, 6, 34, 15); g.fillStyle = '#fff'; g.font = `700 11px ${sans}`; g.textAlign = 'center'; g.fillText('200', 751, 18); g.textAlign = 'left';
     tx('Code 2201', 765, 40, 9.5, 400, 'right'); tx('Protected B', 765, 53, 9.5, 700, 'right'); tx('when completed', 765, 65, 8, 400, 'right');
     tx('T2 Corporation Income Tax Return', 385, 62, 15.5, 700, 'center'); tx('(2022 and later tax years)', 385, 79, 15.5, 700, 'center');
