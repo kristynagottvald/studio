@@ -861,6 +861,7 @@ MODELS.sheet = () => [{ fixed: true, nu: 80, nv: 104, d0: 0, d1: 0, f: (u, v) =>
 /* the flattened creature is a folded packet of the form; it opens flap by flap.
    Folding order (unfolding runs it backwards): top band, bottom band, then both side bands together.
    Each flap turns over its crease line on top of the stack. f: 1 = packet, 0 = flat. */
+const XFW = 0.025; // half-width of the cross-fade window in k: both packets are fully closed, and identical in size, throughout it
 const PK_X = 0.45, PK_Z = 0.5, PKS = 0.62; // PKS: the creature's closed packet is this fraction of the form's, which the form's packet grows from while it opens
 function foldsFor(W, H, ox = 0, oz = 0, c = 0.3) {
   const px = W * PK_X, pz = H * PK_Z;
@@ -1249,7 +1250,7 @@ function unfoldOf(m) {
   const base = foldsFor(pkx / PK_X, pkz / PK_Z, ox, oz, 0), ex = (ax, pk, h) => { const o2 = []; for (let c = pk * (1 + 2 * Math.ceil(Math.max(0, h - pk) / (2 * pk) - 1)); c > pk * 1.5; c -= 2 * pk) for (const sg of [-1, 1]) o2.push({ p: ax ? [ox, oz + sg * c] : [ox + sg * c, oz], n: ax ? [0, sg] : [sg, 0] }); return o2; };
   const ez = ex(1, pkz, hz), exx = ex(0, pkx, hx);
   const fc = [...(ez.length ? [ez] : []), ...(exx.length ? [exx] : []), [base[0][0], base[1][0]], base[2], base[3], base[4]];
-  return (m.uf = { cx, cz, rect, fc });
+  return (m.uf = { cx, cz, rect, fc, ox, oz, rx: SHEET_W / 2 * PK_X * PKS / pkx, rz: SHEET / 2 * PK_Z * PKS / pkz });
 }
 function Scene(canvas, opt = {}) {
   this.c = canvas; this.g = canvas.getContext('2d');
@@ -1281,7 +1282,7 @@ Scene.prototype.drawOnce = function (k, frame = 0) {
   // one unbroken fold sequence: legs and wings tip over (0-0.30), the flat creature folds itself up flap by flap (0.12-0.40),
   // and those same flaps open straight into the form (from 0.40), so something is always folding and nothing shrinks or pauses
   const KS = 0.4, useSheet = o.origami && (o.forceSheet != null ? o.forceSheet : k > KS), kA = o.origami ? clamp(k / 0.3) : 0, swB = sw * (1 - kA);
-  const fc = clamp((k - 0.12) / 0.28), ffAt = 1 - clamp((k - 0.4) / 0.6), gS = mix(PKS, 1, sstep(1, 0.7, ffAt));
+  const fc = clamp((k - 0.12) / (0.4 - XFW - 0.12)), ffAt = 1 - clamp((k - 0.4 - XFW) / (0.6 - XFW)), gS = mix(PKS, 1, sstep(1, 0.7, ffAt));
   let LY = this.layers;
   const sgm = this.sg || (this.sg = new Geo(mesh('sheet')));
   for (const ly of LY) ly.act = useSheet ? sgm : ly.gc;
@@ -1303,6 +1304,7 @@ Scene.prototype.drawOnce = function (k, frame = 0) {
         let px = U.cx + x * sc3, py = fy - h + h * Math.cos(ph), pz = U.cz + z * sc3;
         if (r <= 1e-6) { const a = i * 2.39996; px = U.cx + Math.cos(a) * 0.6 * h * Math.sin(ph); pz = U.cz + Math.sin(a) * 0.6 * h * Math.sin(ph); }
         sheetFoldPoint(px, pz, fc, q, U.fc, py);
+        { const fs = sstep(0.6, 1, fc); q[0] = U.ox + (q[0] - U.ox) * (1 + (U.rx - 1) * fs); q[2] = U.oz + (q[2] - U.oz) * (1 + (U.rz - 1) * fs); } // the closed creature packet grows to exactly the form's packet footprint
         P[i3] = q[0]; P[i3 + 1] = q[1]; P[i3 + 2] = q[2];
       }
     } else for (let i = 0; i < m.nVtx; i++) {
@@ -1405,7 +1407,7 @@ Scene.prototype.drawOnce = function (k, frame = 0) {
 };
 // the creature's packet and the form's packet swap at k = 0.4; across a short window both are drawn and cross-faded so the swap never shows
 Scene.prototype.draw = function (k, frame = 0) {
-  const o = this.o, XW = 0.055, a = o.origami ? (k - (0.4 - XW)) / (2 * XW) : -1;
+  const o = this.o, XW = XFW, a = o.origami ? (k - (0.4 - XW)) / (2 * XW) : -1;
   if (a <= 0 || a >= 1) { o.forceSheet = null; return this.drawOnce(k, frame); }
   const t = a * a * (3 - 2 * a), g = this.g, sm = (x, y, v) => { const q = Math.max(0, Math.min(1, (v - x) / (y - x))); return q * q * (3 - 2 * q); };
   // the two packets carry different prints, so each is washed out to plain paper before they blend: at the midpoint both are identical blank paper
