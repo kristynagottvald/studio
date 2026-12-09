@@ -1404,7 +1404,7 @@ Scene.prototype.drawOnce = function (k, frame = 0) {
 };
 // the creature's packet and the form's packet swap at k = 0.4; across a short window both are drawn and cross-faded so the swap never shows
 Scene.prototype.draw = function (k, frame = 0) {
-  const o = this.o, XW = 0.09, a = o.origami ? (k - (0.4 - XW)) / (2 * XW) : -1;
+  const o = this.o, XW = 0.055, a = o.origami ? (k - (0.4 - XW)) / (2 * XW) : -1;
   if (a <= 0 || a >= 1) { o.forceSheet = null; return this.drawOnce(k, frame); }
   const t = a * a * (3 - 2 * a), g = this.g;
   o.forceSheet = false; this.drawOnce(k, frame);
@@ -1432,7 +1432,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SEQ = [
   { c: 'spider', z: 1.15, yaw: -0.8, f: 'T2', name: 'The T2 spider', form: 'T2 Corporation Income Tax Return' },
 ];
-const HOLD = 1.5, DUR = 6.4, FLAT = 1.4, REFOLD = 6.4, SEG = HOLD + DUR + FLAT + REFOLD, TOTAL = SEG * SEQ.length;
+const HOLD = 1.5, DUR = 5.4, FLAT = 1.4, REFOLD = 5.4, SEG = HOLD + DUR + FLAT + REFOLD, TOTAL = SEG * SEQ.length;
 const stage = document.getElementById('stage');
 const mobile = () => innerWidth <= 820;
 const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.53, fov: 1.25, flatDist: 1.45, centerX: 0.5, centerY: 0.55 } : { centerX: innerWidth < 1400 ? 0.74 : 0.72, centerY: 0.55, cx: innerWidth < 1400 ? 0.755 : 0.74, cy: 0.53, fov: innerWidth < 1400 ? 1.2 : 1.24, zoom: 1, flatDist: 1.62 };
