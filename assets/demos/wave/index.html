@@ -379,7 +379,7 @@ html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-p
 
 <section class="hero" id="hero" aria-label="File without fear">
   <div class="floor"></div>
-  <canvas class="stage" id="stage" aria-label="Stop motion: a scorpion folded from a CRA tax form unfolds into a flat sheet of paper"></canvas>
+  <canvas class="stage" id="stage" aria-label="Stop motion: a spider folded from a CRA tax form unfolds into a flat sheet of paper and refolds"></canvas>
   <div class="wrap">
     <h1 class="serif"><span>File your taxes</span><span>without <em>fear</em></span></h1>
     <p class="lede">Tax time panic setting in? Wave’s small business software keeps you organized and ready for anything tax season throws at you.</p>
@@ -802,7 +802,6 @@ MODELS.spider = () => {
     const p0 = at(0, 0), p1 = at(0.26, 0.32), p2 = at(0.4, 0.3), p3 = at(0.66, -0.12), p4 = at(0.8 + n * 0.02, -0.47);
     P.push(frustum(p0, p1, [0.085, 0.075], [0.07, 0.062], { sides: 4, up: [0, 1, 0], d0: 0.2, d1: 0.3 }), frustum(p1, p2, [0.075, 0.068], [0.065, 0.06], { sides: 4, d0: 0.3, d1: 0.4 }));
     P.push(frustum(p2, p3, [0.062, 0.056], [0.045, 0.04], { sides: 4, d0: 0.4, d1: 0.65 }), frustum(p3, p4, [0.042, 0.038], [0.008, 0.008], { sides: 4, d0: 0.65, d1: 0.9 }));
-    for (const j of [p1, p2, p3]) P.push(domeP(j, [0.06, 0.055, 0.06], { lats: 3, longs: 5, d0: 0.3, d1: 0.4 }));
   });
   P.printScale = 0.62;
   return P;
@@ -1339,15 +1338,13 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- hero: each creature sways, unfolds, lies perfectly still while its print turns into the next CRA form, then refolds into the next creature ---------- */
 const SEQ = [
-  { c: 'scorpion', z: 0.9, f: 'PD7A', name: 'The payroll scorpion', form: 'PD7A Statement of Account for Current Source Deductions' },
   { c: 'spider', z: 0.9, yaw: -0.62, f: 'T5018', name: 'The T5018 spider', form: 'T5018 Summary of Contract Payments' },
-  { c: 'snake', z: 1.14, f: 'T2125', name: 'The T2125 cobra', form: 'Statement of Business or Professional Activities' },
 ];
 const HOLD = 1.5, DUR = 4.4, FLAT = 1.4, REFOLD = 4.4, SEG = HOLD + DUR + FLAT + REFOLD, TOTAL = SEG * SEQ.length;
 const stage = document.getElementById('stage');
 const mobile = () => innerWidth <= 820;
 const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.6, fov: 1.25, flatDist: 1.6, centerX: 0.5, centerY: 0.62 } : { centerX: innerWidth < 1400 ? 0.74 : 0.72, centerY: 0.55, cx: innerWidth < 1400 ? 0.755 : 0.74, cy: 0.53, fov: innerWidth < 1400 ? 1.2 : 1.24, zoom: 1, flatDist: 1.86 };
-const scene = new Origami.Scene(stage, Object.assign({ creature: 'scorpion', form: 'PD7A', shadow: 'rgba(0,14,104,.55)', bounce: [0.66, 0.76, 1], yaw: -0.42, flatYaw: 0.5, flatPitch: 0.8, origami: true }, heroOpt()));
+const scene = new Origami.Scene(stage, Object.assign({ creature: 'spider', form: 'T5018', shadow: 'rgba(0,14,104,.55)', bounce: [0.66, 0.76, 1], yaw: -0.42, flatYaw: 0.5, flatPitch: 0.8, origami: true }, heroOpt()));
 let cur = -1, T = 0, playing = false, lastF = -1, prev = 0, loop = true, speed = 1;
 function show(t) {
   t = ((t % TOTAL) + TOTAL) % TOTAL;
@@ -1355,7 +1352,7 @@ function show(t) {
   const T1 = HOLD, T2 = T1 + DUR, T3 = T2 + FLAT;
   const refold = lt >= T3, key = refold ? n + 100 : i;
   // on the refold the sheet keeps its current form until it is folded up, then the next form takes over
-  if (key !== cur) { cur = key; const c = refold ? SEQ[n] : SEQ[i]; scene.set(c.c, refold ? SEQ[i].f : c.f); scene.o.zoom = c.z || 1; scene.o.yaw = c.yaw || -0.42; scene.next(refold ? SEQ[n].f : null); stage.setAttribute('aria-label', `Paper animation: ${c.name}, folded from a CRA ${c.form}, unfolds into a flat sheet and refolds into the next creature`); }
+  if (key !== cur) { cur = key; const c = refold ? SEQ[n] : SEQ[i]; scene.set(c.c, refold ? SEQ[i].f : c.f); scene.o.zoom = c.z || 1; scene.o.yaw = c.yaw || -0.42; scene.next(refold ? SEQ[n].f : null); stage.setAttribute('aria-label', `Paper animation: ${c.name}, folded from a CRA ${c.form}, unfolds into a flat sheet and refolds into the spider`); }
   const k = lt < T1 ? 0 : lt < T2 ? (lt - T1) / DUR : lt < T3 ? 1 : 1 - (lt - T3) / REFOLD;
   scene.o.texMix = refold && k <= 0.4 ? 1 : 0; // the form changes only inside the closed packet, never as a fade on the flat sheet
   const fr = Math.floor(t * 30);
