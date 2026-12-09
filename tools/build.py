@@ -351,7 +351,7 @@ def page_home():
             "thread-conference-landing": ("assets/demos/thread-conference-landing/index.html", 1440, 900, 50, 20),
             "thread-live-session": ("assets/demos/thread-live-session/index.html", 1440, 900, 50, 40),
             "postmark-awards": ("assets/embeds/postmark-medal.html", 1280, 720, 40, 50)}
-    pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"]), **({"sp": "sq-thread-landing-dither", "fs": 4} if k["slug"] == "thread-conference-landing" else {}),
+    pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"]), **({"sp": "sq-thread-landing-dither", "fs": 0} if k["slug"] == "thread-conference-landing" else {}),
                              **({"f": LIVE[k["slug"]][0], "w": LIVE[k["slug"]][1], "h": LIVE[k["slug"]][2], "x": LIVE[k["slug"]][3], "y": LIVE[k["slug"]][4]} if LIVE_ON and k["slug"] in LIVE else {})) for k in WORK if k["slug"] not in ("thread-live-session", "reprise")], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"></div>
