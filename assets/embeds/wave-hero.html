@@ -799,7 +799,6 @@ MODELS.spider = () => {
     const p0 = at(0, 0), p1 = at(0.26, 0.32), p2 = at(0.4, 0.3), p3 = at(0.66, -0.12), p4 = at(0.8 + n * 0.02, -0.47);
     P.push(frustum(p0, p1, [0.085, 0.075], [0.07, 0.062], { sides: 4, up: [0, 1, 0], d0: 0.2, d1: 0.3 }), frustum(p1, p2, [0.075, 0.068], [0.065, 0.06], { sides: 4, d0: 0.3, d1: 0.4 }));
     P.push(frustum(p2, p3, [0.062, 0.056], [0.045, 0.04], { sides: 4, d0: 0.4, d1: 0.65 }), frustum(p3, p4, [0.042, 0.038], [0.008, 0.008], { sides: 4, d0: 0.65, d1: 0.9 }));
-    for (const j of [p1, p2, p3]) P.push(domeP(j, [0.06, 0.055, 0.06], { lats: 3, longs: 5, d0: 0.3, d1: 0.4 }));
   });
   P.printScale = 0.62;
   return P;
