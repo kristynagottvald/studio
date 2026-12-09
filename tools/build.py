@@ -304,6 +304,9 @@ def story_art(w, p):
         return f'<iframe class="story-bk" data-w="1440" data-h="714" src="{p}assets/demos/brickanta-visuals/index.html#clip&bg=black" title="Brickanta brand system visuals" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
     if w["slug"] == "klir":
         return KLIR_UI
+    if w["slug"] == "wave":
+        # phones get a pre-rendered loop; the live WebGL embed only loads on larger screens (see main.js)
+        return f'<iframe class="story-embed" data-src="{p}assets/embeds/wave-hero.html" data-loop="{p}assets/img/work/wave-card-loop.webp" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
     return f'<iframe class="story-embed" src="{p}assets/embeds/{EMBEDS[w["slug"]]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
 
 
