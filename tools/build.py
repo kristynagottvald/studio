@@ -9,7 +9,7 @@ import os, html, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "Vald Studio"
 TAGLINE = "An independent creative studio that gives shape to brands."
-CTA_HEAD = "Design for what’s next"
+CTA_HEAD = "Design for what’s next."
 e = html.escape
 
 ARROW = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -21,81 +21,83 @@ WORK = [
     dict(
         slug="wave", name="Wave", kind="Tax software", color="#1f4bff", fg="#fff",
         title="File your taxes without fear.",
-        blurb="An origami spider, folded from tax paperwork, for Wave’s tax-season landing page.",
-        img="wave", services="Web design, 3D, creative coding", format="Landing page",
+        blurb="Wave found peace in tax season through an origami-inspired campaign.",
+        img="wave", services="Creative strategy, campaign concept, copywriting, art direction, web design, 3D, creative coding, ad creative", format="Landing page",
+        ads=[("ad-wave-linkedin", "LinkedIn · 1200×628", "sq"), ("ad-wave-linkedin-2", "LinkedIn · 1200×628", "sq"), ("ad-wave-linkedin-3", "LinkedIn · 1200×628", "sq"), ("ad-wave-feed-1", "Feed · 1080×1080", "sq"), ("ad-wave-feed-2", "Feed · 1080×1080", "sq"), ("ad-wave-feed-3", "Feed · 1080×1080", "sq")],
         live="https://kristynagottvald.github.io/sandbox/wave-tax-landing-origami/",
         brand="Wave makes small business software that keeps money organized: accounting, receipt scanning and tax-ready reports for entrepreneurs who would rather be running their business than their spreadsheets.",
-        challenge="Tax time sets off panic for small business owners. Wave needed a tax-season page that turned that dread into confidence, and moved visitors to start with Wave or download the tax checklist.",
-        solution="“File your taxes without fear” leads a vivid blue page where a 3D origami spider, folded from tax paperwork, turns the thing people dread into something crafted and approachable. A serif headline with an italic, lilac “fear” keeps the tone human, and a clear roadmap (get your books together, keep more of your money, avoid costly mistakes) turns a checklist into a plan.",
-        points=["Hero concept: a paper spider made of real-looking tax forms", "Serif and italic headline pairing to soften a stressful topic", "Feature storytelling built around receipts, reports and bank sync"],
+        challenge="Tax season sets off panic for small business owners, and most of what they see meets it with the same dry checklist tone. Wave needed to own the shift from dread to confidence, and move visitors to start with Wave or download the tax checklist.",
+        solution="We built the campaign on one idea: tax season does not have to be scary. “File your taxes without fear” sets the promise, and an origami-inspired concept that turns tax paperwork into something crafted makes the topic approachable and memorable. A clear roadmap (get your books together, keep more of your money, avoid costly mistakes) turns a checklist into a plan and gives every visitor an easy next step.",
+        points=["Reframed tax season from a moment of dread into a moment of confidence for small business owners", "One bold idea folded tax paperwork into something crafted and made a dry topic memorable", "Turned a checklist into a plan that moved visitors from anxious to ready to start with Wave"],
     ),
     dict(
         slug="klir", name="Klir", kind="Water compliance", color="#3b32c9", fg="#fff",
-        title="One operational hub. Built for water.",
-        blurb="A side-reveal landing page that shows the product doing its job.",
-        img="klir", services="Web design, product storytelling, creative coding", format="Landing page",
+        title="One operational hub for water",
+        blurb="Klir needed a sleek, modern identity and web presence. We built both around one clear product story.",
+        img="klir", services="Brand strategy, messaging, copywriting, brand identity, web design, product storytelling, creative coding", format="Landing page",
         live="https://kristynagottvald.github.io/sandbox/klir-landing-page-side-reveal/",
         brand="Klir is a compliance and operations platform for water. It digitally transforms compliance programs and operational data, giving municipal drinking water and wastewater teams proactive insight into water quality and system performance.",
-        challenge="Water compliance is high stakes and unglamorous: permits, limits, reports and field data spread across teams. The landing page had to make Klir feel calm, credible and clearly built for water, and show the product at work instead of describing it.",
-        solution="A side-reveal layout lets the hero and a live product dashboard share the screen. The headline, “One Operational Hub. All Teams. Built for Water.”, sets the promise, while a wastewater dashboard shows permit compliance, alerts and tasks in context, with ammonia trending toward its limit so visitors see the early warning Klir exists to give.",
-        points=["Product UI as the hero, not a screenshot afterthought", "Role-based storytelling for the teams that run compliance", "A calm indigo palette that reads as trustworthy, not clinical"],
+        challenge="Water compliance is high stakes and unglamorous, with permits, limits, reports and field data spread across teams. Klir needed to feel calm, credible and clearly built for water, and to prove the product rather than describe it.",
+        solution="We positioned Klir as one operational hub for every team that touches compliance, and built the story around the promise: “One Operational Hub. All Teams. Built for Water.” Instead of listing features, the page shows the product at work, including the early warning Klir exists to give, so a skeptical buyer sees the value before they read a word of jargon. Identity and web presence share one clear product story.",
+        points=["Positioned Klir as the calm operating hub for water rather than another compliance tool", "Led with the product, so a skeptical buyer sees the early warning at work and gets the value without jargon", "One story for every team that touches compliance", "A tone that earns trust in a high-stakes category"],
     ),
     dict(
         slug="brickanta-enterprise", name="Brickanta", kind="Construction tech", color="#1d1c4d", fg="#fff",
-        title="One project record. Every team.",
-        blurb="An enterprise page that makes lost project knowledge impossible to ignore.",
-        img="brickanta", services="Brand expression, web design, illustration, creative coding", format="Enterprise landing page",
+        title="Brickanta Enterprise",
+        blurb="Brickanta was moving into enterprise. We gave its identity the weight to match.",
+        img="brickanta", services="Brand strategy, messaging and positioning, copywriting, brand identity, logo design, visual identity, product UI design, web design, illustration, creative coding", format="Enterprise landing page",
         live="https://kristynagottvald.github.io/sandbox/brickanta-enterprise/",
         brand="Brickanta is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
-        challenge="On large projects, what was agreed lives in inboxes and in people’s heads, and it leaves when they do. Brickanta’s enterprise page had to make that invisible cost tangible, and make a new kind of tool feel safe to adopt.",
-        solution="The page opens on the promise, “One project record. Every team. Full control.”, then proves it with a real question and a cited answer. An industrial identity of angular type, coral against deep navy and cut-out construction illustration gives the product a physical, dependable presence, and problem and solution pairs speak to the frustrations project teams live with daily.",
-        points=["A question and a cited answer as the proof moment", "Angular type and coral-on-navy illustration with real weight", "Problem and solution pairs written in the voice of project teams"],
+        challenge="Brickanta needed to scale its identity to an enterprise look. We came in and did a full rebrand: a new logo, a new visual identity, and a cohesive look that shows how the product appears alongside the visual style, so product and brand read as one.",
+        solution="We replaced startup-style language with direct, confident messaging built around one promise: “One project record. Every team. Full control.” The rebrand gave Brickanta a new logo, an identity with the weight of an enterprise partner, and a product that looks and feels like part of the same company. Every message speaks to the frustrations project teams live with daily, and the promise is proved with a real question and a cited answer.",
+        points=["Repositioned Brickanta from startup to enterprise with a full rebrand of logo, identity and voice", "Evolved the product to match the brand so the UI and identity look like one company", "Sharpened the message into one direct promise: “One project record. Every team. Full control.”", "Built a system that sales and marketing can reuse to keep the enterprise story consistent"],
     ),
     dict(
         slug="thread-conference-landing", name="Thread", kind="SMS marketing conference", color="#ffee6e", fg="#15120a",
-        title="Let’s talk. It’s Thread.",
+        title="The SMS conference.",
         blurb="A calligraphic, grid-bound conference site for Attentive’s Thread, built to register.",
-        img="thread-landing", services="Web design, art direction, creative coding", format="Conference landing page",
+        img="thread-landing", services="Creative strategy, copywriting, art direction, web design, creative coding", format="Conference landing page",
         live="https://kristynagottvald.github.io/sandbox/thread-conference-landing/",
         brand="Thread is the SMS marketing conference from Attentive, the text-message marketing platform. Three days of talks, workshops and good company in New York, with every keynote streamed live to anyone online.",
         challenge="Thread needed a landing page that could sell three days of talks in New York, give everyone online the same front-row seat through livestreamed keynotes, and make registering effortless.",
-        solution="A bright, editorial page built around a calligraphic T on a hairline grid. A live countdown creates urgency, a black headline panel puts the dates and the register button in one glance, and four tracks (Growth, Lifecycle, Messaging and Compliance) help visitors find the talks made for them. Community and online access keep the page open to everyone, not just the people in the room.",
-        points=["Calligraphy and hairline grid as an ownable conference identity", "Countdown, dates and register button above the fold", "Tracks that let each audience find its own way in"],
+        solution="We gave the conference an identity of its own, rooted in craft, and designed the page to convert. A live countdown creates urgency, the dates and registration sit in one place, and four tracks (Growth, Lifecycle, Messaging and Compliance) let each audience find the talks made for them. Community and online access keep the experience open to everyone, not just the people in the room.",
+        points=["Built an ownable conference identity from one idea (craft) in a category where everything looks the same", "Designed the page to convert, with the dates, urgency and registration in a single glance", "Organised the program around who is attending so every audience finds its way in fast", "Treated the livestream audience as first-class guests and extended the reach beyond the room"],
     ),
     dict(
         slug="thread-live-session", name="Thread", kind="Live broadcast", color="#ffee6e", fg="#15120a",
-        title="Stream starts soon.",
+        title="Live sessions.",
         blurb="Broadcast screens for Thread’s LinkedIn Live sessions, editable in the browser.",
-        img="thread-live", services="Motion design, art direction, creative coding", format="Live screens, 1920 × 1080",
+        img="thread-live", services="Creative strategy, copywriting, art direction, motion design, broadcast graphics, creative coding", format="Live screens, 1920 × 1080",
+        ads_label="Live screens",
+        ads=[("ad-thread-live-intro", "Intro · 1920×1080", "half"), ("ad-thread-live-session", "Session title · 1920×1080", "half"), ("ad-thread-live-live", "Live with audience question · 1920×1080", "half"), ("ad-thread-live-statement", "Statement · 1920×1080", "half")],
         live="https://kristynagottvald.github.io/sandbox/thread-live-session/",
         brand="Thread is the SMS marketing conference from Attentive, the text-message marketing platform. Its keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand.",
-        challenge="Thread’s live sessions needed starting-soon, intro, audience-question and session-title screens as considered as the conference itself, ones a production team could edit minutes before going live.",
-        solution="We built a live-session screen generator that runs in the browser. A hairline grid, calligraphic loops and side tickers carry the identity onto every screen, while editable fields for hosts, speakers, questions and statements let a team set up a session in seconds. A run-of-show mode plays every screen in turn, and each one exports as a PNG or a 12 second WebM loop.",
-        points=["Five screen types, one consistent system", "Run-of-show mode for the whole session", "PNG and WebM loop export, ready for the stream"],
+        challenge="Thread’s live sessions needed starting-soon, intro, audience-question and session-title moments as considered as the conference itself, ones a production team could change minutes before going live.",
+        solution="Rather than design a set of one-off screens, we built a live-session generator that runs in the browser, so the Thread identity carries into every broadcast without a designer in the loop. Producers set up a session in seconds, a run-of-show mode plays the full session in order, and every screen is ready for the stream.",
+        points=["Carried the conference identity into the live broadcast so every frame feels like Thread", "Built a tool instead of a template so production teams run sessions without a designer", "A repeatable system that keeps every session on brand under live pressure", "Made the brand portable, with every screen ready for stream, social and replay"],
     ),
     dict(
         slug="reprise", name="Reprise", kind="Demo platform", color="#0f0f42", fg="#fff",
         title="A static rebrand, set in motion.",
         blurb="Turning an agency-led rebrand into a system that works across every channel.",
-        img="reprise", services="Art direction, social, presentation, motion, web", format="Brand system",
+        img="reprise", services="Brand strategy, messaging, copywriting, art direction, presentation design, social creative, motion, web design", format="Brand system",
         live="https://kristynagottvald.github.io/#build-better-demos-with-ai",
         brand="Reprise is a product demo platform that helps teams build and share interactive demos, and a brand that needed to show its product and its identity working as one.",
-        challenge="Reprise’s agency-led rebrand was already done when we came in. It lived on static slides: brand foundations in theory, with no motion, and no clear answer for how the product and the brand could coexist.",
-        solution="We took those foundations as the starting point and led art direction across social, presentation, motion and web, so the rebrand moved from theory on slides to direction that works in real, multichannel applications. Four brand pillars, Solve, Align, Scale and Evolve, each pair with a pattern: concentric lines, a modular grid, sweeping arcs and layered stripes. The patterns carry from campaigns and presentations through to product UI.",
-        points=["Four pillars, each with its own pattern language", "One system across social, decks, motion and web", "Product UI and brand designed to coexist"],
-        gallery=["reprise-04", "reprise-05", "reprise-06", "reprise-07", "reprise-08", "reprise-11"],
+        challenge="Reprise’s agency-led rebrand was already done when we came in. It lived on static slides: brand foundations in theory, with no clear answer for how the brand and the product could coexist.",
+        solution="We took those foundations as the starting point and led creative direction across social, presentations, motion and web, turning the rebrand from theory into a working brand. Four pillars, Solve, Align, Scale and Evolve, gave every team a shared story to build from, and the same thinking carried from campaigns and decks through to the product itself.",
+        points=["Turned an agency-led rebrand that lived on slides into a brand that works across channels", "Four pillars give every team a shared story to build from", "Aligned product and brand so the product itself becomes proof of the brand", "A system built to travel so quality holds as the brand scales"],
         live_label="See the full case study",
     ),
     dict(
         slug="postmark-awards", name="Postmark Awards", kind="Awards identity for Lob", color="#0b0b0b", fg="#fff",
         title="Mail that sticks.",
         blurb="A complete identity for the Postmark Awards, stamped everywhere.",
-        img="postmark", embed="assets/embeds/postmark-medal.html", services="Art direction, motion design, brand identity, mascot illustration, web design, 3D design, social creative, creative coding", format="Brand identity",
+        img="postmark", embed="assets/embeds/postmark-medal.html", services="Creative strategy, naming and copywriting, art direction, brand identity, mascot illustration, motion design, web design, 3D design, social creative, creative coding", format="Brand identity",
         live="https://kristynagottvald.github.io/sandbox/postmark-awards-case-study/",
         brand="The Postmark Awards, presented by Lob, celebrate the campaigns, creators and teams making direct mail sharp enough to stick, and worth keeping.",
         challenge="Lob’s awards needed an identity with the same punch as the work it honors: bold enough to stand out in a feed, flexible enough to travel from a landing page to a glass award, and ready on day one across web, social and video.",
-        solution="The identity starts with the thing that proves mail was sent: a thick, perforated postage stamp. It is the O in the logotype, the zero in 2026 and the flag on every quill of a flat black porcupine mascot, built once in code so it can lift, stamp down and morph between formats. Winners get an unboxing film that aligns the team and the vendor on the glass award, and category titles ripple outward in their own brand colour pairs.",
-        points=["One stamp shape, built once in code, used everywhere", "Mascot, logotype, landing page, ebook lander and social", "Unboxing film that briefs the team and the vendor"],
+        solution="We anchored the identity in the one thing that proves mail was sent: the postage stamp. A single ownable symbol and a mascot with real personality give a B2B awards program something people want to talk about, and the system was planned for every touchpoint from day one, from the landing page and ebook to social, video and the physical award. Winners get a moment of their own, an unboxing film that aligns the team and the vendor on the glass award.",
+        points=["One simple idea, the postage stamp, gave an awards program a symbol unmistakably about mail", "A mascot and a voice that gave a B2B awards program personality and buzz", "Planned the identity for every touchpoint from day one, web to social to the physical award", "Made winners part of the campaign with an unboxing moment designed to be shared"],
     ),
 ]
 BY = {w["slug"]: w for w in WORK}
@@ -107,13 +109,23 @@ SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study sl
     ("brickanta", 28, "brickanta-enterprise", "Brickanta"),
     ("klir", 30, "klir", "Klir"),
     ("reprise", 34, "reprise", "Reprise"),
-    ("postmark", 46, "postmark-awards", "Postmark Awards"),
+    ("postmark", 36, "postmark-awards", "Postmark Awards"),
+    ("tims", 24, None, "Tim Hortons"),
+    ("shopify", 30, None, "Shopify"),
+    ("clearco", 21, None, "Clearco"),
 ]
 
 
 def logo_links(prefix, case_prefix):
+    one = _logo_set(prefix, case_prefix)
+    two = one.replace('<a class="wm" ', '<a class="wm" tabindex="-1" aria-hidden="true" ').replace('<span class="wm" role="img"', '<span class="wm" aria-hidden="true"')
+    return f'<div class="wm-track">{one}{two}</div>'
+
+
+def _logo_set(prefix, case_prefix):
     return "".join(
-        f'<a class="wm" href="{case_prefix}{slug}/" aria-label="{label}"><img src="{prefix}assets/img/logos/{f}.png" alt="" style="height:{h}px" loading="lazy"></a>'
+        (f'<a class="wm" href="{case_prefix}{slug}/" aria-label="{label}">' if slug else f'<span class="wm" role="img" aria-label="{label}">')
+        + f'<img src="{prefix}assets/img/logos/{f}.png" alt="" style="height:{h}px" loading="lazy">' + ("</a>" if slug else "</span>")
         for f, h, slug, label in SHOWCASE
     )
 
@@ -124,12 +136,12 @@ PILLARS = [
 ]
 
 CAPS = [  # (title, caption, image, link, object-position)
-    ("Branding", "See how Reprise built a pattern language that scales.", "cap-brand", "work/reprise/", "100% 0"),
-    ("Web Design", "See how Klir put its product front and center.", "klir", "work/klir/", "30% center"),
-    ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
-    ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "cap-social", "work/reprise/", "center"),
-    ("Product", "See how Reprise made software easy to grasp in a demo.", "cap-product", "work/reprise/", "center"),
-    ("Experiential Design", "See how Thread brought its brand into the room, live.", "thread-live", "work/thread-live-session/", "center"),
+    ("Branding", "See how we build brand identities that scale.", "cap-brand.svg", "work/reprise/", "100% 0"),
+    ("Web Design", "See how Klir put its product front and center.", "cap-klir.svg", "work/klir/", "30% center"),
+    ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-reprise.svg", "work/reprise/", "center"),
+    ("Campaigns", "See how Postmark Awards got a campaign identity of its own.", "cap-postmark.svg", "work/postmark-awards/", "center"),
+    ("Product", "See how we make product workflows easy to grasp.", "embed:lob-template", "work/reprise/", "center"),
+    ("Experiential Design", "See how Attentive’s Thread conference brought its brand into live streaming.", "cap-thread.svg", "work/thread-live-session/", "center"),
 ]
 
 # ---------------------------------------------------------------- templates
@@ -179,7 +191,7 @@ def header(depth, active=""):
     <div class="nav-links">
       {a('work/', 'Work', 'work')}
       {a('about/', 'About', 'about')}
-      <a href="{p}#formats">Capabilities</a>
+      <a href="{p}#formats">Services</a>
     </div>
     <div class="nav-actions">
       <a class="nav-btn nav-btn-light" href="{p}work/">See our work</a>
@@ -192,13 +204,13 @@ def header(depth, active=""):
 """
 
 
-def cta(depth, kicker="Ready when you are"):
+def cta(depth, kicker="Ready when you are", dot="."):
     p = pre(depth)
     return f"""<section class="cta">
   <canvas class="cta-dither" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow reveal">{kicker}</p>
-    <h2 class="cta-head reveal">{CTA_HEAD}</h2>
+    <h2 class="cta-head reveal" aria-label="{CTA_HEAD.rstrip(".") + dot}">Design for <span class="cta-word" data-words="what’s next|what matters|what’s ahead" aria-hidden="true">what’s next</span>{dot}</h2>
     <a class="btn btn-dark btn-lg reveal" href="{p}contact/">Let’s talk {ARROW}</a>
   </div>
 </section>
@@ -226,24 +238,90 @@ def stars():
     return f'<div class="stars" role="img" aria-label="Five stars">{STAR * 5}</div>'
 
 
+
+import random as _r
+def corner_cells(seed):
+    """8-13 randomised dither cells in the top-right corner of a card (6px grid, denser toward the corner)."""
+    r = _r.Random(seed); n = r.randint(8, 13)
+    grid = [(c, ro) for c in range(7) for ro in range(7)]
+    w = [max(0.05, 1.0 - ((6 - c) ** 2 + ro ** 2) ** 0.5 / 7.5) ** 2 for c, ro in grid]
+    picks = set()
+    while len(picks) < n:
+        picks.add(r.choices(grid, w)[0])
+    return '<span class="dc" aria-hidden="true">' + "".join(f'<i style="right:{c * 6}px;top:{ro * 6}px"></i>' for c, ro in sorted(picks)) + '</span>'
+
 def proof():
-    return f"""<div class="proof">{stars()}<p>Helped over 100+ businesses</p></div>"""
+    return f"""<div class="proof">{stars()}<p>We’ve helped over 100+ businesses</p></div>"""
+
+
+KLIR_UI = """<div class="kui" role="img" aria-label="Klir compliance dashboard">
+  <aside class="kui-side"><b class="kui-logo"><i></i>Klir</b>
+    <span class="on">Overview</span><span>Monitoring</span><span>Alerts<em>2</em></span><span>Tasks</span><span>DMR reports</span><span>Assets</span></aside>
+  <div class="kui-main">
+    <div class="kui-head"><h4>Halifax Water</h4><u>Wastewater</u><u class="o">Drinking water</u></div>
+    <div class="kui-stats">
+      <div><small>Permit compliance</small><strong class="mono">Compliant</strong><em class="g">All limits within range</em></div>
+      <div><small>Open alerts</small><strong class="mono kui-count"></strong><em class="a">1 warning, 1 advisory</em></div>
+      <div><small>Tasks due this week</small><strong class="mono">7</strong><em>5 on track</em></div>
+    </div>
+    <div class="kui-row">
+      <div class="kui-card kui-trend">
+        <div class="kui-tabs"><b>Trends</b><span>Effluent</span><span>Tasks</span></div>
+        <div class="kui-t"><div><small>Ammonia, Mill Cove WWTF</small><h5>Trending toward limit</h5></div><mark>Warning at 80%</mark></div>
+        <svg viewBox="0 0 104 20" aria-hidden="true">
+          <line x1="0" y1="2" x2="104" y2="2" class="lim"/><line x1="0" y1="5.5" x2="104" y2="5.5" class="wrn"/>
+          <path class="ln" pathLength="1" d="M0 18 C10 18 14 17.5 22 16.5 S38 15 50 13.5 S72 10 84 7.5 L98 6"/>
+          <circle class="dot" cx="98" cy="6" r="1.1"/>
+        </svg>
+        <div class="kui-foot"><div><small>Warning alert</small><span>Notify at 80% of limit</span><i class="kui-tg"></i></div><div><small>Notify</small><span>Operations team, on call</span></div></div>
+      </div>
+      <div class="kui-card kui-feed"><h5>Alerts and activity</h5>
+        <p style="--i:0"><b class="y"></b>Ammonia trending up<span>Mill Cove WWTF, limit in 6 days</span></p>
+        <p style="--i:1"><b class="b"></b>DMR report ready<span>November effluent data</span></p>
+        <p style="--i:2"><b class="p"></b>Sampling task due<span>Herring Cove WWTF</span></p>
+        <p style="--i:3"><b class="g"></b>Field data synced<span>14 bench sheets captured</span></p>
+      </div>
+    </div>
+  </div>
+</div>"""
+
+
+def cap_art(im, i):
+    if im.startswith("embed:"):
+        return f'<iframe class="cap-embed" src="assets/embeds/{im[6:]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
+    if im.startswith("dither-"):
+        return f'<img class="cap-dith" src="assets/img/work/{im}" alt="" loading="{"eager" if i == 0 else "lazy"}">'
+    if im.endswith(".svg"):
+        return f'<img class="cap-svg" src="assets/img/work/{im}" alt="">'
+    return f'<img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}">'
+
+
+EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
+
+
+def story_art(w, p):
+    if w["slug"] == "brickanta-enterprise":
+        return f'<iframe class="story-bk" data-w="1440" data-h="714" src="{p}assets/demos/brickanta-visuals/index.html#clip&bg=black" title="Brickanta brand system visuals" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
+    if w["slug"] == "klir":
+        return KLIR_UI
+    return f'<iframe class="story-embed" src="{p}assets/embeds/{EMBEDS[w["slug"]]}.html" title="" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
 
 
 def story_card(w, depth, big=False):
     p = pre(depth)
     href = f"{p}work/{w['slug']}/"
-    return f"""<a class="story story-{w['slug']} reveal" href="{href}" aria-label="{e(w['name'])} case study" style="--c:{w['color']};--fg:{w['fg']}">
-  <div class="story-media"><img src="{p}assets/img/work/story-{w['slug'].split('-')[0]}.webp" alt="" loading="lazy"></div>
-  <span class="story-go">{ARROW}</span>
+    return f"""<a class="story story-{w['slug']} reveal" href="{href}">
+  <div class="story-top"><h3>{e(w['title'])}</h3><p>{e(w['blurb'])}</p></div>
+  <div class="story-media">{story_art(w, p)}</div>
+  <div class="story-foot"><span class="story-brand">{e(w['name'])}</span><span class="story-go">{ARROW}</span></div>
 </a>"""
 
 
 def tile(w, depth):
     p = pre(depth)
     return f"""<a class="tile reveal" href="{p}work/{w['slug']}/" style="--c:{w['color']}">
-  <div class="tile-media"><img src="{p}assets/img/work/{w['img']}.webp"{loop(p, w)} alt="{e(w['name'])}: {e(w['title'])}" loading="lazy" width="960" height="540"></div>
-  <div class="tile-meta"><div><h3>{e(w['name'])}</h3><p>{e(w['kind'])}</p></div><span class="tile-go">{ARROW_UR}</span></div>
+  <div class="tile-media"><img src="{p}assets/img/work/{w['img']}.webp" alt="{e(w['name'])}: {e(w['title'])}" loading="lazy" width="960" height="540"></div>
+  <div class="tile-meta"><p class="tile-name">{e(w['name'])}</p><h3>{e(w['title'].rstrip('.'))}</h3></div>
 </a>"""
 
 
@@ -252,32 +330,38 @@ def page_home():
     d = 0
     showcase = logo_links("", "work/")
     pillars = "".join(
-        f'<article class="pillar reveal"><span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
+        f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
     )
-    stories = "".join(story_card(BY[s], d) for s in FEATURED)
+    stories = "".join(story_card(BY[s], d) for s in FEATURED + ["brickanta-enterprise"])
     cap_items = "".join(
         f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     cap_slides = "".join(
-        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}"><img src="assets/img/work/{im}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}"><span class="cap-caption">{e(c)}</span></a>'
+        f'<a class="cap-slide{" on" if i == 0 else ""}" data-i="{i}" href="{ln}" aria-label="{e(t)}">{cap_art(im, i)}<span class="cap-caption">{e(c)}</span></a>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
     out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d, body=' class="home"')
     out += header(d)
-    def fl(slug, cls):
-        w = BY[slug]
-        return f'<a class="float {cls}" href="work/{slug}/" aria-label="{e(w["name"])} case study" style="--c:{w["color"]}"><img src="assets/img/work/{w["img"]}.webp" alt="{e(w["name"])}: {e(w["title"])}" width="960" height="540"><span>{e(w["name"])}</span></a>'
-    floats = fl("wave", "f1") + fl("brickanta-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
-    out += f"""<section class="hero">
-  <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
-  {floats}
+    import json as _json
+    LBL = {"thread-conference-landing": "Thread Conference", "thread-live-session": "Thread Live Session"}
+    # live code shown in the spotlight: (url, native width, native height, focus x%, focus y%); w=0 means the page is responsive and fills the square
+    LIVE_ON = False  # spotlight uses the static stills; set True to run each project's live build instead
+    LIVE = {"wave": ("assets/embeds/wave-hero.html", 1440, 900, 50, 40), "klir": ("assets/demos/klir/index.html#clip", 1440, 900, 80, 45),
+            "brickanta-enterprise": ("assets/demos/brickanta-visuals/index.html#clip", 1440, 714, 50, 50),
+            "thread-conference-landing": ("assets/demos/thread-conference-landing/index.html", 1440, 900, 50, 20),
+            "thread-live-session": ("assets/demos/thread-live-session/index.html", 1440, 900, 50, 40),
+            "postmark-awards": ("assets/embeds/postmark-medal.html", 1280, 720, 40, 50)}
+    pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"]), **({"d": 3400, "sp": "sq-thread-landing-dither"} if k["slug"] == "thread-conference-landing" else {}),
+                             **({"f": LIVE[k["slug"]][0], "w": LIVE[k["slug"]][1], "h": LIVE[k["slug"]][2], "x": LIVE[k["slug"]][3], "y": LIVE[k["slug"]][4]} if LIVE_ON and k["slug"] in LIVE else {})) for k in WORK if k["slug"] not in ("thread-live-session", "reprise")], ensure_ascii=False)
+    out += f"""<section class="hero" data-pool='{e(pool)}'>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="hero-pop-label"></span></a>
   <div class="hero-inner">
     <h1 class="hero-title">An independent creative studio that gives <em>shape</em> to brands.</h1>
     <div class="hero-actions">
       <a class="btn btn-tan btn-lg btn-mono" href="contact/">Let\u2019s talk</a>
       <a class="btn btn-glass btn-lg btn-mono" href="work/">See our work</a>
     </div>
-    <div class="hero-proof">{stars()}<p>Helped over 100+ businesses</p></div>
   </div>
 </section>
 
@@ -291,7 +375,7 @@ def page_home():
 <section class="pillars">
   <div class="wrap">
     <p class="eyebrow">What we do</p>
-    <h2 class="h2 reveal">Full service, built around the way brands actually grow.</h2>
+    <h2 class="h2 reveal">Full service for every stage of a brand’s growth.</h2>
     <div class="pillar-grid">{pillars}</div>
   </div>
 </section>
@@ -301,10 +385,10 @@ def page_home():
     <div class="stories-head">
       <div>
         <p class="eyebrow">Success stories</p>
-        <h2 class="h2 reveal">Work that moved the brand.</h2>
+        <h2 class="h2 reveal">Work that<br>creates growth.</h2>
       </div>
       <div class="stories-side reveal">
-        <p>From a stronger foundation to a faster campaign launch. See what we’ve built with the teams moving their categories forward.</p>
+        <p>Stronger brands, faster launches and steady growth. Here’s some of the work behind them.</p>
         <a class="ulink" href="work/">All success stories</a>
       </div>
     </div>
@@ -315,8 +399,8 @@ def page_home():
 <section class="formats" id="formats">
   <div class="wrap formats-grid">
     <div class="formats-card">
-      <h2 class="formats-title reveal">Every format your brand needs.</h2>
-      <ul class="cap-list" role="tablist" aria-label="Capabilities">{cap_items}</ul>
+      <h2 class="formats-title reveal">Every format your brand needs</h2>
+      <ul class="cap-list" role="tablist" aria-label="Services">{cap_items}</ul>
       <div class="formats-actions">
         <a class="btn btn-dark btn-lg" href="contact/">Let\u2019s connect</a>
         <a class="btn btn-soft btn-lg" href="work/">See our work</a>
@@ -337,12 +421,10 @@ def page_work():
     showcase = logo_links("../", "")
     out = head("Work", "Selected work from Vald Studio: brand systems, landing pages, live broadcast screens and identities for Wave, Thread, Brickanta, Klir, Reprise and the Postmark Awards.", d)
     out += header(d, "work")
-    out += f"""<section class="page-hero">
+    out += f"""<section class="page-hero page-hero-c">
   <div class="wrap">
-    <h1 class="page-title reveal">Our Work</h1>
-    <div class="hero-row reveal">
-      {proof()}
-    </div>
+    <h1 class="page-title reveal">Case studies</h1>
+    <p class="page-sub reveal">Brand, web and motion work for the teams moving their categories forward.</p>
   </div>
 </section>
 <section class="tiles">
@@ -355,7 +437,7 @@ def page_work():
   </div>
 </section>
 """
-    out += cta(d)
+    out += cta(d, dot="")
     out += footer(d)
     return out
 
@@ -365,12 +447,24 @@ def page_case(w):
     i = WORK.index(w)
     nxt = WORK[(i + 1) % len(WORK)]
     points = "".join(f"<li>{e(x)}</li>" for x in w["points"])
+    res = ""
+    if w.get("results"):
+        res = '<div class="case-block reveal"><p class="eyebrow">Results</p><ul class="stats">' + "".join(
+            f'<li><strong>{e(v)}</strong><span>{e(l)}</span></li>' for v, l in w["results"]) + "</ul></div>"
+    svc = "".join(f"<li>{e(x.strip()[:1].upper() + x.strip()[1:])}</li>" for x in w["services"].split(","))
     gallery = ""
     if w.get("gallery"):
         gallery = '<section class="gallery"><div class="wrap gallery-grid">' + "".join(
             f'<figure class="reveal"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} brand system artwork" loading="lazy"></figure>'
             for g in w["gallery"]
         ) + "</div></section>"
+    ads = ""
+    if w.get("ads"):
+        figs = "".join(
+            f'<figure class="ad ad-{cls} reveal"><img src="../../assets/img/work/{f}.webp" alt="{e(w["name"])} {e(lab)} ad" loading="lazy"><figcaption class="eyebrow">{e(lab)}</figcaption></figure>'
+            for f, lab, cls in w["ads"]
+        )
+        ads = f'<section class="ads"><div class="wrap"><p class="eyebrow">{e(w.get("ads_label", "Ad sizes"))}</p><div class="ads-grid">{figs}</div></div></section>'
     live = ""
     if w["slug"] == "reprise":
         live = f"""<section class="live">
@@ -386,7 +480,12 @@ def page_case(w):
     <iframe src="{w['live']}" title="{e(w['name'])} live build" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
   </div>
 </section>"""
-    if w.get("embed"):
+    DEMO = {"wave": "wave/index.html", "klir": "klir/index.html", "brickanta-enterprise": "brickanta-visuals/index.html", "thread-conference-landing": "thread-conference-landing/index.html",
+            "thread-live-session": "thread-live-session/index.html", "postmark-awards": "postmark-red/index.html"}
+    if w["slug"] in DEMO:
+        dw, dh = (1920, 1080) if w["slug"] == "thread-live-session" else (1440, 714) if w["slug"] == "brickanta-enterprise" else (1440, 1060) if w["slug"] == "postmark-awards" else (1440, 810)
+        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("brickanta-enterprise", "thread-live-session") else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
+    elif w.get("embed"):
         media = f'<iframe src="../../{w["embed"]}" title="{e(w["name"])} hero" loading="eager" scrolling="no"></iframe>'
     else:
         media = f'<img src="../../assets/img/work/{w["img"]}.webp"{loop("../../", w)} alt="{e(w["name"])} preview" width="960" height="540">'
@@ -394,23 +493,26 @@ def page_case(w):
     out += header(d, "work")
     out += f"""<section class="case-hero" style="--c:{w['color']};--fg:{w['fg']}">
   <div class="wrap">
-    <p class="eyebrow reveal">Case study</p>
-    <h1 class="page-title case-title reveal">{e(w['title'])}</h1>
+    <p class="eyebrow reveal">Case study · {e(w['kind'])}</p>
+    <h1 class="page-title case-title case-title-{w["slug"]} reveal">{e(w['name'])}</h1>
   </div>
   <div class="wrap"><div class="case-media reveal">{media}</div></div>
 </section>
 <section class="case-body">
   <div class="wrap case-grid">
+    <div class="case-block svc-block reveal"><p class="eyebrow">Services provided</p><ul class="svc">{svc}</ul></div>
     <div class="case-block reveal"><p class="eyebrow">The brand</p><p class="case-brand">{e(w['brand'])}</p></div>
     <div class="case-block reveal"><p class="eyebrow">The challenge</p><p>{e(w['challenge'])}</p></div>
     <div class="case-block reveal"><p class="eyebrow">Our solution</p><p>{e(w['solution'])}</p><ul class="points">{points}</ul></div>
+    {res}
   </div>
 </section>
 {gallery}
+{ads}
 <section class="next">
   <div class="wrap">
     <p class="eyebrow">Next case study</p>
-    <a class="next-link" href="../{nxt['slug']}/"><span>{e(nxt['name'])}: {e(nxt['title'])}</span>{ARROW}</a>
+    <a class="next-link" href="../{nxt['slug']}/"><span>{e(nxt['title'] if nxt['title'].startswith(nxt['name']) else nxt['name'] + ': ' + nxt['title'])}</span>{ARROW}</a>
   </div>
 </section>
 """
@@ -422,27 +524,26 @@ def page_case(w):
 def page_about():
     d = 1
     cards = [
-        ("Senior Taste", "Fifteen years of brand strategy, creative direction, and systems architecture — kept at the front of every brief, not delegated down the chain."),
-        ("Startup Stack", "Coordinated AI agents and MCP-connected toolchains for research, design, code, motion, sound, and ops — small unit, fast metabolism, ship cadence in days."),
-        ("Operator Loop", "Templates, components, and battle-tested workflows that compound. Every brief makes the next one faster — startup mechanics applied to creative work."),
+        ("Senior Taste", "Our creative direction stays on every project. You work with the person making the calls, with no handoffs down the chain and nothing lost along the way."),
+        ("Startup Stack", "We use AI and connected tools for research, design, code, motion and sound. That lets a small team ship in days, with more time left for the thinking."),
+        ("Compounding Craft", "Every project leaves us with better templates, components and tested workflows. The next one starts further ahead, and so does yours."),
     ]
     values = [
         ("Straightforward by design", "We move with purpose and precision. Our process is streamlined, our communication is clear, and our work delivers exceptional value. Clients trust us to get it right and get it done without wasting time or momentum."),
         ("Think beyond the brief", "We don’t just make things look great. We solve big, complex business challenges, driving real business impact. We’re thinkers and doers who get to the root of the problem and move things forward."),
-        ("In it together", "We augment your team — giving you the bandwidth, clarity, and confidence to do more of what matters. Emotionally, we help you breathe easier. No walls. No friction. Just shared focus on results."),
+        ("In it together", "We augment your team, giving you the bandwidth, clarity, and confidence to do more of what matters. Emotionally, we help you breathe easier. No walls. No friction. Just shared focus on results."),
     ]
-    cards_h = "".join(f'<article class="pillar reveal"><span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for i, (h, t) in enumerate(cards))
+    cards_h = "".join(f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for i, (h, t) in enumerate(cards))
     values_h = "".join(f'<article class="value reveal"><h3>{e(h)}</h3><p>{e(t)}</p></article>' for h, t in values)
-    out = head("About", "Senior taste. Startup pace. Vald Studio is a full-service independent creative studio pairing fifteen years of senior creative leadership with an AI-native stack.", d)
+    out = head("About", "Senior taste with startup pace. Vald Studio is a full-service independent creative studio pairing over a decade of senior creative direction with an AI-native stack.", d)
     out += header(d, "about")
     out += f"""<section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow reveal">About Vald Studio</p>
-    <h1 class="page-title reveal">Senior taste.<br>Startup pace.</h1>
+    <p class="eyebrow reveal">Our studio</p>
+    <h1 class="page-title reveal">Senior taste<br>with startup pace.</h1>
     <div class="about-intro reveal">
-      <p class="lead">Fifteen years in senior creative seats taught me what “good” looks like at scale. The last two taught me how to ship at startup pace with an AI-native stack. The work below sits at that intersection.</p>
-      <p>Senior taste at the front of every brief. Startup metabolism underneath. Small unit, fast cadence, taste compounding from one project into the next.</p>
-      <p>Output spans brand systems, motion films, AI-native production, dashboards, and live experiential — across sports, tech, fashion, fintech, and entertainment. One accountable line from idea to artifact, regardless of medium.</p>
+      <p class="lead">We’re an independent studio with over a decade of creative direction behind us. We pair that experience with an AI-native stack, so bold ideas ship fast and the craft stays intact.</p>
+      <p>We bring brand systems, motion, code and post-production together to make ideas real across many industries and sectors. We use AI where it speeds things up, never where it dulls the work. One accountable team carries it from first idea to finished system.</p>
     </div>
   </div>
 </section>
@@ -451,13 +552,13 @@ def page_about():
 </section>
 <section class="agency">
   <div class="wrap">
-    <p class="eyebrow">Agency</p>
-    <h2 class="h2 reveal">The values and team that ensure our partners shine.</h2>
+    <p class="eyebrow">How we work</p>
+    <h2 class="h2 reveal">The values that ensure our partners shine.</h2>
     <div class="value-grid">{values_h}</div>
   </div>
 </section>
 <section class="band">
-  <div class="wrap band-row reveal">{stars()}<p>Helped over 100+ businesses</p><a class="ulink" href="../work/">See the work</a></div>
+  <div class="wrap band-row reveal">{stars()}<p>We’ve helped 100+ brands. Let us partner with yours.</p><a class="ulink" href="../work/">See the work</a></div>
 </section>
 """
     out += cta(d)
@@ -476,7 +577,7 @@ def page_contact():
       <p class="contact-note reveal">Tell us what you’re building and where it needs to go. We’ll take it from there.</p>
     </div>
     <form class="form reveal" id="contact-form" novalidate>
-      <h2 class="form-title">Tell us about you</h2>
+      <h2 class="form-title">Tell us about you.</h2>
       <label class="field"><span>My name is*</span><input type="text" name="name" autocomplete="name" required></label>
       <label class="field"><span>My email is*</span><input type="email" name="email" autocomplete="email" required></label>
       <label class="field field-select"><span>I want to</span>
@@ -509,6 +610,13 @@ def page_contact():
 
 def write(path, content):
     full = os.path.join(ROOT, path)
+    if path.endswith("index.html"):
+        url = "https://kristynagottvald.github.io/studio/" + path[: -len("index.html")]
+        content = content.replace(
+            '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="canonical" href="%s">' % url,
+            1,
+        )
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(content)
