@@ -232,8 +232,10 @@ function slide4(c, t) {
 }
 
 const DRAW = [slide1, slide2, slide3, slide4], GAP = 12, CELL = (SZ - GAP) / 2, OFF = [0, 1.1, 2.2, 3.3];
+const ONLY = HP.has('s') ? Math.max(0, Math.min(SLIDES - 1, +HP.get('s'))) : -1; // #s=0..3 shows one slide full-frame
 function frame(t) {
   ctx.fillStyle = BLACK; ctx.fillRect(0, 0, SZ, SZ);
+  if (ONLY >= 0) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, SZ, SZ); ctx.clip(); DRAW[ONLY](ctx, (t + OFF[ONLY]) % HOLD); ctx.restore(); return; }
   DRAW.forEach((fn, k) => {
     ctx.save(); ctx.translate((k % 2) * (CELL + GAP), Math.floor(k / 2) * (CELL + GAP)); ctx.scale(CELL / SZ, CELL / SZ);
     ctx.beginPath(); ctx.rect(0, 0, SZ, SZ); ctx.clip(); fn(ctx, (t + OFF[k]) % HOLD); ctx.restore();
