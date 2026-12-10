@@ -227,7 +227,7 @@ const LOGO_ATT='M1285.3 95.0 L1279.0 98.7 L1272.0 101.7 L1265.0 103.7 L1255.3 10
 const k0=2384/1836.7;
 const spA=d=>'<path transform="translate(-2116 '+(575-157.15*k0)+') scale('+k0+')" d="'+d+'" fill="currentColor" fill-rule="evenodd"/>';
 const sp=d=>'<path d="'+d+'" fill="currentColor" stroke="currentColor" stroke-width="10.5" stroke-linejoin="round"/>';
-document.querySelectorAll('svg.wm').forEach(s=>s.innerHTML=(s.classList.contains('lk')?spA(LOGO_ATT):'')+sp(LOGO_SWASH)+sp(LOGO_WORD));
+document.querySelectorAll('svg.wm').forEach(s=>s.innerHTML=(s.classList.contains('lk')?spA(LOGO_ATT)+'<path d="M385 490 L555 660 M555 490 L385 660" stroke="currentColor" stroke-width="42" stroke-linecap="butt" fill="none"/>':'')+sp(LOGO_SWASH)+sp(LOGO_WORD));
 document.querySelectorAll('svg.sw').forEach(s=>s.innerHTML=sp(LOGO_SWASH));
 /* countdown to Thread 2026: May 12, 2027, 9:00 ET */
 const EV=Date.UTC(2027,4,12,13),cnt=document.getElementById('count'),pad=v=>String(v).padStart(2,'0');
