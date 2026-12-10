@@ -319,4 +319,4 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 }
 
 /* desktop: slightly larger Vald mark in the nav (aspect 223:115) */
-@media (min-width:1001px){.wm-v{width:46.6px;height:24px}}
+@media (min-width:1001px){.wm-v{width:53.3px;height:27.5px}}
