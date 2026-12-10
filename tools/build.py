@@ -155,6 +155,7 @@ WORK = [
         ],
         videos=["1145843089"],
         gallery=["mavenoid-logos", "mavenoid-brand", "mavenoid-posts", "mavenoid-insta", "mavenoid-carousel", "mavenoid-landing"],
+        captions=["Logo system", "Brand guidelines", "Report social posts", "Instagram post", "Instagram carousel", "Landing pages"],
     ),
 ]
 BY = {w["slug"]: w for w in WORK}
@@ -521,8 +522,8 @@ def page_case(w):
     gallery = ""
     if w.get("gallery"):
         gallery = '<section class="gallery"><div class="wrap gallery-grid">' + "".join(
-            f'<figure class="reveal"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} brand system artwork" loading="lazy"></figure>'
-            for g in w["gallery"]
+            f'<figure class="reveal{" has-cap" if w.get("captions") else ""}"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} brand system artwork" loading="lazy">' + (f'<figcaption class="eyebrow">{e(w["captions"][n])}</figcaption>' if w.get("captions") else "") + '</figure>'
+            for n, g in enumerate(w["gallery"])
         ) + "</div></section>"
     ads = ""
     if w.get("ads"):
