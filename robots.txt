@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kristynagottvald.github.io/studio/sitemap.xml
