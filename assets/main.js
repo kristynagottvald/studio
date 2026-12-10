@@ -76,6 +76,10 @@
     window.addEventListener('resize', function () { size(); draw(last / 1000 || 2); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(cv);
   }
+  // pause the floating cards while the hero is mostly off-screen, so they don't re-rasterize (shake) as it enters/leaves
+  if (heroEl && 'IntersectionObserver' in window) new IntersectionObserver(function (en) {
+    heroEl.classList.toggle('away', !en[0].isIntersecting);
+  }, { threshold: 0.35 }).observe(heroEl);
   var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [46, 46, 50]);
   var cc = d.querySelector('.cta-dither'); if (cc && cc.getContext) initDither(cc, [190, 38, 212]);
 
@@ -85,12 +89,17 @@
     var cur = 0, timer = null, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var dc = d.querySelector('.cap-dither');
     var B = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-    var paint = function () { // a new random ordered-dither field each time the slide changes
+    // two stacked canvases: the next field is painted on the hidden one, then cross-faded in (no in-place clear/redraw flicker)
+    var dc2 = dc && dc.cloneNode(false), front = dc, prevTimer = 0;
+    if (dc) { dc.parentNode.insertBefore(dc2, dc.nextSibling); dc.classList.add('on'); }
+    var paint = function (swap) { // a new random ordered-dither field each time the slide changes
       if (!dc) return;
-      var w = dc.clientWidth, h = dc.clientHeight; if (!w) return;
+      var tgt = swap ? (front === dc ? dc2 : dc) : front;
+      var w = tgt.clientWidth, h = tgt.clientHeight; if (!w) return;
       var dpr = Math.min(window.devicePixelRatio || 1, 2), cell = 4;
-      dc.width = Math.round(w * dpr); dc.height = Math.round(h * dpr);
-      var g = dc.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+      if (tgt.width !== pw || tgt.height !== ph) { tgt.width = pw; tgt.height = ph; }
+      var g = tgt.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.fillStyle = '#141415'; g.fillRect(0, 0, w, h);
       var n = 4 + Math.floor(Math.random() * 3), bl = [];
       for (var q = 0; q < n; q++) bl.push([Math.random() * w, Math.random() * h, (0.25 + Math.random() * 0.5) * Math.max(w, h), 0.5 + Math.random() * 0.5]);
@@ -102,14 +111,19 @@
         v += (Math.random() - 0.5) * 0.12;
         if (v > (B[(y / cell) & 3][(x / cell) & 3] + 0.5) / 16) g.fillRect(x, y, cell - 1, cell - 1);
       }
+      if (swap) {
+        var old = front; front = tgt;
+        old.classList.add('prev'); old.classList.remove('on'); tgt.classList.add('on');
+        clearTimeout(prevTimer); prevTimer = setTimeout(function () { old.classList.remove('prev'); }, 800);
+      }
     };
     var show = function (i) {
-      if (i !== cur || !dc.width) paint();
+      if (i !== cur || !front.width) paint(i !== cur);
       cur = i;
       caps.forEach(function (c, k) { c.classList.toggle('on', k === i); c.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
       slides.forEach(function (s, k) { s.classList.toggle('on', k === i); s.tabIndex = k === i ? 0 : -1; });
     };
-    paint(); window.addEventListener('resize', paint);
+    paint(false); window.addEventListener('resize', function () { paint(false); });
     var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
     caps.forEach(function (c, k) {
       ['mouseenter', 'focus', 'click'].forEach(function (ev) { c.addEventListener(ev, function () { stop(); show(k); }); });
