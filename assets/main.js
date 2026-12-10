@@ -157,7 +157,7 @@
     }
     function shapes(t, n, w) {
       if (sc.width !== n) { sc.width = sc.height = n; t.sd = null; }
-      if (!t.sd || t.sd.width !== n) t.sd = sctx.createImageData(n, n);
+      if (!t.sd) t.sd = sctx.createImageData(n, n);
       if (w > 0 && (!t.lum || t.lum.length !== n * n || t.lumFi !== t.fi)) {
         t.lumFi = t.fi;
         off.width = off.height = n; drawSrc(octx, t, n);
@@ -180,17 +180,17 @@
     }
     // the tile nearest the spotlight is the photo dithered once per mix level and cached; motion is a GPU transform only
     function paint(t, x, y, s, mix, op, z, a, k0) {
-      // every tile is built at its own size so the dither cells are the same CELL px on all of them (no scaling, no uneven dot pitch)
-      var n = Math.max(8, Math.round(s / CELL)), cv = t.cv, st = cv.style;
-      if (t.n !== n) { t.n = n; t.lvl = -1; cv.width = cv.height = n * 4; st.width = st.height = (n * CELL) + 'px'; st.left = st.top = '0px'; st.transformOrigin = '0 0'; if (!t.cache || t.cn > 40) { t.cache = {}; t.cn = 0; } }
+      var n = Math.max(8, Math.round(L.S / CELL)), cv = t.cv, st = cv.style;
+      if (t.n !== n) { t.n = n; t.cache = {}; t.lvl = -1; cv.width = cv.height = n * 4; st.width = st.height = (n * CELL) + 'px'; st.left = st.top = '0px'; st.transformOrigin = '0 0'; }
       var w = t.ready ? 1 - sm((a - 0.6) / 0.6) : 0, lvl = Math.round(mix * 8);
       if (t.spOk) t.fi = t.p.fs != null ? t.p.fs : k0 > 0 ? Math.min(9, Math.floor((1 - Math.min(1, a / 1.2)) * 10)) : 10;   // arriving: play the first frames as it resolves; leaving: rest on the last shot
-      var ck = n + '_' + lvl + '_' + t.fi;
-      if (t.ready && (mix > 0 || w >= 0.999)) { if (t.lvl !== ck) { t.lvl = ck; if (!t.cache[ck]) { t.cache[ck] = build(t, n, lvl); t.cn++; } t.ctx.drawImage(t.cache[ck], 0, 0, n * 4, n * 4); } }
+      var ck = lvl + '_' + t.fi;
+      if (t.ready && (mix > 0 || w >= 0.999)) { if (t.lvl !== ck) { t.lvl = ck; t.ctx.drawImage(t.cache[ck] || (t.cache[ck] = build(t, n, lvl)), 0, 0); } }
       else if (op > 0.01) { t.lvl = -2; shapes(t, n, w); }
-      var tx = x - n * CELL / 2, ty = y - n * CELL / 2;
-      if (resting) { tx = snap(tx); ty = snap(ty); }   // at rest every tile sits on the same pixel grid as the crisp layer, so the dither lines up across tiles
-      st.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0)';
+      var k = s / L.S;
+      var tx = x - s / 2, ty = y - s / 2;
+      if (Math.abs(x - L.cx) < 0.5 && Math.abs(y - L.cy) < 0.5) { tx = snap(tx); ty = snap(ty); }   // at rest sit on the exact pixel grid the crisp layer uses, so nothing shifts when it takes over
+      st.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + k + ')';
       st.opacity = op; st.zIndex = z; st.display = op > 0.01 ? 'block' : 'none';
     }
     var popTok = 0, popReady = false;
