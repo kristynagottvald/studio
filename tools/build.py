@@ -98,6 +98,21 @@ WORK = [
         challenge="Lob’s awards needed an identity with the same punch as the work it honors: bold enough to stand out in a feed, flexible enough to travel from a landing page to a glass award, and ready on day one across web, social and video.",
         solution="We anchored the identity in the one thing that proves mail was sent: the postage stamp. A single ownable symbol and a mascot with real personality give a B2B awards program something people want to talk about, and the system was planned for every touchpoint from day one, from the landing page and ebook to social, video and the physical award. Winners get a moment of their own, an unboxing film that aligns the team and the vendor on the glass award.",
         points=["One simple idea, the postage stamp, gave an awards program a symbol unmistakably about mail", "A mascot and a voice that gave a B2B awards program personality and buzz", "Planned the identity for every touchpoint from day one, web to social to the physical award", "Made winners part of the campaign with an unboxing moment designed to be shared"],
+        deliverables_label="Supporting deliverables",
+        deliverables=[  # ("frame", file, title, aspect, background, desktop-width?) | ("text", heading, paragraph)
+            ("frame", "postmark-brand-visuals-sketch", "Postmark Awards 2026 brand visuals", "16 / 9", "#000", True),
+            ("text", "One stamp, stamped everywhere", "The identity starts with the thing that proves mail was sent. A thick, perforated postage stamp is the O in the logotype, the zero in 2026, and the flag on every quill of a flat black porcupine, a mascot that holds its own among the awards\u2019 black, red and purple. One shape, built once in code, so it can lift, stamp down and morph between portrait, square and landscape stamps wherever the brand shows up."),
+            ("frame", "postmark-landing-hero-sketch", "Postmark Awards landing page hero", "16 / 9", "#000", True),
+            ("frame", "postmark-ebook-hero-sketch", "Postmark Awards ebook lander hero", "16 / 9", "#0B0B0B", True),
+            ("frame", "postmark-social-sketch", "Postmark Awards social carousel", "1 / 1", "#0B0B0B", False),
+            ("frame", "postmark-unboxing-sketch", "Postmark Awards recipient unboxing", "16 / 9", "#2A1568", False),
+            ("text", "An unboxing that sells the vision", "Winners get a box worth opening, so we needed an unboxing video that could quickly bring the whole team to the same vision, show why the award had to be glass, and get the vendor on board to implement the look fast, from materials and texture to printing considerations."),
+            ("frame", "postmark-medal-video-sketch", "Postmark Awards medal video", "16 / 9", "#7A4BFF", False),
+            ("text", "Award titles that ripple", "The award categories needed impact, so each title gets an intense, bold look and a ripple effect: the name pulses at the centre while its first and last words radiate outward in their own brand colour pair. It complements the bold direction of the main identity, because the typography had to be just as strong."),
+            ("frame", "postmark-award-frame-sketch#a=0", "Standout Design Award type animation", "16 / 9", "#0B0B0B", False),
+            ("frame", "postmark-award-frame-sketch#a=1", "Most Personal Award type animation", "16 / 9", "#F2442E", False),
+            ("frame", "postmark-award-frame-sketch#a=2", "Mail for Good Award type animation", "16 / 9", "#7A4BFF", False),
+        ],
     ),
 ]
 BY = {w["slug"]: w for w in WORK}
@@ -468,6 +483,19 @@ def page_case(w):
             for f, lab, cls in w["ads"]
         )
         ads = f'<section class="ads"><div class="wrap"><p class="eyebrow">{e(w.get("ads_label", "Ad sizes"))}</p><div class="ads-grid">{figs}</div></div></section>'
+    deliv = ""
+    if w.get("deliverables"):
+        parts = []
+        for it in w["deliverables"]:
+            if it[0] == "text":
+                parts.append(f'<div class="dv-text reveal"><h2 class="h3">{e(it[1])}</h2><p>{e(it[2])}</p></div>')
+            else:
+                _, f, t, ar, bg, desk = it
+                src = f"../../assets/demos/postmark-awards/{f if '#' in f else f}" + ("" if ".html" in f else "")
+                src = src.replace("sketch#", "sketch.html#") if "#" in f else src + ".html"
+                wide = " dv-sq" if ar == "1 / 1" else ""
+                parts.append(f'<div class="dv-frame{wide} reveal" style="aspect-ratio:{ar};background:{bg}"><iframe src="{src}" title="{e(t)}" loading="lazy" allow="autoplay" scrolling="no"{" data-desktop" if desk else ""}></iframe></div>')
+        deliv = f'<section class="deliverables"><div class="wrap"><p class="eyebrow">{e(w.get("deliverables_label", "Deliverables"))}</p><div class="dv-grid">{"".join(parts)}</div></div></section>'
     live = ""
     if w["slug"] == "reprise":
         live = f"""<section class="live">
@@ -512,6 +540,7 @@ def page_case(w):
 </section>
 {gallery}
 {ads}
+{deliv}
 <section class="next">
   <div class="wrap">
     <p class="eyebrow">Next case study</p>
