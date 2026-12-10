@@ -65,13 +65,18 @@ WORK = [
     ),
     dict(
         slug="house-of-balloons", name="House of Balloons", kind="Recording studio identity", color="#330f12", fg="#fffea1",
-        title="Cut through the noise.",
+        title="A visual system for producers who break the mold.",
         blurb="A loud, confident identity for a recording studio and creative brand built for producers.",
         img="house-of-balloons", story_img="hob-studio-cards", hero_video="1208322514",
-        brand="House of Balloons is a recording studio and creative brand built for producers who define their own sound.",
-        challenge="A studio is a room full of gear until it has a point of view. House of Balloons needed an identity that feels like the people who make records in it: loud, confident and unmistakably theirs, and one that works as hard on a studio door or a set-up guide as it does on a producer\u2019s social profile.",
-        solution="A wide, heavy wordmark with a small raised \u201co\u201d sets the tone, paired with a mono typeface for the details. A tight palette of deep oxblood, warm yellow and burnt orange carries across everything, while bold horizontal bars act as a visual waveform, the signal being cut through the noise. Each studio room gets its own colour-coded sign, and producers and engineers wear the brand on social headers with halftone portraits.",
-        points=["Wordmark and colour system built around the studio\u2019s name", "Colour-coded signage for Studios A to D and a printed set-up guide", "Social headers and halftone portraits for the team"],
+        services="Creative direction, creative concepts, brand guidelines, illustration system, creative coding, motion design",
+        blocks=[
+            ("Overview", "House of Balloons (HOB) is a recording studio and creative brand built for producers, engineers, and artists who define their own sound through fearless improvisation. Its visual identity, Arrangement, is a fluid, DAW-inspired system that distills chaos into clarity and process into refined style. At its core is a modular grid designed not to constrain, but to be endlessly pushed to the limit. HOB isn\u2019t for producers who stay on the grid. It\u2019s for the ones who rearrange it."),
+            ("The system", "Built around two core conceptual pillars: Stretch and Stack. Directly inspired by the intuitive ways music creators work, Arrangement is the design system for House of Balloons."),
+            ("Stretch", "Stretch captures the pure digital feel of grabbing a clip in a Digital Audio Workstation (DAW) and transforming it on the timeline. It\u2019s that instant, fluid time-bending motion translated into living elasticity: every element in the system can expand, contract, and lock into perfect rhythm, giving the brand a precise yet effortlessly musical breath."),
+            ("Stack", "Stack mirrors the modern producer\u2019s workflow of piling tracks vertically in the arrangement view. The brand\u2019s signature grid turns flat musical \u201cbars\u201d into overlapping digital planes that rise and recess with subtle depth and dimension. These layered grids glide and interlock around the typography exactly like tracks in a session, giving letters their own space and velocity."),
+            ("Where improvisation becomes identity", "For HOB, we created a new visual identity called Arrangement. Deeply rooted in the modern DAW workflow, improvisation, and the raw creative process, it uses fluid warped typography and a sleek layered grid system as a supportive foundation, one that gives today\u2019s producers and studio artists the perfect frame to shape limitless ideas into focused, powerful sound."),
+            ("The logo", "The logo features a stylized \u201co\u201d that serves as a minimalist representation of the balloon at the heart of the studio\u2019s name. More than a simple letterform, it subtly evokes euphoria and heightened states while paying quiet homage to the House of Balloons origin story, The Weeknd\u2019s seminal 2011 debut mixtape."),
+        ],
         gallery=["hob-studio", "hob-noise", "hob-linkedin"],
     ),
     dict(
