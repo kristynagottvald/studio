@@ -77,6 +77,15 @@ WORK = [
         challenge="Thread needed a landing page that could sell three days of talks in New York, give everyone online the same front-row seat through livestreamed keynotes, and make registering effortless.",
         solution="We gave the conference an identity of its own, rooted in craft, and designed the page to convert. A live countdown creates urgency, the dates and registration sit in one place, and four tracks (Growth, Lifecycle, Messaging and Compliance) let each audience find the talks made for them. Community and online access keep the experience open to everyone, not just the people in the room.",
         points=["Built an ownable conference identity from one idea (craft) in a category where everything looks the same", "Designed the page to convert, with the dates, urgency and registration in a single glance", "Organised the program around who is attending so every audience finds its way in fast", "Treated the livestream audience as first-class guests and extended the reach beyond the room"],
+        services_extra="motion design, broadcast graphics",
+        session=dict(
+            title="Live sessions",
+            text="Thread\u2019s keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand. Rather than design a set of one-off screens, we built a live-session generator that runs in the browser: producers set up a session in seconds, a run-of-show mode plays the full session in order, and every screen is ready for the stream, so the identity carries into every broadcast without a designer in the loop.",
+            points=["Carried the conference identity into the live broadcast so every frame feels like Thread", "Built a tool instead of a template so production teams run sessions without a designer", "A repeatable system that keeps every session on brand under live pressure"],
+            ads_label="Live screens",
+            ads=[("ad-thread-live-intro", "Intro \u00b7 1920\u00d71080", "half"), ("ad-thread-live-session", "Session title \u00b7 1920\u00d71080", "half"), ("ad-thread-live-live", "Live with audience question \u00b7 1920\u00d71080", "half"), ("ad-thread-live-statement", "Statement \u00b7 1920\u00d71080", "half")],
+            live="https://kristynagottvald.github.io/sandbox/thread-live-session/",
+        ),
     ),
     dict(
         slug="house-of-balloons", name="House of Balloons", kind="Recording studio identity", color="#330f12", fg="#fffea1",
@@ -94,19 +103,6 @@ WORK = [
         ],
         gallery=["hob-studio", "hob-noise", "hob-linkedin"],
         captions=["Studio signage and set-up guide", "Campaign graphic", "Social profile headers"],
-    ),
-    dict(
-        slug="thread-live-session", name="Thread", kind="Live broadcast", color="#ffee6e", fg="#15120a",
-        title="Live sessions.",
-        blurb="Broadcast screens for Thread’s LinkedIn Live sessions, editable in the browser.",
-        img="thread-live", services="Creative strategy, copywriting, art direction, motion design, broadcast graphics, creative coding", format="Live screens, 1920 × 1080",
-        ads_label="Live screens",
-        ads=[("ad-thread-live-intro", "Intro · 1920×1080", "half"), ("ad-thread-live-session", "Session title · 1920×1080", "half"), ("ad-thread-live-live", "Live with audience question · 1920×1080", "half"), ("ad-thread-live-statement", "Statement · 1920×1080", "half")],
-        live="https://kristynagottvald.github.io/sandbox/thread-live-session/",
-        brand="Thread is the SMS marketing conference from Attentive, the text-message marketing platform. Its keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand.",
-        challenge="Thread’s live sessions needed starting-soon, intro, audience-question and session-title moments as considered as the conference itself, ones a production team could change minutes before going live.",
-        solution="Rather than design a set of one-off screens, we built a live-session generator that runs in the browser, so the Thread identity carries into every broadcast without a designer in the loop. Producers set up a session in seconds, a run-of-show mode plays the full session in order, and every screen is ready for the stream.",
-        points=["Carried the conference identity into the live broadcast so every frame feels like Thread", "Built a tool instead of a template so production teams run sessions without a designer", "A repeatable system that keeps every session on brand under live pressure", "Made the brand portable, with every screen ready for stream, social and replay"],
     ),
     dict(
         slug="reprise", name="Reprise", kind="Demo platform", color="#0f0f42", fg="#fff",
@@ -202,7 +198,7 @@ CAPS = [  # (title, caption, image, link, object-position)
     ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-reprise.svg", "work/reprise/", "center"),
     ("Campaigns", "See how Postmark Awards got a campaign identity of its own.", "cap-postmark.svg", "work/postmark-awards/", "center"),
     ("Product", "See how we make product workflows easy to grasp.", "embed:lob-template", "work/reprise/", "center"),
-    ("Experiential Design", "See how Attentive’s Thread conference brought its brand into live streaming.", "cap-thread.svg", "work/thread-live-session/", "center"),
+    ("Experiential Design", "See how Attentive’s Thread conference brought its brand into live streaming.", "cap-thread.svg", "work/thread-conference-landing/", "center"),
 ]
 
 # ---------------------------------------------------------------- templates
@@ -409,16 +405,15 @@ def page_home():
     out = head("", f"{TAGLINE} Brand identity, web, motion and campaign creative from a full-service independent studio.", d, body=' class="home"')
     out += header(d)
     import json as _json
-    LBL = {"thread-conference-landing": "Thread Conference", "thread-live-session": "Thread Live Session"}
+    LBL = {"thread-conference-landing": "Thread Conference"}
     # live code shown in the spotlight: (url, native width, native height, focus x%, focus y%); w=0 means the page is responsive and fills the square
     LIVE_ON = False  # spotlight uses the static stills; set True to run each project's live build instead
     LIVE = {"wave": ("assets/embeds/wave-hero.html", 1440, 900, 50, 40), "klir": ("assets/demos/klir/index.html#clip", 1440, 900, 80, 45),
             "brickanta-enterprise": ("assets/demos/brickanta-visuals/index.html#clip", 1440, 714, 50, 50),
             "thread-conference-landing": ("assets/demos/thread-conference-landing/index.html", 1440, 900, 50, 20),
-            "thread-live-session": ("assets/demos/thread-live-session/index.html", 1440, 900, 50, 40),
             "postmark-awards": ("assets/embeds/postmark-medal.html", 1280, 720, 40, 50)}
     pool = _json.dumps([dict(s=k["slug"], i="sq-" + k.get("hero_sq", k["img"]), n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"]), **({"sp": "sq-thread-landing-dither", "fs": 0} if k["slug"] == "thread-conference-landing" else {}),
-                             **({"f": LIVE[k["slug"]][0], "w": LIVE[k["slug"]][1], "h": LIVE[k["slug"]][2], "x": LIVE[k["slug"]][3], "y": LIVE[k["slug"]][4]} if LIVE_ON and k["slug"] in LIVE else {})) for k in WORK if k["slug"] not in ("thread-live-session", "reprise")], ensure_ascii=False)
+                             **({"f": LIVE[k["slug"]][0], "w": LIVE[k["slug"]][1], "h": LIVE[k["slug"]][2], "x": LIVE[k["slug"]][3], "y": LIVE[k["slug"]][4]} if LIVE_ON and k["slug"] in LIVE else {})) for k in WORK if k["slug"] not in ("reprise",)], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"></div>
   <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="hero-pop-label"></span></a>
@@ -521,7 +516,7 @@ def page_case(w):
     if w.get("results"):
         res = '<div class="case-block reveal"><p class="eyebrow">Results</p><ul class="stats">' + "".join(
             f'<li><strong>{e(v)}</strong><span>{e(l)}</span></li>' for v, l in w["results"]) + "</ul></div>"
-    svc = "".join(f"<li>{e(x.strip()[:1].upper() + x.strip()[1:])}</li>" for x in w.get("services", "").split(",") if x.strip())
+    svc = "".join(f"<li>{e(x.strip()[:1].upper() + x.strip()[1:])}</li>" for x in (w.get("services", "") + ("," + w["services_extra"] if w.get("services_extra") else "")).split(",") if x.strip())
     gallery = ""
     if w.get("gallery"):
         gallery = '<section class="gallery"><div class="wrap gallery-grid">' + "".join(
@@ -560,10 +555,10 @@ def page_case(w):
   </div>
 </section>"""
     DEMO = {"wave": "wave/index.html", "klir": "klir/index.html", "brickanta-enterprise": "brickanta-visuals/index.html", "thread-conference-landing": "thread-conference-landing/index.html",
-            "thread-live-session": "thread-live-session/index.html", "postmark-awards": "postmark-red/index.html"}
+            "postmark-awards": "postmark-red/index.html"}
     if w["slug"] in DEMO:
-        dw, dh = (1920, 1080) if w["slug"] == "thread-live-session" else (1440, 714) if w["slug"] == "brickanta-enterprise" else (1440, 1060) if w["slug"] == "postmark-awards" else (1440, 810)
-        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("brickanta-enterprise", "thread-live-session") else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
+        dw, dh = (1440, 714) if w["slug"] == "brickanta-enterprise" else (1440, 1060) if w["slug"] == "postmark-awards" else (1440, 810)
+        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("brickanta-enterprise",) else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
     elif w.get("hero_video"):
         media = vimeo(w["hero_video"], w["name"] + " film", w["color"], "eager")
     elif w.get("embed"):
@@ -588,6 +583,15 @@ def page_case(w):
         else:
             vids = '<section class="gallery"><div class="wrap gallery-grid">' + "".join(
                 f'<figure class="reveal"><div class="case-media" style="margin:0">{vimeo(v, w["name"] + f" film {n + 1}", w["color"])}</div></figure>' for n, v in enumerate(vs)) + "</div></section>"
+    session = ""
+    if w.get("session"):
+        ss = w["session"]
+        sfigs = "".join(
+            f'<figure class="ad ad-{cls} reveal"><img src="../../assets/img/work/{f}.webp" alt="{e(w["name"])} {e(lab)} live screen" loading="lazy"><figcaption class="eyebrow">{e(lab)}</figcaption></figure>'
+            for f, lab, cls in ss["ads"])
+        spts = "".join(f"<li>{e(x)}</li>" for x in ss["points"])
+        session = f'''<section class="case-body session"><div class="wrap case-grid"><div class="case-block reveal"><p class="eyebrow">{e(ss["title"])}</p><p>{e(ss["text"])}</p><ul class="points">{spts}</ul><p><a class="btn btn-dark" href="{ss["live"]}" target="_blank" rel="noopener">Open the live-session tool {ARROW_UR}</a></p></div></div></section>
+<section class="ads"><div class="wrap"><p class="eyebrow">{e(ss["ads_label"])}</p><div class="ads-grid">{sfigs}</div></div></section>'''
     out = head(f"{w['name']} case study", f"{w['title']} {w['blurb']}", d)
     out += header(d, "work")
     out += f"""<section class="case-hero" style="--c:{w['color']};--fg:{w['fg']}">
@@ -607,6 +611,7 @@ def page_case(w):
 {gallery}
 {ads}
 {deliv}
+{session}
 <section class="next">
   <div class="wrap">
     <p class="eyebrow">Next case study</p>
