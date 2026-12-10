@@ -130,7 +130,7 @@ WORK = [
         slug="clearco-founder-guides", name="Clearco", kind="Growth marketing campaign", color="#111111", fg="#fff",
         title="Clearco Founder Guides.",
         blurb="A growth marketing campaign of videos, landing pages and ads.",
-        img="clearco-tile", hero_img="clearco",
+        img="clearco-tile", hero_img="clearco", hero_sq="clearco-hero-sq",
         services="Art direction, creative concepts, editorial design, social media creative, motion design",
         blocks=[
             ("Overview", "The Clearco Founder Guides are the comprehensive manuals for digital entrepreneurs seeking to ascend the ranks of the e-commerce world. Guides to help entrepreneurs build unstoppable brands, delivering practical tools for marketing, operations, and industry domination."),
