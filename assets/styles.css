@@ -459,3 +459,15 @@ img.story-embed{object-fit:cover}
 
 /* desktop: larger Vald mark in the nav (aspect 223:115) */
 @media (min-width:1001px){.wm-v{width:53.3px;height:27.5px}}
+
+/* case study: supporting deliverables (live sketches in frames) */
+.deliverables{padding-top:clamp(56px,8vw,110px)}
+.deliverables .eyebrow{margin-bottom:18px}
+.dv-grid{display:grid;gap:18px}
+.dv-frame{position:relative;width:100%;overflow:hidden;border-radius:0}
+.dv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.dv-frame iframe[data-desktop]{width:1440px;height:810px;inset:auto;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.dv-sq{width:min(100%,780px);margin:0 auto}
+.dv-text{display:grid;grid-template-columns:1fr 2fr;gap:40px;padding:clamp(28px,4vw,56px) 0 clamp(8px,2vw,24px)}
+.dv-text p{max-width:42em}
+@media(max-width:800px){.dv-text{grid-template-columns:1fr;gap:12px}}
