@@ -96,6 +96,7 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 .f1{top:13%;right:0;width:clamp(200px,21vw,360px);aspect-ratio:4/3;border-radius:0}
 .f2{top:36%;left:7%;width:clamp(120px,11vw,190px);aspect-ratio:4/3;animation-delay:-3s}
 .f2 img{object-position:70% 50%}
+.f5{top:55%;left:13%;width:clamp(120px,11vw,190px);aspect-ratio:4/3;animation-delay:-1s}
 .f3{bottom:0;left:0;width:clamp(240px,26vw,440px);aspect-ratio:4/3;border-radius:0;animation-delay:-5s}
 .f4{bottom:7%;right:6%;width:clamp(150px,16vw,270px);aspect-ratio:4/3;animation-delay:-7s}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
@@ -303,6 +304,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
   .hero-inner{padding:clamp(190px,56vw,250px) 0 clamp(170px,50vw,260px)}
   .f1{top:84px;width:44vw}
   .f2{top:118px;bottom:auto;left:6%;width:104px}
+  .f5{top:212px;bottom:auto;left:6%;width:104px}
   .f3{width:50vw}
   .f4{bottom:5%;right:5%;width:38vw}
   .hero-proof{flex-direction:column;gap:8px}
