@@ -456,3 +456,6 @@ img.story-embed{object-fit:cover}
 .page-hero-c .page-sub{max-width:none}
 @media (min-width:900px){.page-hero-c .page-sub{white-space:nowrap}}
 .hero-pop-sel{display:none}
+
+/* desktop: larger Vald mark in the nav (aspect 223:115) */
+@media (min-width:1001px){.wm-v{width:53.3px;height:27.5px}}
