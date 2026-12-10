@@ -158,9 +158,6 @@ section{position:relative}
 .story-brickanta-enterprise .story-media{min-height:0;margin:28px -34px 70px;display:block}
 .story-brickanta-enterprise .story-media{aspect-ratio:1440/714;overflow:hidden}
 .story-bk{position:absolute;left:0;top:0;width:1440px;height:714px;border:0;transform-origin:0 0;pointer-events:none;background:#0e1f4c;color-scheme:normal}
-.story-house-of-balloons{grid-column:1/-1;min-height:0;background:#141415}
-.story-house-of-balloons .story-top h3{max-width:none}
-.story-house-of-balloons .story-media{min-height:0;margin:28px -34px 70px;display:block;aspect-ratio:16/6;overflow:hidden}
 .story:hover .story-media{transform:scale(1.04)}
 .story-foot{position:absolute;left:34px;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
 .story-brand{font-weight:700;font-size:26px;letter-spacing:-.035em}
@@ -331,8 +328,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 @media (max-width:1000px){
   .story-grid,.pillar-grid,.value-grid{grid-template-columns:1fr}
   .story{min-height:520px}
-  .story-brickanta-enterprise .story-media,.story-house-of-balloons .story-media{margin-left:0;margin-right:0}
-  .pillar{min-height:260px;gap:40px}
+  .story-brickanta-enterprise .story-media,  .pillar{min-height:260px;gap:40px}
   .pillar p{min-height:0}
   .value,.value+.value{padding:28px 0 36px;border-left:0}
   .value+.value{border-top:1px solid var(--line)}

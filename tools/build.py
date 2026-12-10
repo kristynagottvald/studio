@@ -352,7 +352,7 @@ EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
 
 
 def story_art(w, p):
-    if w.get("story_img") or w["slug"] == "house-of-balloons":
+    if w["slug"] in ("house-of-balloons", "clearco-founder-guides", "mavenoids-product-support-community"):
         return f'<img class="story-embed" src="{p}assets/img/work/{w["img"]}.webp" alt="" loading="lazy">'
     if w["slug"] == "brickanta-enterprise":
         return f'<iframe class="story-bk" data-w="1440" data-h="714" src="{p}assets/demos/brickanta-visuals/index.html#clip&bg=black" title="Brickanta brand system visuals" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
@@ -390,7 +390,7 @@ def page_home():
         f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
     )
-    stories = "".join(story_card(BY[s], d) for s in FEATURED + ["brickanta-enterprise", "house-of-balloons"])
+    stories = "".join(story_card(BY[s], d) for s in FEATURED + ["brickanta-enterprise", "house-of-balloons", "clearco-founder-guides", "mavenoids-product-support-community"])
     cap_items = "".join(
         f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
