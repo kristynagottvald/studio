@@ -64,6 +64,17 @@ WORK = [
         points=["Built an ownable conference identity from one idea (craft) in a category where everything looks the same", "Designed the page to convert, with the dates, urgency and registration in a single glance", "Organised the program around who is attending so every audience finds its way in fast", "Treated the livestream audience as first-class guests and extended the reach beyond the room"],
     ),
     dict(
+        slug="house-of-balloons", name="House of Balloons", kind="Recording studio identity", color="#330f12", fg="#fffea1",
+        title="Cut through the noise.",
+        blurb="A loud, confident identity for a recording studio and creative brand built for producers.",
+        img="house-of-balloons", hero_video="1208322514",
+        brand="House of Balloons is a recording studio and creative brand built for producers who define their own sound.",
+        challenge="A studio is a room full of gear until it has a point of view. House of Balloons needed an identity that feels like the people who make records in it: loud, confident and unmistakably theirs, and one that works as hard on a studio door or a set-up guide as it does on a producer\u2019s social profile.",
+        solution="A wide, heavy wordmark with a small raised \u201co\u201d sets the tone, paired with a mono typeface for the details. A tight palette of deep oxblood, warm yellow and burnt orange carries across everything, while bold horizontal bars act as a visual waveform, the signal being cut through the noise. Each studio room gets its own colour-coded sign, and producers and engineers wear the brand on social headers with halftone portraits.",
+        points=["Wordmark and colour system built around the studio\u2019s name", "Colour-coded signage for Studios A to D and a printed set-up guide", "Social headers and halftone portraits for the team"],
+        gallery=["hob-studio", "hob-noise", "hob-linkedin"],
+    ),
+    dict(
         slug="thread-live-session", name="Thread", kind="Live broadcast", color="#ffee6e", fg="#15120a",
         title="Live sessions.",
         blurb="Broadcast screens for Thread’s LinkedIn Live sessions, editable in the browser.",
@@ -87,6 +98,8 @@ WORK = [
         solution="We took those foundations as the starting point and led creative direction across social, presentations, motion and web, turning the rebrand from theory into a working brand. Four pillars, Solve, Align, Scale and Evolve, gave every team a shared story to build from, and the same thinking carried from campaigns and decks through to the product itself.",
         points=["Turned an agency-led rebrand that lived on slides into a brand that works across channels", "Four pillars give every team a shared story to build from", "Aligned product and brand so the product itself becomes proof of the brand", "A system built to travel so quality holds as the brand scales"],
         live_label="See the full case study",
+        videos=["1214919145"],
+        gallery=["reprise-mcp", "reprise-social", "reprise-ads"],
     ),
     dict(
         slug="postmark-awards", name="Postmark Awards", kind="Awards identity for Lob", color="#0b0b0b", fg="#fff",
@@ -108,6 +121,24 @@ WORK = [
             ("postmark-social-sketch.html#s=3", "Postmark Awards social post 3 of 3", "1 / 1", "#FFFFFF", "Social post 3 \u00b7 1080\u00d71080", "sq"),
         ],
     ),
+    dict(
+        slug="clearco-founder-guides", name="Clearco", kind="Growth marketing campaign", color="#111111", fg="#fff",
+        title="Clearco Founder Guides.",
+        blurb="A growth marketing campaign of videos, landing pages and ads.",
+        img="clearco-tile", hero_img="clearco",
+        summary="A growth marketing campaign for Clearco\u2019s Founder Guides, spanning videos, landing pages and ads.",
+        points=["Videos", "Landing pages", "Ads"],
+        videos=["1207192113", "1207047715", "1207058184"],
+        gallery=["clearco-arrows", "clearco-trucks", "clearco-outship"],
+    ),
+    dict(
+        slug="mavenoids-product-support-community", name="Mavenoid", kind="Product Support Community", color="#3c7fd4", fg="#fff",
+        title="Mavenoid\u2019s Product Support Community.",
+        blurb="Brand and video work for Mavenoid\u2019s Product Support Community.",
+        img="mavenoid", hero_video="1147892064",
+        summary="Brand and video work for Mavenoid\u2019s Product Support Community.",
+        videos=["1145843089"],
+    ),
 ]
 BY = {w["slug"]: w for w in WORK}
 FEATURED = ["wave", "klir", "postmark-awards"]
@@ -121,7 +152,7 @@ SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study sl
     ("postmark", 36, "postmark-awards", "Postmark Awards"),
     ("tims", 24, None, "Tim Hortons"),
     ("shopify", 30, None, "Shopify"),
-    ("clearco", 21, None, "Clearco"),
+    ("clearco", 21, "clearco-founder-guides", "Clearco"),
 ]
 
 
@@ -309,6 +340,8 @@ EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
 
 
 def story_art(w, p):
+    if w.get("story_img") or w["slug"] == "house-of-balloons":
+        return f'<img class="story-embed" src="{p}assets/img/work/{w["img"]}.webp" alt="" loading="lazy">'
     if w["slug"] == "brickanta-enterprise":
         return f'<iframe class="story-bk" data-w="1440" data-h="714" src="{p}assets/demos/brickanta-visuals/index.html#clip&bg=black" title="Brickanta brand system visuals" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
     if w["slug"] == "klir":
@@ -345,7 +378,7 @@ def page_home():
         f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
     )
-    stories = "".join(story_card(BY[s], d) for s in FEATURED + ["brickanta-enterprise"])
+    stories = "".join(story_card(BY[s], d) for s in FEATURED + ["brickanta-enterprise", "house-of-balloons"])
     cap_items = "".join(
         f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
@@ -364,7 +397,7 @@ def page_home():
             "thread-live-session": ("assets/demos/thread-live-session/index.html", 1440, 900, 50, 40),
             "postmark-awards": ("assets/embeds/postmark-medal.html", 1280, 720, 40, 50)}
     pool = _json.dumps([dict(s=k["slug"], i="sq-" + k["img"], n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"]), **({"sp": "sq-thread-landing-dither", "fs": 0} if k["slug"] == "thread-conference-landing" else {}),
-                             **({"f": LIVE[k["slug"]][0], "w": LIVE[k["slug"]][1], "h": LIVE[k["slug"]][2], "x": LIVE[k["slug"]][3], "y": LIVE[k["slug"]][4]} if LIVE_ON and k["slug"] in LIVE else {})) for k in WORK if k["slug"] not in ("thread-live-session", "reprise")], ensure_ascii=False)
+                             **({"f": LIVE[k["slug"]][0], "w": LIVE[k["slug"]][1], "h": LIVE[k["slug"]][2], "x": LIVE[k["slug"]][3], "y": LIVE[k["slug"]][4]} if LIVE_ON and k["slug"] in LIVE else {})) for k in WORK if k["slug"] not in ("thread-live-session", "reprise", "mavenoids-product-support-community")], ensure_ascii=False)
     out += f"""<section class="hero" data-pool='{e(pool)}'>
   <div class="hero-bg" aria-hidden="true"></div>
   <a class="hero-pop" href="work/" aria-hidden="true" tabindex="-1"><img src="" alt=""><canvas class="hero-pop-img" aria-hidden="true"></canvas><span class="hero-pop-sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="hero-pop-label"></span></a>
@@ -454,16 +487,20 @@ def page_work():
     return out
 
 
+def vimeo(vid, title, bg, loading="lazy"):
+    return f'<iframe style="background:{bg}" src="https://player.vimeo.com/video/{vid}?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="{e(title)}" loading="{loading}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'
+
+
 def page_case(w):
     d = 2
     i = WORK.index(w)
     nxt = WORK[(i + 1) % len(WORK)]
-    points = "".join(f"<li>{e(x)}</li>" for x in w["points"])
+    points = "".join(f"<li>{e(x)}</li>" for x in w.get("points", []))
     res = ""
     if w.get("results"):
         res = '<div class="case-block reveal"><p class="eyebrow">Results</p><ul class="stats">' + "".join(
             f'<li><strong>{e(v)}</strong><span>{e(l)}</span></li>' for v, l in w["results"]) + "</ul></div>"
-    svc = "".join(f"<li>{e(x.strip()[:1].upper() + x.strip()[1:])}</li>" for x in w["services"].split(","))
+    svc = "".join(f"<li>{e(x.strip()[:1].upper() + x.strip()[1:])}</li>" for x in w.get("services", "").split(",") if x.strip())
     gallery = ""
     if w.get("gallery"):
         gallery = '<section class="gallery"><div class="wrap gallery-grid">' + "".join(
@@ -485,7 +522,9 @@ def page_case(w):
         )
         deliv = f'<section class="ads"><div class="wrap"><p class="eyebrow">{e(w.get("ads_label", "Ad sizes"))}</p><div class="ads-grid">{figs}</div></div></section>'
     live = ""
-    if w["slug"] == "reprise":
+    if not w.get("live"):
+        live = ""
+    elif w["slug"] == "reprise":
         live = f"""<section class="live">
   <div class="wrap live-bar reveal"><div><p class="eyebrow">Full project</p><h2 class="h3">Motion, social, decks and web in one system.</h2></div>
   <a class="btn btn-dark" href="{w['live']}" target="_blank" rel="noopener">{w.get('live_label','Open live build')} {ARROW_UR}</a></div>
@@ -504,10 +543,27 @@ def page_case(w):
     if w["slug"] in DEMO:
         dw, dh = (1920, 1080) if w["slug"] == "thread-live-session" else (1440, 714) if w["slug"] == "brickanta-enterprise" else (1440, 1060) if w["slug"] == "postmark-awards" else (1440, 810)
         media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("brickanta-enterprise", "thread-live-session") else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
+    elif w.get("hero_video"):
+        media = vimeo(w["hero_video"], w["name"] + " film", w["color"], "eager")
     elif w.get("embed"):
         media = f'<iframe src="../../{w["embed"]}" title="{e(w["name"])} hero" loading="eager" scrolling="no"></iframe>'
     else:
-        media = f'<img src="../../assets/img/work/{w["img"]}.webp"{loop("../../", w)} alt="{e(w["name"])} preview" width="960" height="540">'
+        media = f'<img src="../../assets/img/work/{w.get("hero_img", w["img"])}.webp"{loop("../../", w)} alt="{e(w["name"])} preview" width="960" height="540">'
+    if w.get("summary"):
+        body = f'<div class="case-block reveal"><p class="eyebrow">The work</p><p>{e(w["summary"])}</p>' + (f'<ul class="points">{points}</ul>' if w.get("points") else "") + "</div>"
+    else:
+        body = f"""<div class="case-block svc-block reveal"><p class="eyebrow">Services provided</p><ul class="svc">{svc}</ul></div>
+    <div class="case-block reveal"><p class="eyebrow">The brand</p><p class="case-brand">{e(w['brand'])}</p></div>
+    <div class="case-block reveal"><p class="eyebrow">The challenge</p><p>{e(w['challenge'])}</p></div>
+    <div class="case-block reveal"><p class="eyebrow">Our solution</p><p>{e(w['solution'])}</p><ul class="points">{points}</ul></div>"""
+    vids = ""
+    if w.get("videos"):
+        vs = w["videos"]
+        if len(vs) == 1:
+            vids = f'<section class="gallery"><div class="wrap"><div class="case-media reveal">{vimeo(vs[0], w["name"] + " film", w["color"])}</div></div></section>'
+        else:
+            vids = '<section class="gallery"><div class="wrap gallery-grid">' + "".join(
+                f'<figure class="reveal"><div class="case-media" style="margin:0">{vimeo(v, w["name"] + f" film {n + 1}", w["color"])}</div></figure>' for n, v in enumerate(vs)) + "</div></section>"
     out = head(f"{w['name']} case study", f"{w['title']} {w['blurb']}", d)
     out += header(d, "work")
     out += f"""<section class="case-hero" style="--c:{w['color']};--fg:{w['fg']}">
@@ -519,13 +575,11 @@ def page_case(w):
 </section>
 <section class="case-body">
   <div class="wrap case-grid">
-    <div class="case-block svc-block reveal"><p class="eyebrow">Services provided</p><ul class="svc">{svc}</ul></div>
-    <div class="case-block reveal"><p class="eyebrow">The brand</p><p class="case-brand">{e(w['brand'])}</p></div>
-    <div class="case-block reveal"><p class="eyebrow">The challenge</p><p>{e(w['challenge'])}</p></div>
-    <div class="case-block reveal"><p class="eyebrow">Our solution</p><p>{e(w['solution'])}</p><ul class="points">{points}</ul></div>
+    {body}
     {res}
   </div>
 </section>
+{vids}
 {gallery}
 {ads}
 {deliv}
