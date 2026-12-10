@@ -103,9 +103,9 @@ WORK = [
             ("postmark-award-frame-sketch.html#a=0", "Standout Design Award type animation", "16 / 9", "#0B0B0B", "Standout Design Award \u00b7 1920\u00d71080", "sq"),
             ("postmark-award-frame-sketch.html#a=1", "Most Personal Award type animation", "16 / 9", "#F2442E", "Most Personal Award \u00b7 1920\u00d71080", "sq"),
             ("postmark-award-frame-sketch.html#a=2", "Mail for Good Award type animation", "16 / 9", "#7A4BFF", "Mail for Good Award \u00b7 1920\u00d71080", "sq"),
-            ("postmark-social-sketch.html#s=0", "Postmark Awards social carousel, image 1 of 3", "1 / 1", "#0B0B0B", "Social carousel 1 \u00b7 1080\u00d71080", "sq"),
-            ("postmark-social-sketch.html#s=1", "Postmark Awards social carousel, image 2 of 3", "1 / 1", "#F2442E", "Social carousel 2 \u00b7 1080\u00d71080", "sq"),
-            ("postmark-social-sketch.html#s=3", "Postmark Awards social carousel, image 3 of 3", "1 / 1", "#FFFFFF", "Social carousel 3 \u00b7 1080\u00d71080", "sq"),
+            ("postmark-social-sketch.html#s=0", "Postmark Awards social post 1 of 3", "1 / 1", "#0B0B0B", "Social post 1 \u00b7 1080\u00d71080", "sq"),
+            ("postmark-social-sketch.html#s=1", "Postmark Awards social post 2 of 3", "1 / 1", "#F2442E", "Social post 2 \u00b7 1080\u00d71080", "sq"),
+            ("postmark-social-sketch.html#s=3", "Postmark Awards social post 3 of 3", "1 / 1", "#FFFFFF", "Social post 3 \u00b7 1080\u00d71080", "sq"),
         ],
     ),
 ]
