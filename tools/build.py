@@ -141,7 +141,7 @@ WORK = [
         ],
         videos=["1207192113", "1207047715", "1207058184"],
         gallery=["clearco-arrows", "clearco-trucks", "clearco-outship"],
-        captions=["E-commerce migration guide", "Inventory logistics guide", "Out-ship your competition ad 16:9"],
+        captions=["E-commerce migration guide", "Inventory logistics guide", "Out-ship your competition ad 1920×1080"],
     ),
     dict(
         slug="mavenoids-product-support-community", name="Mavenoid", kind="Product Support Community", color="#3c7fd4", fg="#fff",
