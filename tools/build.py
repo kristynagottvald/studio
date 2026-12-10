@@ -558,7 +558,9 @@ def page_case(w):
             "postmark-awards": "postmark-red/index.html"}
     if w["slug"] in DEMO:
         dw, dh = (1440, 714) if w["slug"] == "brickanta-enterprise" else (1440, 1060) if w["slug"] == "postmark-awards" else (1440, 810)
-        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("brickanta-enterprise",) else 72}" src="../../assets/demos/{DEMO[w["slug"]]}" title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
+        # the Wave build is WebGL-heavy and crashes phones: it loads only on larger screens, phones get the still (see main.js)
+        src = f'data-src="../../assets/demos/{DEMO[w["slug"]]}" data-poster="../../assets/img/work/{w["img"]}.webp"' if w["slug"] == "wave" else f'src="../../assets/demos/{DEMO[w["slug"]]}"'
+        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("brickanta-enterprise",) else 72}" {src} title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
     elif w.get("hero_video"):
         media = vimeo(w["hero_video"], w["name"] + " film", w["color"], "eager")
     elif w.get("embed"):
