@@ -590,7 +590,7 @@ def page_case(w):
             f'<figure class="ad ad-{cls} reveal"><img src="../../assets/img/work/{f}.webp" alt="{e(w["name"])} {e(lab)} live screen" loading="lazy"><figcaption class="eyebrow">{e(lab)}</figcaption></figure>'
             for f, lab, cls in ss["ads"])
         spts = "".join(f"<li>{e(x)}</li>" for x in ss["points"])
-        session = f'''<section class="case-body session"><div class="wrap case-grid"><div class="case-block reveal"><p class="eyebrow">{e(ss["title"])}</p><p>{e(ss["text"])}</p><ul class="points">{spts}</ul><p><a class="btn btn-dark" href="{ss["live"]}" target="_blank" rel="noopener">Open the live-session tool {ARROW_UR}</a></p></div></div></section>
+        session = f'''<section class="case-body session"><div class="wrap case-grid"><div class="case-block reveal"><p class="eyebrow">{e(ss["title"])}</p><p>{e(ss["text"])}</p><ul class="points">{spts}</ul></div></div></section>
 <section class="ads"><div class="wrap"><p class="eyebrow">{e(ss["ads_label"])}</p><div class="ads-grid">{sfigs}</div></div></section>'''
     out = head(f"{w['name']} case study", f"{w['title']} {w['blurb']}", d)
     out += header(d, "work")
