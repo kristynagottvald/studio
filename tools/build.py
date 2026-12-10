@@ -144,7 +144,7 @@ WORK = [
         slug="mavenoids-product-support-community", name="Mavenoid", kind="Product Support Community", color="#3c7fd4", fg="#fff",
         title="A global hub for technical support leaders.",
         blurb="Brand and video work for Mavenoid\u2019s Product Support Community.",
-        img="mavenoid", hero_video="1147892064",
+        img="mavenoid", story_img="mavenoid-trend", hero_video="1147892064",
         services="Creative direction, campaign design, illustration, motion design, brand design system",
         blocks=[
             ("Overview", "Mavenoid\u2019s Product Support Community serves as a global hub for technical support leaders. Support leaders at hardware and electronics companies face tough, unique challenges, and until now, there\u2019s been no dedicated place for them to connect and share real solutions."),
