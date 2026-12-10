@@ -53,6 +53,21 @@ WORK = [
         points=["Repositioned Brickanta from startup to enterprise with a full rebrand of logo, identity and voice", "Evolved the product to match the brand so the UI and identity look like one company", "Sharpened the message into one direct promise: “One project record. Every team. Full control.”", "Built a system that sales and marketing can reuse to keep the enterprise story consistent"],
     ),
     dict(
+        slug="clearco-founder-guides", name="Clearco", kind="Growth marketing campaign", color="#111111", fg="#fff",
+        title="Clearco Founder Guides.",
+        blurb="A growth marketing campaign of videos, landing pages and ads.",
+        img="clearco-tile", hero_img="clearco", hero_sq="clearco-hero-sq", story_img="clearco-hero-sq",
+        services="Art direction, creative concepts, editorial design, social media creative, motion design",
+        blocks=[
+            ("Overview", "The Clearco Founder Guides are the comprehensive manuals for digital entrepreneurs seeking to ascend the ranks of the e-commerce world. Guides to help entrepreneurs build unstoppable brands, delivering practical tools for marketing, operations, and industry domination."),
+            ("The guides", "Each guide is tailored to a specific need, exploring topics in depth, from marketing strategies to inventory management, equipping entrepreneurs with the know-how and the confidence to conquer their digital domains."),
+            ("The look", "By positioning ourselves as disruptors in the space, we created a dark, modern aesthetic that feels timeless yet fresh, appealing to Clearco\u2019s self-starter audience. The visual identity of each guide uses familiar how-to and technical references, feeling instructional. Bold web colours and gradients evoke the feeling of energy and progression. The black canvas base alludes to the ever-expanding mystical space of the internet that digital entrepreneurs thrive in. This aesthetic not only resonates with entrepreneurs seeking guidance, but also stays consistent with the overarching Clearco brand."),
+        ],
+        videos=["1207192113", "1207047715", "1207058184"],
+        gallery=["clearco-arrows", "clearco-trucks", "clearco-outship"],
+        captions=["E-commerce migration guide", "Inventory logistics guide", "Out-ship your competition ad 1920×1080"],
+    ),
+    dict(
         slug="thread-conference-landing", name="Thread", kind="SMS marketing conference", color="#ffee6e", fg="#15120a",
         title="The SMS conference.",
         blurb="A calligraphic, grid-bound conference site for Attentive’s Thread, built to register.",
@@ -127,21 +142,6 @@ WORK = [
             ("postmark-social-sketch.html#s=1", "Postmark Awards social post 2 of 3", "1 / 1", "#F2442E", "Social post 2 \u00b7 1080\u00d71080", "sq"),
             ("postmark-social-sketch.html#s=3", "Postmark Awards social post 3 of 3", "1 / 1", "#FFFFFF", "Social post 3 \u00b7 1080\u00d71080", "sq"),
         ],
-    ),
-    dict(
-        slug="clearco-founder-guides", name="Clearco", kind="Growth marketing campaign", color="#111111", fg="#fff",
-        title="Clearco Founder Guides.",
-        blurb="A growth marketing campaign of videos, landing pages and ads.",
-        img="clearco-tile", hero_img="clearco", hero_sq="clearco-hero-sq", story_img="clearco-hero-sq",
-        services="Art direction, creative concepts, editorial design, social media creative, motion design",
-        blocks=[
-            ("Overview", "The Clearco Founder Guides are the comprehensive manuals for digital entrepreneurs seeking to ascend the ranks of the e-commerce world. Guides to help entrepreneurs build unstoppable brands, delivering practical tools for marketing, operations, and industry domination."),
-            ("The guides", "Each guide is tailored to a specific need, exploring topics in depth, from marketing strategies to inventory management, equipping entrepreneurs with the know-how and the confidence to conquer their digital domains."),
-            ("The look", "By positioning ourselves as disruptors in the space, we created a dark, modern aesthetic that feels timeless yet fresh, appealing to Clearco\u2019s self-starter audience. The visual identity of each guide uses familiar how-to and technical references, feeling instructional. Bold web colours and gradients evoke the feeling of energy and progression. The black canvas base alludes to the ever-expanding mystical space of the internet that digital entrepreneurs thrive in. This aesthetic not only resonates with entrepreneurs seeking guidance, but also stays consistent with the overarching Clearco brand."),
-        ],
-        videos=["1207192113", "1207047715", "1207058184"],
-        gallery=["clearco-arrows", "clearco-trucks", "clearco-outship"],
-        captions=["E-commerce migration guide", "Inventory logistics guide", "Out-ship your competition ad 1920×1080"],
     ),
     dict(
         slug="mavenoids-product-support-community", name="Mavenoid", kind="Product Support Community", color="#3c7fd4", fg="#fff",
