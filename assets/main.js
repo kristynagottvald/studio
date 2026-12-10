@@ -193,6 +193,7 @@
       st.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + k + ')';
       st.opacity = op; st.zIndex = z; st.display = op > 0.01 ? 'block' : 'none';
     }
+    var popTok = 0, popReady = false;
     var prog = 0, resting = true;      // prog: which tile is in the spotlight (fractional while gliding)
     function draw() {
       for (var i = 0; i < N; i++) {
@@ -203,7 +204,7 @@
         var x = L.cx + kk * L.vx * L.S, y = L.cy + kk * L.vy * L.S;
         var mix = 1 - sm(a / 0.6);                                        // full colour only at the centre
         var op = a < 1 ? 1 - 0.45 * lead : 0.55 * (1 - 0.8 * sm((a - 1.3) / 1.9));
-        var hidden = resting && a < 0.01;                                 // the crisp spotlight layer takes over while at rest
+        var hidden = resting && popReady && a < 0.01;                                 // the crisp spotlight layer takes over while at rest
         paint(tiles[i], x, y, s, mix, hidden ? 0 : op, 10 - Math.round(a * 2), a, k);
       }
     }
@@ -213,7 +214,10 @@
       pop.style.width = pop.style.height = S + 'px'; pop.style.left = snap(x - S / 2) + 'px'; pop.style.top = snap(y - S / 2) + 'px';
       pop.setAttribute('href', base + 'work/' + t.p.s + '/'); pop.setAttribute('aria-label', t.p.n + ' case study'); pop.removeAttribute('aria-hidden'); pop.removeAttribute('tabindex');
       live(t, S);
-      pop.style.opacity = '1'; pop.classList.add('full'); window.__pop = { x: x, y: y, s: S, S: S };
+      // swap tile -> crisp image only once the image is decoded; until then the dithered tile stays on screen (no blank frame / pop-in flicker)
+      var tok = ++popTok; popReady = false; pop.classList.add('full'); window.__pop = { x: x, y: y, s: S, S: S };
+      var done = function () { if (tok !== popTok) return; popReady = true; pop.style.opacity = '1'; if (resting) draw(); };
+      if (img.decode) img.decode().then(done, done); else done();
     }
     // the spotlight runs the project's real build (HTML/CSS/canvas) in a frame scaled to cover the square; the still sits underneath until it loads
     var fr = null, clip = d.createElement('span'); clip.className = 'hero-pop-clip'; pop.insertBefore(clip, pop.querySelector('.hero-pop-sel'));
@@ -227,7 +231,7 @@
       fr.onload = function () { fr && (fr.style.opacity = '1'); };
       fr.src = base + t.p.f; clip.appendChild(fr);
     }
-    function hidePop() { unlive(); pop.style.opacity = '0'; pop.classList.remove('full'); pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; window.__pop = null; }
+    function hidePop() { popTok++; popReady = false; unlive(); pop.style.opacity = '0'; pop.classList.remove('full'); pop.setAttribute('aria-hidden', 'true'); pop.tabIndex = -1; window.__pop = null; }
     layout(); draw();
     window.addEventListener('resize', function () { layout(); draw(); if (resting) showPop(tiles[Math.round(prog) % N]); });
     var vis = true, hover = false;
