@@ -87,7 +87,9 @@ h1,h2,h3,.cap,.story-brand,.wm,.next-link,.pick-label,.band-row p,.proof p,.than
 .hero-proof{display:flex;align-items:center;gap:14px;margin-top:clamp(28px,4vw,48px);color:rgba(255,255,255,.85);font-weight:500;font-size:16px}
 .hero-proof .stars svg{width:18px;height:18px}
 .float{position:absolute;z-index:1;display:block;background:var(--c);border-radius:0;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.65);animation:bob 9s ease-in-out infinite;transition:transform .5s var(--ease),box-shadow .5s}
-.float img{width:100%;height:100%;object-fit:cover}
+.float{will-change:translate;backface-visibility:hidden;-webkit-backface-visibility:hidden;contain:paint}
+.float img{width:100%;height:100%;object-fit:cover;display:block;backface-visibility:hidden;transform:translateZ(0)}
+.hero.away .float{animation-play-state:paused}
 .float span{position:absolute;left:12px;bottom:12px;padding:5px 11px;border-radius:0;background:rgba(16,12,9,.72);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
 .float:hover{z-index:3;transform:scale(1.05);animation-play-state:paused;box-shadow:0 50px 90px -30px rgba(0,0,0,.8)}
 .float:hover span{opacity:1;transform:none}

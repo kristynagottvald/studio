@@ -76,6 +76,10 @@
     window.addEventListener('resize', function () { size(); draw(last / 1000 || 2); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(cv);
   }
+  // pause the floating cards while the hero is mostly off-screen, so they don't re-rasterize (shake) as it enters/leaves
+  if (heroEl && 'IntersectionObserver' in window) new IntersectionObserver(function (en) {
+    heroEl.classList.toggle('away', !en[0].isIntersecting);
+  }, { threshold: 0.35 }).observe(heroEl);
   var hc = d.querySelector('.hero-dither'); if (hc && hc.getContext) initDither(hc, [46, 46, 50]);
   var cc = d.querySelector('.cta-dither'); if (cc && cc.getContext) initDither(cc, [190, 38, 212]);
 
