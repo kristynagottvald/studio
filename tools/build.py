@@ -126,8 +126,12 @@ WORK = [
         title="Clearco Founder Guides.",
         blurb="A growth marketing campaign of videos, landing pages and ads.",
         img="clearco-tile", hero_img="clearco",
-        summary="A growth marketing campaign for Clearco\u2019s Founder Guides, spanning videos, landing pages and ads.",
-        points=["Videos", "Landing pages", "Ads"],
+        services="Art direction, creative concepts, editorial design, social media creative, motion design",
+        blocks=[
+            ("Overview", "The Clearco Founder Guides are the comprehensive manuals for digital entrepreneurs seeking to ascend the ranks of the e-commerce world. Guides to help entrepreneurs build unstoppable brands, delivering practical tools for marketing, operations, and industry domination."),
+            ("The guides", "Each guide is tailored to a specific need, exploring topics in depth, from marketing strategies to inventory management, equipping entrepreneurs with the know-how and the confidence to conquer their digital domains."),
+            ("The look", "By positioning ourselves as disruptors in the space, we created a dark, modern aesthetic that feels timeless yet fresh, appealing to Clearco\u2019s self-starter audience. The visual identity of each guide uses familiar how-to and technical references, feeling instructional. Bold web colours and gradients evoke the feeling of energy and progression. The black canvas base alludes to the ever-expanding mystical space of the internet that digital entrepreneurs thrive in. This aesthetic not only resonates with entrepreneurs seeking guidance, but also stays consistent with the overarching Clearco brand."),
+        ],
         videos=["1207192113", "1207047715", "1207058184"],
         gallery=["clearco-arrows", "clearco-trucks", "clearco-outship"],
     ),
@@ -550,7 +554,10 @@ def page_case(w):
         media = f'<iframe src="../../{w["embed"]}" title="{e(w["name"])} hero" loading="eager" scrolling="no"></iframe>'
     else:
         media = f'<img src="../../assets/img/work/{w.get("hero_img", w["img"])}.webp"{loop("../../", w)} alt="{e(w["name"])} preview" width="960" height="540">'
-    if w.get("summary"):
+    if w.get("blocks"):
+        body = f'<div class="case-block svc-block reveal"><p class="eyebrow">Services provided</p><ul class="svc">{svc}</ul></div>' + "".join(
+            f'<div class="case-block reveal"><p class="eyebrow">{e(h)}</p><p>{e(t)}</p></div>' for h, t in w["blocks"])
+    elif w.get("summary"):
         body = f'<div class="case-block reveal"><p class="eyebrow">The work</p><p>{e(w["summary"])}</p>' + (f'<ul class="points">{points}</ul>' if w.get("points") else "") + "</div>"
     else:
         body = f"""<div class="case-block svc-block reveal"><p class="eyebrow">Services provided</p><ul class="svc">{svc}</ul></div>
