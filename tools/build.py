@@ -67,7 +67,7 @@ WORK = [
         slug="house-of-balloons", name="House of Balloons", kind="Recording studio identity", color="#330f12", fg="#fffea1",
         title="Cut through the noise.",
         blurb="A loud, confident identity for a recording studio and creative brand built for producers.",
-        img="house-of-balloons", hero_video="1208322514",
+        img="house-of-balloons", story_img="hob-studio-cards", hero_video="1208322514",
         brand="House of Balloons is a recording studio and creative brand built for producers who define their own sound.",
         challenge="A studio is a room full of gear until it has a point of view. House of Balloons needed an identity that feels like the people who make records in it: loud, confident and unmistakably theirs, and one that works as hard on a studio door or a set-up guide as it does on a producer\u2019s social profile.",
         solution="A wide, heavy wordmark with a small raised \u201co\u201d sets the tone, paired with a mono typeface for the details. A tight palette of deep oxblood, warm yellow and burnt orange carries across everything, while bold horizontal bars act as a visual waveform, the signal being cut through the noise. Each studio room gets its own colour-coded sign, and producers and engineers wear the brand on social headers with halftone portraits.",
@@ -353,7 +353,7 @@ EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
 
 def story_art(w, p):
     if w["slug"] in ("house-of-balloons", "clearco-founder-guides", "mavenoids-product-support-community"):
-        return f'<img class="story-embed" src="{p}assets/img/work/{w["img"]}.webp" alt="" loading="lazy">'
+        return f'<img class="story-embed" src="{p}assets/img/work/{w.get("story_img", w["img"])}.webp" alt="" loading="lazy">'
     if w["slug"] == "brickanta-enterprise":
         return f'<iframe class="story-bk" data-w="1440" data-h="714" src="{p}assets/demos/brickanta-visuals/index.html#clip&bg=black" title="Brickanta brand system visuals" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
     if w["slug"] == "klir":
