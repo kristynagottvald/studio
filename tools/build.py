@@ -78,6 +78,7 @@ WORK = [
             ("The logo", "The logo features a stylized \u201co\u201d that serves as a minimalist representation of the balloon at the heart of the studio\u2019s name. More than a simple letterform, it subtly evokes euphoria and heightened states while paying quiet homage to the House of Balloons origin story, The Weeknd\u2019s seminal 2011 debut mixtape."),
         ],
         gallery=["hob-studio", "hob-noise", "hob-linkedin"],
+        captions=["Studio signage and set-up guide", "Campaign graphic", "Social profile headers"],
     ),
     dict(
         slug="thread-live-session", name="Thread", kind="Live broadcast", color="#ffee6e", fg="#15120a",
@@ -105,6 +106,7 @@ WORK = [
         live_label="See the full case study",
         videos=["1214919145"],
         gallery=["reprise-mcp", "reprise-social", "reprise-ads"],
+        captions=["Reprise MCP", "Webinar social posts", "Campaign ads and event graphics"],
     ),
     dict(
         slug="postmark-awards", name="Postmark Awards", kind="Awards identity for Lob", color="#0b0b0b", fg="#fff",
@@ -139,6 +141,7 @@ WORK = [
         ],
         videos=["1207192113", "1207047715", "1207058184"],
         gallery=["clearco-arrows", "clearco-trucks", "clearco-outship"],
+        captions=["E-commerce migration guide", "Inventory logistics guide", "Out-ship your competition"],
     ),
     dict(
         slug="mavenoids-product-support-community", name="Mavenoid", kind="Product Support Community", color="#3c7fd4", fg="#fff",
