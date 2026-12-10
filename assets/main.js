@@ -278,13 +278,6 @@
     fit(); window.addEventListener('resize', fit);
   })();
 
-  // case study deliverables: desktop-layout sketches render at 1440x810 and scale to fit their frame
-  (function () {
-    var fs = [].slice.call(d.querySelectorAll('.dv-frame iframe[data-desktop]')); if (!fs.length) return;
-    function fit() { fs.forEach(function (f) { f.style.transform = 'scale(' + f.parentNode.clientWidth / 1440 + ')'; }); }
-    fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
-  })();
-
   // home Wave story: the live WebGL embed only loads on larger screens; phones get a pre-rendered loop of the same frame
   (function () {
     var fr = d.querySelector('iframe.story-embed[data-src]'); if (!fr) return;
