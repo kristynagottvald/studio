@@ -42,15 +42,16 @@ WORK = [
         points=["Positioned Klir as the calm operating hub for water rather than another compliance tool", "Led with the product, so a skeptical buyer sees the early warning at work and gets the value without jargon", "One story for every team that touches compliance", "A tone that earns trust in a high-stakes category"],
     ),
     dict(
-        slug="brickanta-enterprise", name="Brickanta", kind="Construction tech", color="#1d1c4d", fg="#fff",
-        title="Brickanta Enterprise",
-        blurb="Brickanta was moving into enterprise. We gave its identity the weight to match.",
-        img="brickanta", services="Brand strategy, messaging and positioning, copywriting, brand identity, logo design, visual identity, product UI design, web design, illustration, creative coding", format="Enterprise landing page",
+        slug="brickana-enterprise", name="Brickana", kind="Construction tech", color="#1d1c4d", fg="#fff",
+        title="Brickana Enterprise",
+        blurb="Brickana was moving into enterprise. We gave its identity the weight to match.",
+        gallery=["brickana-hero"], gallery_alt="home page hero",
+        img="brickana", services="Brand strategy, messaging and positioning, copywriting, brand identity, logo design, visual identity, product UI design, web design, illustration, creative coding", format="Enterprise landing page",
         live="https://kristynagottvald.github.io/sandbox/brickanta-enterprise/",
-        brand="Brickanta is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
-        challenge="Brickanta needed to scale its identity to an enterprise look. We came in and did a full rebrand: a new logo, a new visual identity, and a cohesive look that shows how the product appears alongside the visual style, so product and brand read as one.",
-        solution="We replaced startup-style language with direct, confident messaging built around one promise: “One project record. Every team. Full control.” The rebrand gave Brickanta a new logo, an identity with the weight of an enterprise partner, and a product that looks and feels like part of the same company. Every message speaks to the frustrations project teams live with daily, and the promise is proved with a real question and a cited answer.",
-        points=["Repositioned Brickanta from startup to enterprise with a full rebrand of logo, identity and voice", "Evolved the product to match the brand so the UI and identity look like one company", "Sharpened the message into one direct promise: “One project record. Every team. Full control.”", "Built a system that sales and marketing can reuse to keep the enterprise story consistent"],
+        brand="Brickana is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
+        challenge="Brickana needed to scale its identity to an enterprise look. We came in and did a full rebrand: a new logo, a new visual identity, and a cohesive look that shows how the product appears alongside the visual style, so product and brand read as one.",
+        solution="We replaced startup-style language with direct, confident messaging built around one promise: “One project record. Every team. Full control.” The rebrand gave Brickana a new logo, an identity with the weight of an enterprise partner, and a product that looks and feels like part of the same company. Every message speaks to the frustrations project teams live with daily, and the promise is proved with a real question and a cited answer.",
+        points=["Repositioned Brickana from startup to enterprise with a full rebrand of logo, identity and voice", "Evolved the product to match the brand so the UI and identity look like one company", "Sharpened the message into one direct promise: “One project record. Every team. Full control.”", "Built a system that sales and marketing can reuse to keep the enterprise story consistent"],
     ),
     dict(
         slug="clearco-founder-guides", name="Clearco", kind="Growth marketing campaign", color="#111111", fg="#fff",
@@ -163,7 +164,7 @@ FEATURED = ["wave", "klir", "postmark-awards"]
 SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study slug, aria-label)
     ("wave", 30, "wave", "Wave"),
     ("thread", 42, "thread-conference-landing", "Thread"),
-    ("brickanta", 28, "brickanta-enterprise", "Brickanta"),
+    ("brickana", 28, "brickana-enterprise", "Brickana"),
     ("klir", 30, "klir", "Klir"),
     ("reprise", 34, "reprise", "Reprise"),
     ("postmark", 36, "postmark-awards", "Postmark Awards"),
@@ -359,8 +360,8 @@ EMBEDS = {"wave": "wave-hero", "postmark-awards": "postmark-logo"}
 def story_art(w, p):
     if w["slug"] in ("house-of-balloons", "clearco-founder-guides", "mavenoids-product-support-community"):
         return f'<img class="story-embed" src="{p}assets/img/work/{w.get("story_img", w["img"])}.webp" alt="" loading="lazy">'
-    if w["slug"] == "brickanta-enterprise":
-        return f'<iframe class="story-bk" data-w="1440" data-h="714" src="{p}assets/demos/brickanta-visuals/index.html#clip&bg=black" title="Brickanta brand system visuals" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
+    if w["slug"] == "brickana-enterprise":
+        return f'<iframe class="story-bk" data-w="1440" data-h="714" src="{p}assets/demos/brickana-visuals/index.html#clip&bg=black" title="Brickana brand system visuals" tabindex="-1" scrolling="no" loading="lazy"></iframe>'
     if w["slug"] == "klir":
         return KLIR_UI
     if w["slug"] == "wave":
@@ -395,7 +396,7 @@ def page_home():
         f'<article class="pillar reveal">{corner_cells(i * 7 + 3)}<span class="num">0{i+1}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>'
         for i, (h, t) in enumerate(PILLARS)
     )
-    stories = "".join(story_card(BY[s], d) for s in FEATURED + ["brickanta-enterprise", "house-of-balloons", "clearco-founder-guides", "mavenoids-product-support-community"])
+    stories = "".join(story_card(BY[s], d) for s in FEATURED + ["brickana-enterprise", "house-of-balloons", "clearco-founder-guides", "mavenoids-product-support-community"])
     cap_items = "".join(
         f'<li><button type="button" role="tab" class="cap{" on" if i == 0 else ""}" data-i="{i}" aria-selected="{"true" if i == 0 else "false"}">{e(t)}</button></li>'
         for i, (t, c, im, ln, pos) in enumerate(CAPS))
@@ -409,7 +410,7 @@ def page_home():
     # live code shown in the spotlight: (url, native width, native height, focus x%, focus y%); w=0 means the page is responsive and fills the square
     LIVE_ON = False  # spotlight uses the static stills; set True to run each project's live build instead
     LIVE = {"wave": ("assets/embeds/wave-hero.html", 1440, 900, 50, 40), "klir": ("assets/demos/klir/index.html#clip", 1440, 900, 80, 45),
-            "brickanta-enterprise": ("assets/demos/brickanta-visuals/index.html#clip", 1440, 714, 50, 50),
+            "brickana-enterprise": ("assets/demos/brickana-visuals/index.html#clip", 1440, 714, 50, 50),
             "thread-conference-landing": ("assets/demos/thread-conference-landing/index.html", 1440, 900, 50, 20),
             "postmark-awards": ("assets/embeds/postmark-medal.html", 1280, 720, 40, 50)}
     pool = _json.dumps([dict(s=k["slug"], i="sq-" + k.get("hero_sq", k["img"]), n=k["name"], c=k["color"], t=k["title"], l=LBL.get(k["slug"], k["name"]), **({"sp": "sq-thread-landing-dither", "fs": 0} if k["slug"] == "thread-conference-landing" else {}),
@@ -480,7 +481,7 @@ def page_work():
     d = 1
     tiles = "".join(tile(w, d) for w in WORK)
     showcase = logo_links("../", "")
-    out = head("Work", "Selected work from Vald Studio: brand systems, landing pages, live broadcast screens and identities for Wave, Thread, Brickanta, Klir, Reprise and the Postmark Awards.", d)
+    out = head("Work", "Selected work from Vald Studio: brand systems, landing pages, live broadcast screens and identities for Wave, Thread, Brickana, Klir, Reprise and the Postmark Awards.", d)
     out += header(d, "work")
     out += f"""<section class="page-hero page-hero-c">
   <div class="wrap">
@@ -520,7 +521,7 @@ def page_case(w):
     gallery = ""
     if w.get("gallery"):
         gallery = '<section class="gallery"><div class="wrap gallery-grid">' + "".join(
-            f'<figure class="reveal{" has-cap" if w.get("captions") else ""}"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} brand system artwork" loading="lazy">' + (f'<figcaption class="eyebrow">{e(w["captions"][n])}</figcaption>' if w.get("captions") else "") + '</figure>'
+            f'<figure class="reveal{" has-cap" if w.get("captions") else ""}"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} {w.get("gallery_alt", "brand system artwork")}" loading="lazy">' + (f'<figcaption class="eyebrow">{e(w["captions"][n])}</figcaption>' if w.get("captions") else "") + '</figure>'
             for n, g in enumerate(w["gallery"])
         ) + "</div></section>"
     ads = ""
@@ -554,13 +555,13 @@ def page_case(w):
     <iframe src="{w['live']}" title="{e(w['name'])} live build" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
   </div>
 </section>"""
-    DEMO = {"wave": "wave/index.html", "klir": "klir/index.html", "brickanta-enterprise": "brickanta-visuals/index.html", "thread-conference-landing": "thread-conference-landing/index.html",
+    DEMO = {"wave": "wave/index.html", "klir": "klir/index.html", "brickana-enterprise": "brickana-visuals/index.html", "thread-conference-landing": "thread-conference-landing/index.html",
             "postmark-awards": "postmark-red/index.html"}
     if w["slug"] in DEMO:
-        dw, dh = (1440, 714) if w["slug"] == "brickanta-enterprise" else (1440, 1060) if w["slug"] == "postmark-awards" else (1440, 810)
+        dw, dh = (1440, 714) if w["slug"] == "brickana-enterprise" else (1440, 1060) if w["slug"] == "postmark-awards" else (1440, 810)
         # the Wave build is WebGL-heavy and crashes phones: it loads only on larger screens, phones get the still (see main.js)
         src = f'data-src="../../assets/demos/{DEMO[w["slug"]]}" data-poster="../../assets/img/work/{w["img"]}.webp"' if w["slug"] == "wave" else f'src="../../assets/demos/{DEMO[w["slug"]]}"'
-        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("brickanta-enterprise",) else 72}" {src} title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
+        media = f'<iframe class="demo" data-w="{dw}" data-h="{dh}" data-skip="{0 if w["slug"] in ("brickana-enterprise",) else 72}" {src} title="{e(w["name"])} build" loading="eager" scrolling="no" tabindex="-1"></iframe>'
     elif w.get("hero_video"):
         media = vimeo(w["hero_video"], w["name"] + " film", w["color"], "eager")
     elif w.get("embed"):

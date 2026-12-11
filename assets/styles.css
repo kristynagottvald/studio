@@ -153,10 +153,10 @@ section{position:relative}
 .story-media{position:relative;flex:1;min-height:200px;margin:22px 0 76px;display:flex;align-items:center;justify-content:center;transition:transform .6s var(--ease)}
 .story-media img{position:absolute;display:block;max-width:none;box-shadow:none;border-radius:0}
 .story-klir .story-media{justify-content:flex-end;margin-right:-34px;container-type:size}
-.story-brickanta-enterprise{grid-column:1/-1;min-height:0;background:#141415}
-.story-brickanta-enterprise .story-top h3{max-width:none}
-.story-brickanta-enterprise .story-media{min-height:0;margin:28px -34px 70px;display:block}
-.story-brickanta-enterprise .story-media{aspect-ratio:1440/714;overflow:hidden}
+.story-brickana-enterprise{grid-column:1/-1;min-height:0;background:#141415}
+.story-brickana-enterprise .story-top h3{max-width:none}
+.story-brickana-enterprise .story-media{min-height:0;margin:28px -34px 70px;display:block}
+.story-brickana-enterprise .story-media{aspect-ratio:1440/714;overflow:hidden}
 .story-bk{position:absolute;left:0;top:0;width:1440px;height:714px;border:0;transform-origin:0 0;pointer-events:none;background:#0e1f4c;color-scheme:normal}
 .story:hover .story-media{transform:scale(1.04)}
 .story-foot{position:absolute;left:34px;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
@@ -334,7 +334,7 @@ img[src*="work/wave.webp"]{object-position:25% 50%}
 @media (max-width:1000px){
   .story-grid,.pillar-grid,.value-grid{grid-template-columns:1fr}
   .story{min-height:520px}
-  .story-brickanta-enterprise .story-media,  .pillar{min-height:260px;gap:40px}
+  .story-brickana-enterprise .story-media,  .pillar{min-height:260px;gap:40px}
   .pillar p{min-height:0}
   .value,.value+.value{padding:28px 0 36px;border-left:0}
   .value+.value{border-top:1px solid var(--line)}
@@ -473,8 +473,8 @@ img.story-embed{object-fit:cover}
 
 /* mobile: every story card visual sits in the same 4:3 box with the same spacing, so the cards read as a set */
 @media (max-width:1000px){
-  .story:not(.story-brickanta-enterprise){min-height:0}
-  .story:not(.story-brickanta-enterprise) .story-media{flex:none;width:100%;min-height:0;aspect-ratio:4/3;margin:22px 0 84px}
+  .story:not(.story-brickana-enterprise){min-height:0}
+  .story:not(.story-brickana-enterprise) .story-media{flex:none;width:100%;min-height:0;aspect-ratio:4/3;margin:22px 0 84px}
   .story-klir .story-media{margin-right:0;justify-content:center}
   .story-wave .story-embed{inset:0;width:100%;height:100%;object-fit:contain}
   .story-embed{object-fit:contain}
