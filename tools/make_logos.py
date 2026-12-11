@@ -69,7 +69,7 @@ def klir():
     return im
 
 
-def brickanta():
+def brickana():
     """Brickana mark + wordmark. Uses Tektur when available, else Inter Display."""
     im = Image.new("L", (1800, 300), 0)
     d = ImageDraw.Draw(im)
@@ -84,7 +84,7 @@ def brickanta():
         font.set_variation_by_axes([500] if cand else [])
     except Exception:
         pass
-    spaced_text(d, (ox + 4 * u + 40, 30), "brıckanta", font, -150 * 0.03)
+    spaced_text(d, (ox + 4 * u + 40, 30), "brıckana", font, -150 * 0.03)
     return im
 
 
@@ -113,7 +113,7 @@ wave = Image.open(os.path.join(SB, "wave-tax-landing-origami/img/logo.png")).con
 finish("wave", wave.getchannel("A"), 80)
 
 finish("klir", klir())
-finish("brickanta", brickanta())
+finish("brickana", brickana())
 finish("thread", thread())
 
 # Reprise: cream logo on navy, from the case study cover

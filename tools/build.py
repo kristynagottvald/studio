@@ -41,10 +41,10 @@ WORK = [
         points=["Product UI as the hero, not a screenshot afterthought", "Role-based storytelling for the teams that run compliance", "A calm indigo palette that reads as trustworthy, not clinical"],
     ),
     dict(
-        slug="brickanta-enterprise", name="Brickana", kind="Construction tech", color="#1d1c4d", fg="#fff",
+        slug="brickana-enterprise", name="Brickana", kind="Construction tech", color="#1d1c4d", fg="#fff",
         title="One project record. Every team.",
         blurb="An enterprise page that makes lost project knowledge impossible to ignore.",
-        img="brickanta", services="Brand expression, web design, illustration, creative coding", format="Enterprise landing page",
+        img="brickana", services="Brand expression, web design, illustration, creative coding", format="Enterprise landing page",
         live="https://kristynagottvald.github.io/sandbox/brickanta-enterprise/",
         brand="Brickana is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
         challenge="On large projects, what was agreed lives in inboxes and in people’s heads, and it leaves when they do. Brickana’s enterprise page had to make that invisible cost tangible, and make a new kind of tool feel safe to adopt.",
@@ -104,7 +104,7 @@ FEATURED = ["wave", "klir", "postmark-awards"]
 SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study slug, aria-label)
     ("wave", 30, "wave", "Wave"),
     ("thread", 42, "thread-conference-landing", "Thread"),
-    ("brickanta", 28, "brickanta-enterprise", "Brickana"),
+    ("brickana", 28, "brickana-enterprise", "Brickana"),
     ("klir", 30, "klir", "Klir"),
     ("reprise", 34, "reprise", "Reprise"),
     ("postmark", 46, "postmark-awards", "Postmark Awards"),
@@ -267,7 +267,7 @@ def page_home():
     def fl(slug, cls):
         w = BY[slug]
         return f'<a class="float {cls}" href="work/{slug}/" aria-label="{e(w["name"])} case study" style="--c:{w["color"]}"><img src="assets/img/work/{w["img"]}.webp" alt="{e(w["name"])}: {e(w["title"])}" width="960" height="540"><span>{e(w["name"])}</span></a>'
-    floats = fl("wave", "f1") + fl("brickanta-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
+    floats = fl("wave", "f1") + fl("brickana-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
     out += f"""<section class="hero">
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
   {floats}
