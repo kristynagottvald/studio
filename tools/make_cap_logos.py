@@ -7,8 +7,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PINK = "#e242fe"
 W, H = 2270, 642
 
-def build(name, target_h=450, max_w=1950):
-    a = np.array(Image.open(f"{ROOT}/assets/img/logos/{name}.png").split()[-1])
+def alpha_from_flat(path):
+    """Alpha mask for a logo supplied on a flat background (colour of the top-left pixel)."""
+    im = Image.open(path).convert("RGB")
+    im = im.resize((im.width * 8, im.height * 8), Image.LANCZOS)
+    px = np.array(im).astype(float)
+    dist = np.linalg.norm(px - px[0, 0], axis=2)
+    return np.clip(dist / 110 * 255, 0, 255).astype(np.uint8)
+
+
+def build(name, target_h=450, max_w=1950, src=None):
+    a = alpha_from_flat(src) if src else np.array(Image.open(f"{ROOT}/assets/img/logos/{name}.png").split()[-1])
     a = cv2.resize(a, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
     a = cv2.GaussianBlur(a, (0, 0), 1.2)
     _, m = cv2.threshold(a, 110, 255, cv2.THRESH_BINARY)
@@ -39,5 +48,6 @@ def build(name, target_h=450, max_w=1950):
     open(f"{ROOT}/assets/img/work/cap-{name}.svg", "w").write(svg)
     print(name, len(pts), "pts")
 
-for n in ("klir", "reprise", "postmark", "thread", "brickana"):
+for n in ("klir", "reprise", "postmark", "thread"):
     build(n)
+build("brickana", src=f"{ROOT}/tools/src/brickana-logo.png")  # traced from the supplied logo, not the Tektur strip logo
