@@ -41,13 +41,13 @@ WORK = [
         points=["Product UI as the hero, not a screenshot afterthought", "Role-based storytelling for the teams that run compliance", "A calm indigo palette that reads as trustworthy, not clinical"],
     ),
     dict(
-        slug="brickanta-enterprise", name="Brickanta", kind="Construction tech", color="#1d1c4d", fg="#fff",
+        slug="brickanta-enterprise", name="Brickana", kind="Construction tech", color="#1d1c4d", fg="#fff",
         title="One project record. Every team.",
         blurb="An enterprise page that makes lost project knowledge impossible to ignore.",
         img="brickanta", services="Brand expression, web design, illustration, creative coding", format="Enterprise landing page",
         live="https://kristynagottvald.github.io/sandbox/brickanta-enterprise/",
-        brand="Brickanta is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
-        challenge="On large projects, what was agreed lives in inboxes and in people’s heads, and it leaves when they do. Brickanta’s enterprise page had to make that invisible cost tangible, and make a new kind of tool feel safe to adopt.",
+        brand="Brickana is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
+        challenge="On large projects, what was agreed lives in inboxes and in people’s heads, and it leaves when they do. Brickana’s enterprise page had to make that invisible cost tangible, and make a new kind of tool feel safe to adopt.",
         solution="The page opens on the promise, “One project record. Every team. Full control.”, then proves it with a real question and a cited answer. An industrial identity of angular type, coral against deep navy and cut-out construction illustration gives the product a physical, dependable presence, and problem and solution pairs speak to the frustrations project teams live with daily.",
         points=["A question and a cited answer as the proof moment", "Angular type and coral-on-navy illustration with real weight", "Problem and solution pairs written in the voice of project teams"],
     ),
@@ -104,7 +104,7 @@ FEATURED = ["wave", "klir", "postmark-awards"]
 SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study slug, aria-label)
     ("wave", 30, "wave", "Wave"),
     ("thread", 42, "thread-conference-landing", "Thread"),
-    ("brickanta", 28, "brickanta-enterprise", "Brickanta"),
+    ("brickanta", 28, "brickanta-enterprise", "Brickana"),
     ("klir", 30, "klir", "Klir"),
     ("reprise", 34, "reprise", "Reprise"),
     ("postmark", 46, "postmark-awards", "Postmark Awards"),
@@ -335,7 +335,7 @@ def page_work():
     d = 1
     tiles = "".join(tile(w, d) for w in WORK)
     showcase = logo_links("../", "")
-    out = head("Work", "Selected work from Vald Studio: brand systems, landing pages, live broadcast screens and identities for Wave, Thread, Brickanta, Klir, Reprise and the Postmark Awards.", d)
+    out = head("Work", "Selected work from Vald Studio: brand systems, landing pages, live broadcast screens and identities for Wave, Thread, Brickana, Klir, Reprise and the Postmark Awards.", d)
     out += header(d, "work")
     out += f"""<section class="page-hero">
   <div class="wrap">

@@ -70,7 +70,7 @@ def klir():
 
 
 def brickanta():
-    """Brickanta mark + wordmark. Uses Tektur when available, else Inter Display."""
+    """Brickana mark + wordmark. Uses Tektur when available, else Inter Display."""
     im = Image.new("L", (1800, 300), 0)
     d = ImageDraw.Draw(im)
     u = 50  # mark is a 4x4 grid
