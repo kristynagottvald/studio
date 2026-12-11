@@ -128,7 +128,7 @@ CAPS = [  # (title, caption, image, link, object-position)
     ("Web Design", "See how Klir put its product front and center.", "klir", "work/klir/", "30% center"),
     ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
     ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "cap-social", "work/reprise/", "center"),
-    ("Product", "See how Reprise made software easy to grasp in a demo.", "cap-product", "work/reprise/", "center"),
+    ("Product", "See how Brickana made a new kind of tool feel safe to adopt.", "brickana", "work/brickana-enterprise/", "center"),
     ("Experiential Design", "See how Thread brought its brand into the room, live.", "thread-live", "work/thread-live-session/", "center"),
 ]
 
