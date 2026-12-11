@@ -198,7 +198,7 @@ CAPS = [  # (title, caption, image, link, object-position)
     ("Web Design", "See how Klir put its product front and center.", "cap-klir.svg", "work/klir/", "30% center"),
     ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-reprise.svg", "work/reprise/", "center"),
     ("Campaigns", "See how Postmark Awards got a campaign identity of its own.", "cap-postmark.svg", "work/postmark-awards/", "center"),
-    ("Product", "See how we make product workflows easy to grasp.", "embed:lob-template", "work/reprise/", "center"),
+    ("Product", "See how Brickana made a new kind of tool feel safe to adopt.", "cap-brickana.svg", "work/brickana-enterprise/", "center"),
     ("Experiential Design", "See how Attentive’s Thread conference brought its brand into live streaming.", "cap-thread.svg", "work/thread-conference-landing/", "center"),
 ]
 
