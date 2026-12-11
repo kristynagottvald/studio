@@ -39,5 +39,5 @@ def build(name, target_h=450, max_w=1950):
     open(f"{ROOT}/assets/img/work/cap-{name}.svg", "w").write(svg)
     print(name, len(pts), "pts")
 
-for n in ("klir", "reprise", "postmark", "thread"):
+for n in ("klir", "reprise", "postmark", "thread", "brickana"):
     build(n)
