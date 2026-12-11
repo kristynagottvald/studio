@@ -44,6 +44,7 @@ WORK = [
         slug="brickana-enterprise", name="Brickana", kind="Construction tech", color="#1d1c4d", fg="#fff",
         title="One project record. Every team.",
         blurb="An enterprise page that makes lost project knowledge impossible to ignore.",
+        gallery=["brickana-hero"], gallery_alt="home page hero",
         img="brickana", services="Brand expression, web design, illustration, creative coding", format="Enterprise landing page",
         live="https://kristynagottvald.github.io/sandbox/brickanta-enterprise/",
         brand="Brickana is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
@@ -368,7 +369,7 @@ def page_case(w):
     gallery = ""
     if w.get("gallery"):
         gallery = '<section class="gallery"><div class="wrap gallery-grid">' + "".join(
-            f'<figure class="reveal"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} brand system artwork" loading="lazy"></figure>'
+            f'<figure class="reveal"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} {w.get("gallery_alt", "brand system artwork")}" loading="lazy"></figure>'
             for g in w["gallery"]
         ) + "</div></section>"
     live = ""
