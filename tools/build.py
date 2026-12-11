@@ -41,13 +41,14 @@ WORK = [
         points=["Product UI as the hero, not a screenshot afterthought", "Role-based storytelling for the teams that run compliance", "A calm indigo palette that reads as trustworthy, not clinical"],
     ),
     dict(
-        slug="brickanta-enterprise", name="Brickanta", kind="Construction tech", color="#1d1c4d", fg="#fff",
+        slug="brickana-enterprise", name="Brickana", kind="Construction tech", color="#1d1c4d", fg="#fff",
         title="One project record. Every team.",
         blurb="An enterprise page that makes lost project knowledge impossible to ignore.",
-        img="brickanta", services="Brand expression, web design, illustration, creative coding", format="Enterprise landing page",
+        gallery=["brickana-hero"], gallery_alt="home page hero",
+        img="brickana", services="Brand expression, web design, illustration, creative coding", format="Enterprise landing page",
         live="https://kristynagottvald.github.io/sandbox/brickanta-enterprise/",
-        brand="Brickanta is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
-        challenge="On large projects, what was agreed lives in inboxes and in people’s heads, and it leaves when they do. Brickanta’s enterprise page had to make that invisible cost tangible, and make a new kind of tool feel safe to adopt.",
+        brand="Brickana is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project.",
+        challenge="On large projects, what was agreed lives in inboxes and in people’s heads, and it leaves when they do. Brickana’s enterprise page had to make that invisible cost tangible, and make a new kind of tool feel safe to adopt.",
         solution="The page opens on the promise, “One project record. Every team. Full control.”, then proves it with a real question and a cited answer. An industrial identity of angular type, coral against deep navy and cut-out construction illustration gives the product a physical, dependable presence, and problem and solution pairs speak to the frustrations project teams live with daily.",
         points=["A question and a cited answer as the proof moment", "Angular type and coral-on-navy illustration with real weight", "Problem and solution pairs written in the voice of project teams"],
     ),
@@ -104,7 +105,7 @@ FEATURED = ["wave", "klir", "postmark-awards"]
 SHOWCASE = [  # (logo file in assets/img/logos, logo height in px, case study slug, aria-label)
     ("wave", 30, "wave", "Wave"),
     ("thread", 42, "thread-conference-landing", "Thread"),
-    ("brickanta", 28, "brickanta-enterprise", "Brickanta"),
+    ("brickana", 28, "brickana-enterprise", "Brickana"),
     ("klir", 30, "klir", "Klir"),
     ("reprise", 34, "reprise", "Reprise"),
     ("postmark", 46, "postmark-awards", "Postmark Awards"),
@@ -128,7 +129,7 @@ CAPS = [  # (title, caption, image, link, object-position)
     ("Web Design", "See how Klir put its product front and center.", "klir", "work/klir/", "30% center"),
     ("Motion Design", "See how Reprise carried its brand from slide to screen.", "cap-motion", "work/reprise/", "center"),
     ("Campaigns", "See how Reprise kept high-volume social creative on brand.", "cap-social", "work/reprise/", "center"),
-    ("Product", "See how Reprise made software easy to grasp in a demo.", "cap-product", "work/reprise/", "center"),
+    ("Product", "See how Brickana made a new kind of tool feel safe to adopt.", "brickana", "work/brickana-enterprise/", "center"),
     ("Experiential Design", "See how Thread brought its brand into the room, live.", "thread-live", "work/thread-live-session/", "center"),
 ]
 
@@ -267,7 +268,7 @@ def page_home():
     def fl(slug, cls):
         w = BY[slug]
         return f'<a class="float {cls}" href="work/{slug}/" aria-label="{e(w["name"])} case study" style="--c:{w["color"]}"><img src="assets/img/work/{w["img"]}.webp" alt="{e(w["name"])}: {e(w["title"])}" width="960" height="540"><span>{e(w["name"])}</span></a>'
-    floats = fl("wave", "f1") + fl("brickanta-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
+    floats = fl("wave", "f1") + fl("brickana-enterprise", "f2") + fl("klir", "f3") + fl("postmark-awards", "f4")
     out += f"""<section class="hero">
   <div class="hero-bg" aria-hidden="true"><canvas class="hero-dither"></canvas></div>
   {floats}
@@ -335,7 +336,7 @@ def page_work():
     d = 1
     tiles = "".join(tile(w, d) for w in WORK)
     showcase = logo_links("../", "")
-    out = head("Work", "Selected work from Vald Studio: brand systems, landing pages, live broadcast screens and identities for Wave, Thread, Brickanta, Klir, Reprise and the Postmark Awards.", d)
+    out = head("Work", "Selected work from Vald Studio: brand systems, landing pages, live broadcast screens and identities for Wave, Thread, Brickana, Klir, Reprise and the Postmark Awards.", d)
     out += header(d, "work")
     out += f"""<section class="page-hero">
   <div class="wrap">
@@ -368,7 +369,7 @@ def page_case(w):
     gallery = ""
     if w.get("gallery"):
         gallery = '<section class="gallery"><div class="wrap gallery-grid">' + "".join(
-            f'<figure class="reveal"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} brand system artwork" loading="lazy"></figure>'
+            f'<figure class="reveal"><img src="../../assets/img/work/{g}.webp" alt="{e(w["name"])} {w.get("gallery_alt", "brand system artwork")}" loading="lazy"></figure>'
             for g in w["gallery"]
         ) + "</div></section>"
     live = ""
