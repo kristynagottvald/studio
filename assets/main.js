@@ -288,7 +288,7 @@
     fr.src = fr.dataset.src;
   })();
 
-  // home Brickanta story: animated visuals in a fixed-size frame scaled to the card
+  // home Brickana story: animated visuals in a fixed-size frame scaled to the card
   (function () {
     var fr = d.querySelector('iframe.story-bk'); if (!fr) return;
     var box = fr.parentNode, mq = window.matchMedia('(max-width:720px)');

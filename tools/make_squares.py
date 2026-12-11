@@ -4,7 +4,7 @@ import os
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # name: (centre x, centre y) as fractions of the source; side = source height unless padded
-CROPS = {"wave": (0.70, 0.5, 1), "klir": (0.855, 0.5, 0.86), "brickanta": (0.80, 0.6, 0.80), "thread-landing": (0.27, 0.58, 0.82),
+CROPS = {"wave": (0.70, 0.5, 1), "klir": (0.855, 0.5, 0.86), "brickana": (0.80, 0.6, 0.80), "thread-landing": (0.27, 0.58, 0.82),
          "thread-live": (0.5, 0.5, 1), "reprise": (0.5, 0.5, 1), "postmark": (0.5, 0.5, 1),
          "house-of-balloons": (0.5, 0.5, 1), "clearco-tile": (0.5, 0.5, 1), "mavenoid": (0.5, 0.5, 1), "mavenoid-trend": (0.5, 0.5, 1), "clearco-hero-sq": (0.5, 0.5, 1)}
 PAD = {"postmark": ((11, 11, 11), 1.12)}  # zoomed out on a flat background so the whole logotype fits
